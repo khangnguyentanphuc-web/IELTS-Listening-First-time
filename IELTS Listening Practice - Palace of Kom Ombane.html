@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Listening Practice: Palace of Kom Ombane</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --border-subtle: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --brand-navy: #0f2942;
+      --brand-teal: #0d9488;
+      --brand-teal-hover: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Text size modes */
+    body.text-size-normal {
+      font-size: 15px;
+    }
+    body.text-size-large {
+      font-size: 18px;
+    }
+    body.text-size-large .ielts-input {
+      font-size: 17px;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+    }
+    body.text-size-large .transcript-text {
+      font-size: 17.5px;
+      line-height: 1.75;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* User Text Highlighting */
+    mark.user-highlight {
+      background-color: #fef08a;
+      color: #0f172a;
+      padding: 1px 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    mark.user-highlight:hover {
+      background-color: #fde047;
+      text-decoration: line-through;
+    }
+
+    /* Transcript Evidence Spotlight */
+    mark.evidence-phrase {
+      background-color: #99f6e4;
+      color: #0f2942;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px #14b8a6;
+      animation: pulseSpotlight 1.8s ease-in-out 2;
+    }
+
+    @keyframes pulseSpotlight {
+      0%, 100% { background-color: #99f6e4; }
+      50% { background-color: #5eead4; }
+    }
+
+    .transcript-line {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+    .transcript-line.active-line {
+      background-color: #f0fdfa;
+      border-left-color: #0d9488;
+    }
+    .transcript-line.located-line {
+      background-color: #ecfeff;
+      border-left-color: #0284c7;
+    }
+
+    /* Computer-Delivered IELTS Input Field */
+    .ielts-input {
+      display: inline-block;
+      min-width: 145px;
+      max-width: 220px;
+      padding: 0.25rem 0.6rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+    .ielts-input:focus {
+      outline: none;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+    .ielts-input:disabled {
+      cursor: default;
+    }
+    .ielts-input.graded-correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #15803d;
+    }
+    .ielts-input.graded-incorrect {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #b91c1c;
+    }
+
+    /* Question Number Pill */
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background-color: #0f2942;
+      color: #ffffff;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* Split Pane Resizer */
+    .split-resizer {
+      width: 8px;
+      background-color: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .split-resizer:hover,
+    .split-resizer.dragging {
+      background-color: #0d9488;
+    }
+    .split-resizer::after {
+      content: "";
+      width: 2px;
+      height: 32px;
+      background-color: #94a3b8;
+      border-radius: 2px;
+    }
+    .split-resizer:hover::after,
+    .split-resizer.dragging::after {
+      background-color: #ffffff;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    input[type="range"].audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0d9488;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    input[type="range"].audio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0d9488;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Authentic IELTS Table Styling */
+    .ielts-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ielts-table th {
+      background-color: #0f2942;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1.5px solid #94a3b8;
+      border-right: 1px solid #334155;
+    }
+    .ielts-table th:last-child {
+      border-right: none;
+    }
+    .ielts-table td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      vertical-align: middle;
+      background-color: #ffffff;
+      line-height: 1.65;
+    }
+    .ielts-table td:last-child {
+      border-right: none;
+    }
+    .ielts-table tr:last-child td {
+      border-bottom: none;
+    }
+    .ielts-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="text-size-normal flex flex-col h-screen overflow-hidden select-text">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-[#0f2942] text-white px-3 sm:px-5 py-2.5 shadow-md z-30 flex-shrink-0">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Brand, Title & Subtitle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="bg-teal-600 text-white font-bold px-2.5 py-1 rounded-lg text-xs sm:text-sm tracking-wider shadow-sm flex-shrink-0">
+          IELTS
+        </div>
+        <div class="min-w-0">
+          <h1 id="test-title" class="font-bold text-sm sm:text-base md:text-lg truncate leading-tight">
+            IELTS Listening Practice: Palace of Kom Ombane
+          </h1>
+          <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5 flex-wrap">
+            <span id="test-subtitle">1 Part • 14 Questions</span>
+            <span>•</span>
+            <span id="session-badge" class="inline-flex items-center gap-1 bg-slate-800/90 text-teal-300 px-2 py-0.5 rounded-md font-mono text-[11px]" title="Isolated User Session ID">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              <span id="session-id-label">Session: Initializing...</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Countdown Timer -->
+      <div class="flex items-center gap-1.5 bg-slate-900/75 border border-slate-700 px-3 py-1.5 rounded-xl">
+        <svg class="w-4 h-4 text-teal-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timer-display" class="font-mono font-bold text-base sm:text-lg tracking-wider text-white min-w-[60px] text-center">
+          12:00
+        </span>
+        <button id="btn-timer-toggle" type="button" class="ml-1 px-2 py-0.5 text-xs font-medium rounded-md bg-slate-700 hover:bg-slate-600 text-slate-100 transition" title="Pause or Resume Timer">
+          Pause
+        </button>
+        <button id="btn-timer-reset" type="button" class="px-2 py-0.5 text-xs font-medium rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Reset Timer">
+          Reset
+        </button>
+      </div>
+
+      <!-- Right: Sync Status & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Live Sync Status Badge -->
+        <div id="sync-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 border border-slate-700 text-slate-200">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="sync-text">All Changes Saved</span>
+        </div>
+
+        <button id="btn-history" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition flex items-center gap-1.5" title="View Past Attempts">
+          <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+          <span>Scores History</span>
+          <span id="history-count-badge" class="bg-teal-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <button id="btn-text-size" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition" title="Toggle Text Size">
+          Text: Normal
+        </button>
+
+        <button id="btn-clear-highlights" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 transition" title="Remove all text highlights in active part">
+          Clear Highlights
+        </button>
+
+        <button id="btn-submit-test" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition">
+          Submit Test
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PERSISTENT AUDIO PLAYER BAR -->
+  <section class="bg-white border-b border-slate-300 px-3 sm:px-5 py-2 shadow-sm z-20 flex-shrink-0">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Hidden Native Audio Engine -->
+      <audio id="audio-engine" preload="metadata"></audio>
+
+      <!-- Play/Pause + Scrubber + Time -->
+      <div class="flex items-center gap-2.5 flex-1 min-w-[260px]">
+        <button id="btn-audio-play" type="button" class="w-9 h-9 rounded-full bg-[#0f2942] hover:bg-teal-700 text-white flex items-center justify-center shadow-sm transition flex-shrink-0" title="Play / Pause Audio">
+          <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+
+        <span id="audio-current-time" class="font-mono text-xs font-semibold text-slate-700 w-11 text-right flex-shrink-0">00:00</span>
+
+        <input id="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" class="audio-slider flex-1 min-w-[90px]" aria-label="Audio progress" />
+
+        <span id="audio-duration" class="font-mono text-xs font-semibold text-slate-500 w-11 flex-shrink-0">00:00</span>
+      </div>
+
+      <!-- Volume + Playback Speed + Jump + Load Local Audio -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Volume Control -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+          <button id="btn-audio-mute" type="button" class="text-slate-700 hover:text-teal-700 transition" title="Mute / Unmute">
+            <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="icon-vol-off" class="w-4 h-4 hidden text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" class="audio-slider w-16" aria-label="Volume" />
+        </div>
+
+        <!-- Speed Controls -->
+        <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200" role="group" aria-label="Playback Speed">
+          <button type="button" data-speed="0.75" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">0.75x</button>
+          <button type="button" data-speed="1" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md bg-white text-teal-700 shadow-sm transition">1x</button>
+          <button type="button" data-speed="1.25" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">1.25x</button>
+          <button type="button" data-speed="1.5" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">1.5x</button>
+        </div>
+
+        <!-- Jump to Current Part -->
+        <button id="btn-jump-part" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1" title="Jump to start of active part">
+          <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Jump to Part 1</span>
+        </button>
+
+        <!-- Load Local Audio (.mp3) -->
+        <label for="local-audio-input" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 transition flex items-center gap-1.5" title="Load an audio file from your device">
+          <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Load Local Audio (.mp3)</span>
+        </label>
+        <input id="local-audio-input" type="file" accept="audio/*" class="hidden" />
+      </div>
+    </div>
+
+    <!-- Graceful Audio Notice Banner -->
+    <div id="audio-status-banner" class="max-w-[1600px] mx-auto mt-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-amber-700">Audio Ready:</span>
+        <span id="audio-status-text">No external MP3 attached yet. Click <strong>Load Local Audio (.mp3)</strong> above to select your audio file, or complete the questions directly.</span>
+      </div>
+      <button id="btn-dismiss-audio-banner" type="button" class="text-amber-700 hover:text-amber-950 font-bold px-1.5">✕</button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE (Single-Pane in Active Test; Dual Split-Pane in Review Mode) -->
+  <main id="workspace-container" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+    
+    <!-- LEFT PANE: AUDIO TRANSCRIPT (Hidden in Active Test, Revealed in Review Mode) -->
+    <aside id="transcript-pane" class="hidden flex-col bg-white border-b lg:border-b-0 lg:border-r border-slate-300 overflow-hidden h-[44%] lg:h-full lg:w-[44%]">
+      <div class="bg-slate-100 border-b border-slate-300 px-4 py-2.5 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h2 class="font-bold text-sm text-[#0f2942] flex items-center gap-2">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Audio Transcript — <span id="transcript-part-label">Part 1</span></span>
+          </h2>
+          <p class="text-[11px] text-slate-500">Click any timestamp to play that line • Select text to highlight</p>
+        </div>
+        <span class="text-[11px] font-semibold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-md">Review Mode</span>
+      </div>
+
+      <div id="transcript-scroll-area" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 highlightable-zone" data-zone="transcript">
+        <!-- Transcript lines injected dynamically -->
+      </div>
+    </aside>
+
+    <!-- DRAGGABLE VERTICAL DIVIDER (Visible only on Desktop in Review Mode) -->
+    <div id="split-resizer" class="hidden lg:hidden split-resizer" title="Drag to resize panes"></div>
+
+    <!-- RIGHT PANE (OR FULL-WIDTH ACTIVE WORKSPACE): QUESTIONS -->
+    <section id="questions-pane" class="flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 bg-slate-100">
+      <div id="questions-inner" class="max-w-4xl mx-auto space-y-6 pb-10">
+        <!-- Review Mode Banner (Visible after submission) -->
+        <div id="review-mode-banner" class="hidden bg-[#0f2942] text-white rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-teal-500 text-white text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wide">Graded Review</span>
+              <h2 id="review-score-headline" class="font-bold text-base sm:text-lg">Score: 0 / 14 (0%)</h2>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">
+              Click <strong>Locate in Transcript</strong> on any question to highlight the exact evidence and jump the audio.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-open-summary" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
+              View Summary
+            </button>
+            <button id="btn-restart-top" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white transition">
+              Restart / Try Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Part Header & Questions Container -->
+        <div id="questions-render-root" class="space-y-6 highlightable-zone" data-zone="questions">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="bg-white border-t border-slate-300 px-3 sm:px-5 py-2 shadow-inner z-20 flex-shrink-0">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <!-- Dynamic Part Tabs -->
+      <div id="part-tabs-container" class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+        <!-- Part tab buttons rendered dynamically -->
+      </div>
+
+      <!-- Dynamic Question Palette (1–14) -->
+      <div class="flex items-center gap-1.5 flex-wrap justify-center sm:justify-end w-full sm:w-auto">
+        <span class="text-xs font-semibold text-slate-500 mr-1 hidden md:inline">Questions:</span>
+        <div id="question-palette" class="flex items-center gap-1 flex-wrap justify-center">
+          <!-- Question number buttons rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUBMISSION CONFIRMATION MODAL -->
+  <div id="modal-confirm-submit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 text-amber-600 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Unanswered Questions</h3>
+      </div>
+      <p id="confirm-submit-message" class="text-sm text-slate-600 leading-relaxed mb-5">
+        You still have unanswered questions. Are you sure you want to submit your test now?
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="btn-cancel-submit" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Continue Test
+        </button>
+        <button id="btn-confirm-submit" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition">
+          Submit Anyway
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SUMMARY MODAL -->
+  <div id="modal-results" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0f2942] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Test Completed — Results Summary</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Palace of Kom Ombane (Questions 1–14)</p>
+        </div>
+        <button id="btn-close-results" type="button" class="text-slate-300 hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Top Metrics Grid -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Raw Score</div>
+            <div id="res-raw-score" class="text-2xl font-extrabold text-[#0f2942] mt-1">0 / 14</div>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-teal-700 uppercase">Accuracy</div>
+            <div id="res-accuracy" class="text-2xl font-extrabold text-teal-700 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Time Taken</div>
+            <div id="res-time-taken" class="text-2xl font-extrabold text-slate-800 mt-1">00:00</div>
+          </div>
+        </div>
+
+        <!-- Per-Part Breakdown -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Section Breakdown</h4>
+          <div id="res-part-breakdown" class="space-y-2">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+          <button id="btn-restart-modal" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+            Restart / Try Again
+          </button>
+          <button id="btn-enter-review" type="button" class="px-5 py-2 rounded-xl text-sm font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition">
+            Review Answers & Transcript
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORES HISTORY MODAL -->
+  <div id="modal-history" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+      <div class="bg-[#0f2942] text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 class="text-lg font-bold">Scores History</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Saved attempts for your isolated session</p>
+        </div>
+        <button id="btn-close-history" type="button" class="text-slate-300 hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+      <div id="history-list-container" class="p-6 overflow-y-auto space-y-3 flex-1">
+        <!-- History items injected dynamically -->
+      </div>
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-3 flex justify-end flex-shrink-0">
+        <button id="btn-close-history-footer" type="button" class="px-4 py-1.5 rounded-xl text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM TOAST MESSAGE -->
+  <div id="toast-notification" class="fixed bottom-16 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Notification
+  </div>
+
+  <!-- APPLICATION SCRIPT (ES MODULE FOR FIREBASE + FULL TEST ENGINE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. HARD-CODED TEST DATA (TEST_DATA)
+    // =========================================================================
+    const TEST_DATA = {
+      id: "ielts-listening-palace-of-kom-ombane",
+      title: "IELTS Listening Practice: Palace of Kom Ombane",
+      recommendedSeconds: 720, // 10 mins audio + 2 mins review = 12 mins (720s)
+      audioConfig: {
+        src: "./CI45CD2_TRACK18-19.mp3",
+        partTimestamps: {
+          1: 0
+        }
+      },
+      parts: [
+        {
+          part: 1,
+          title: "Part 1: Palace of Kom Ombane",
+          subtitle: "Questions 1–14",
+          sections: [
+            {
+              id: "sec-1-6",
+              heading: "Questions 1–6",
+              type: "sentence_completion",
+              instruction: "Complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+              questionNumbers: [1, 2, 3, 4, 5, 6]
+            },
+            {
+              id: "sec-7-14",
+              heading: "Questions 7–14",
+              type: "table_completion",
+              instruction: "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
+              tableTitle: "Palace of Kom Ombane",
+              headers: ["Main attractions", "When built or opened", "What you will see"],
+              rows: [
+                [
+                  { segments: ["Statue of King Hupugarta in ", { q: 7 }, " Court"] },
+                  { segments: ["123 BCE"] },
+                  { segments: ["Statue of king covered in real ", { q: 8 }] }
+                ],
+                [
+                  { segments: ["Temple of the Sun"] },
+                  { segments: ["About ", { q: 9 }, " ago"] },
+                  { segments: ["Many columns, some as high as ", { q: 10 }] }
+                ],
+                [
+                  { segments: [{ q: 11 }, " Chambers in the New Palace"] },
+                  { segments: ["1346"] },
+                  { segments: ["Private rooms of the kings and queens"] }
+                ],
+                [
+                  { segments: ["The palace ", { q: 12 }] },
+                  { segments: [{ q: 13 }] },
+                  { segments: ["Collection of jewellery, ", { q: 14 }, " and other historical objects"] }
+                ]
+              ],
+              questionNumbers: [7, 8, 9, 10, 11, 12, 13, 14]
+            }
+          ],
+          transcript: [
+            {
+              id: "p1-l1",
+              seconds: 0,
+              speaker: "Tour Guide",
+              text: "Hello, everyone. In a few minutes we'll be setting off on our trip to the Palace of Kom Ombane. There are a few things I should mention before we go, so please pay careful attention."
+            },
+            {
+              id: "p1-l2",
+              seconds: 14,
+              speaker: "Tour Guide",
+              text: "Now, there are three groups of us on this trip, and we'll be using three coaches to get to and from the palace. They each have numbers on the front, and ours is coach 2. Please check that you board the right one, both at this end and when we come back, otherwise I'll be running around looking for you. So, coach 2."
+            },
+            {
+              id: "p1-l3",
+              seconds: 36,
+              speaker: "Tour Guide",
+              text: "The palace is probably going to be very busy, so please stay close to me when we get there. If you lose me, head for the main gate which is opposite the ticket office, and you'll find me there. Alternatively, call me on my mobile. The number's in your information pack."
+            },
+            {
+              id: "p1-l4",
+              seconds: 56,
+              speaker: "Tour Guide",
+              text: "Your pack also contains a card called a Freedom Key. Keep hold of this, as you can use it to get money off in the cafés and restaurant at the palace."
+            },
+            {
+              id: "p1-l5",
+              seconds: 70,
+              speaker: "Tour Guide",
+              text: "Now, these days, the palace is a museum, but you'll be surprised to hear that people still live there. No, they're not kings or queens but local people who work at the palace, and their families. Many of them wear traditional clothes, so they make a great subject for a photograph. But please ask them if it's OK before doing this."
+            },
+            {
+              id: "p1-l6",
+              seconds: 94,
+              speaker: "Tour Guide",
+              text: "These people may also offer to sell you small wooden and stone statues that they've made. They make lovely souvenirs. They'll probably ask you for about $20 or so for these, but it's perfectly acceptable – indeed, it's usually expected to offer them less. 30 percent below the asking price would be an acceptable figure, but please don't try to go lower than that."
+            },
+            {
+              id: "p1-l7",
+              seconds: 118,
+              speaker: "Tour Guide",
+              text: "The statues, by the way, are a copy of the large statue of King Hupugarta which is just inside the main gate. A quick word of warning. This is of great significance to the locals, and while nobody will object to you photographing it, they don't like people touching it. So, hands firmly in pockets when you walk past him, please."
+            },
+            {
+              id: "p1-l8",
+              seconds: 142,
+              speaker: "Tour Guide",
+              text: "OK, so that's the boring stuff out of the way. Does anyone have any questions about ..."
+            },
+            {
+              id: "p1-l9",
+              seconds: 150,
+              speaker: "Tour Guide",
+              text: "I'd like to briefly tell you about a few of the main attractions at the palace. You'll find these on the map in your information pack."
+            },
+            {
+              id: "p1-l10",
+              seconds: 162,
+              speaker: "Tour Guide",
+              text: "Now, one of the first things you'll see is the statue of King Hupugarta which I just mentioned. This is on the right-hand side of Monument Court, the main square inside the palace grounds, er, Monument Court so called because of the many statues of kings, queens and other historical figures there. Dating back to 123 BCE, the king's statue is 6 metres high, made of stone with a layer of gold, and dotted with jewels. That's genuine gold, by the way, not just paint. Unfortunately, the jewels are made of glass. The originals were stolen many centuries ago."
+            },
+            {
+              id: "p1-l11",
+              seconds: 202,
+              speaker: "Tour Guide",
+              text: "Just beyond the court is the Temple of the Sun. This is the oldest part of the palace, and is estimated to be about 2,700 years old. It originally had a roof, but now there are just the columns that supported it. There are 130 of them altogether, each one rising between 20 and 25 metres from the ground to support a frame of iron bars on which the roof originally rested."
+            },
+            {
+              id: "p1-l12",
+              seconds: 234,
+              speaker: "Tour Guide",
+              text: "To the left of the Temple of the Sun is the New Palace, and it's here that you'll find the Royal Chambers. Er, it's called the New Palace because it's the newest part of the palace complex, although it was actually completed in 1346, which makes it quite old, really. Anyway, the Royal Chambers were where kings and queens from the middle of the 14th century had their private rooms, bedrooms, bathrooms, things like that."
+            },
+            {
+              id: "p1-l13",
+              seconds: 266,
+              speaker: "Tour Guide",
+              text: "It was also where they would have kept all their valuables, although these have now been moved to the palace museum, which is also worth a visit. This was opened in March 2010, no sorry, 2011. As well as valuables like jewellery and other historical objects, the museum also houses an impressive collection of weapons, including a sword that is said to have belonged to King Hupugarta himself."
+            }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: "q1",
+          number: 1,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "Make sure you get on ",
+          suffix: " at the beginning and end of the trip.",
+          answer: ["coach 2", "coach two"],
+          lineId: "p1-l2",
+          timestamp: 14,
+          evidence: "They each have numbers on the front, and ours is coach 2. Please check that you board the right one, both at this end and when we come back",
+          explanation: "The guide states there are three coaches (distractor: 'three'), and specifies that their group's bus is 'coach 2' for both outbound and return journeys."
+        },
+        {
+          id: "q2",
+          number: 2,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "Go to the ",
+          suffix: " if you get separated from the guide.",
+          answer: ["main gate"],
+          lineId: "p1-l3",
+          timestamp: 36,
+          evidence: "If you lose me, head for the main gate which is opposite the ticket office, and you'll find me there.",
+          explanation: "The guide instructs anyone who gets separated to go to the 'main gate'. The 'ticket office' is mentioned only as a landmark opposite it (distractor)."
+        },
+        {
+          id: "q3",
+          number: 3,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "The ",
+          suffix: " card entitles you to a discount on food and drink in the palace.",
+          answer: ["Freedom Key"],
+          lineId: "p1-l4",
+          timestamp: 56,
+          evidence: "Your pack also contains a card called a Freedom Key. Keep hold of this, as you can use it to get money off in the cafés and restaurant at the palace.",
+          explanation: "The card named 'Freedom Key' provides discounts ('money off') at the palace cafés and restaurant."
+        },
+        {
+          id: "q4",
+          number: 4,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "Get permission from the locals before taking their ",
+          suffix: ".",
+          answer: ["photograph", "photo", "picture"],
+          lineId: "p1-l5",
+          timestamp: 70,
+          evidence: "Many of them wear traditional clothes, so they make a great subject for a photograph. But please ask them if it's OK before doing this.",
+          explanation: "Visitors must ask local residents if it is OK before taking a 'photograph' (or photo/picture) of them."
+        },
+        {
+          id: "q5",
+          number: 5,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "Local people will accept ",
+          suffix: " less than the price they have asked for souvenirs.",
+          answer: ["30%", "30 percent"],
+          lineId: "p1-l6",
+          timestamp: 94,
+          evidence: "30 percent below the asking price would be an acceptable figure, but please don't try to go lower than that.",
+          explanation: "While souvenirs cost around '$20' (distractor), locals expect bargaining and will accept '30 percent' (30%) below the asking price."
+        },
+        {
+          id: "q6",
+          number: 6,
+          part: 1,
+          type: "sentence_completion",
+          prefix: "Avoid ",
+          suffix: " the statue of King Hupugarta.",
+          answer: ["touching"],
+          lineId: "p1-l7",
+          timestamp: 118,
+          evidence: "while nobody will object to you photographing it, they don't like people touching it.",
+          explanation: "Locals do not mind visitors 'photographing' the statue (distractor), but they dislike people 'touching' it."
+        },
+        {
+          id: "q7",
+          number: 7,
+          part: 1,
+          type: "table",
+          contextLabel: "Main attractions — Statue of King Hupugarta in [7] Court",
+          answer: ["Monument"],
+          lineId: "p1-l10",
+          timestamp: 162,
+          evidence: "This is on the right-hand side of Monument Court, the main square inside the palace grounds",
+          explanation: "The statue stands in 'Monument' Court (one-word limit applies)."
+        },
+        {
+          id: "q8",
+          number: 8,
+          part: 1,
+          type: "table",
+          contextLabel: "What you will see — Statue of king covered in real [8]",
+          answer: ["gold"],
+          lineId: "p1-l10",
+          timestamp: 162,
+          evidence: "made of stone with a layer of gold, and dotted with jewels. That's genuine gold, by the way, not just paint.",
+          explanation: "The statue has a layer of genuine 'gold'. Note that 'stone' is the base material and the 'jewels' are fake glass (distractors)."
+        },
+        {
+          id: "q9",
+          number: 9,
+          part: 1,
+          type: "table",
+          contextLabel: "When built or opened — Temple of the Sun: About [9] ago",
+          answer: ["2,700 years", "2700 years"],
+          lineId: "p1-l11",
+          timestamp: 202,
+          evidence: "This is the oldest part of the palace, and is estimated to be about 2,700 years old.",
+          explanation: "The Temple of the Sun is estimated to be '2,700 years' old."
+        },
+        {
+          id: "q10",
+          number: 10,
+          part: 1,
+          type: "table",
+          contextLabel: "What you will see — Many columns, some as high as [10]",
+          answer: ["25 metres", "25 meters", "25 m"],
+          lineId: "p1-l11",
+          timestamp: 202,
+          evidence: "There are 130 of them altogether, each one rising between 20 and 25 metres from the ground",
+          explanation: "The columns rise between 20 metres (lower bound distractor) and '25 metres' high."
+        },
+        {
+          id: "q11",
+          number: 11,
+          part: 1,
+          type: "table",
+          contextLabel: "Main attractions — [11] Chambers in the New Palace",
+          answer: ["Royal"],
+          lineId: "p1-l12",
+          timestamp: 234,
+          evidence: "To the left of the Temple of the Sun is the New Palace, and it's here that you'll find the Royal Chambers.",
+          explanation: "Located inside the New Palace are the 'Royal' Chambers."
+        },
+        {
+          id: "q12",
+          number: 12,
+          part: 1,
+          type: "table",
+          contextLabel: "Main attractions — The palace [12]",
+          answer: ["museum"],
+          lineId: "p1-l13",
+          timestamp: 266,
+          evidence: "although these have now been moved to the palace museum, which is also worth a visit.",
+          explanation: "The valuables were relocated to the palace 'museum'."
+        },
+        {
+          id: "q13",
+          number: 13,
+          part: 1,
+          type: "table",
+          contextLabel: "When built or opened — The palace museum: [13]",
+          answer: ["2011"],
+          lineId: "p1-l13",
+          timestamp: 266,
+          evidence: "This was opened in March 2010, no sorry, 2011.",
+          explanation: "The speaker initially says 'March 2010' as a self-correction distractor before correcting the opening year to '2011'."
+        },
+        {
+          id: "q14",
+          number: 14,
+          part: 1,
+          type: "table",
+          contextLabel: "What you will see — Collection of jewellery, [14] and other historical objects",
+          answer: ["weapons"],
+          lineId: "p1-l13",
+          timestamp: 266,
+          evidence: "As well as valuables like jewellery and other historical objects, the museum also houses an impressive collection of weapons",
+          explanation: "Alongside jewellery and historical objects, the museum displays a collection of 'weapons' (including a 'sword', which is a specific example/distractor)."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE CONFIGURATION
+    // =========================================================================
+    const totalParts = TEST_DATA.parts.length;
+    const totalQuestions = TEST_DATA.questions.length;
+    const defaultTotalSeconds = TEST_DATA.recommendedSeconds || Math.round((totalParts * 450) + 120);
+
+    const state = {
+      activePart: 1,
+      answers: {},         // { "1": "coach 2", ... }
+      flags: {},           // { "1": true, ... }
+      highlights: {},      // { "1": { questionsHtml: "...", transcriptHtml: "..." } }
+      timerRemaining: defaultTotalSeconds,
+      timerPaused: false,
+      isSubmitted: false,
+      scoreSummary: null,
+      history: [],
+      textSize: "normal",
+      playbackRate: 1,
+      locatedQuestionNum: null,
+      activeTranscriptLineId: null
+    };
+
+    // Cloud / Session handles
+    let db = null;
+    let auth = null;
+    let userId = null;
+    let isCloudReady = false;
+    let saveDebounceTimer = null;
+    let currentLocalAudioUrl = null;
+    let timerInterval = null;
+
+    // =========================================================================
+    // 3. HELPER UTILITIES
+    // =========================================================================
+    function formatMMSS(sec) {
+      if (!Number.isFinite(sec) || sec < 0) sec = 0;
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, (m) => (m === "%" ? "%" : " "))
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isAnswerCorrect(userRaw, acceptedList) {
+      const normUser = normalizeAnswer(userRaw);
+      if (!normUser) return false;
+      return acceptedList.some((variant) => {
+        const normVar = normalizeAnswer(variant);
+        if (normUser === normVar) return true;
+        // Also allow "30%" vs "30 percent" equivalence
+        const uAlt = normUser.replace(/%/g, " percent").replace(/\s+/g, " ").trim();
+        const vAlt = normVar.replace(/%/g, " percent").replace(/\s+/g, " ").trim();
+        return uAlt === vAlt;
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-notification");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(el._toastTimer);
+      el._toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    function updateSyncBadge(status, label) {
+      const dot = document.getElementById("sync-dot");
+      const text = document.getElementById("sync-text");
+      if (!dot || !text) return;
+      text.textContent = label;
+      dot.className = "w-2 h-2 rounded-full";
+      if (status === "saving") {
+        dot.classList.add("bg-amber-400", "animate-pulse");
+      } else if (status === "restored") {
+        dot.classList.add("bg-sky-400");
+      } else {
+        dot.classList.add("bg-emerald-400");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 4. FIREBASE AUTHENTICATION & FIRESTORE PERSISTENCE (WITH SAFE FALLBACK)
+    // =========================================================================
+    function getLocalFallbackKey() {
+      return `ielts_session_${TEST_DATA.id}_${userId || "local"}`;
+    }
+
+    async function initCloudAndRestore() {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      let hasFirebase = false;
+
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          if (firebaseConfig && firebaseConfig.apiKey) {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            hasFirebase = true;
+          }
+        }
+      } catch (err) {
+        console.warn("Firebase config unavailable, using local session storage:", err);
+      }
+
+      if (hasFirebase && auth && db) {
+        try {
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          userId = auth.currentUser?.uid || crypto.randomUUID();
+          isCloudReady = true;
+          document.getElementById("session-id-label").textContent = `User: ${userId.slice(0, 8)}...`;
+          document.getElementById("session-badge").title = `Full Session ID: ${userId}`;
+
+          // Fetch saved progress from Firestore strictly following RULE 1 & RULE 3
+          const docRef = doc(db, "artifacts", appId, "users", userId, "listening_progress", TEST_DATA.id);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            applyRestoredPayload(snap.data());
+            updateSyncBadge("restored", "Progress Restored");
+          } else {
+            updateSyncBadge("saved", "All Changes Saved");
+          }
+        } catch (err) {
+          console.warn("Cloud auth/fetch fallback triggered:", err);
+          initLocalSessionFallback();
+        }
+      } else {
+        initLocalSessionFallback();
+      }
+    }
+
+    function initLocalSessionFallback() {
+      let storedUid = sessionStorage.getItem("ielts_visitor_uid");
+      if (!storedUid) {
+        storedUid = "visitor-" + Math.random().toString(36).substring(2, 10);
+        sessionStorage.setItem("ielts_visitor_uid", storedUid);
+      }
+      userId = storedUid;
+      document.getElementById("session-id-label").textContent = `Session: ${userId}`;
+      try {
+        const raw = localStorage.getItem(getLocalFallbackKey());
+        if (raw) {
+          applyRestoredPayload(JSON.parse(raw));
+          updateSyncBadge("restored", "Progress Restored");
+        } else {
+          updateSyncBadge("saved", "All Changes Saved");
+        }
+      } catch (e) {
+        updateSyncBadge("saved", "All Changes Saved");
+      }
+    }
+
+    function applyRestoredPayload(data) {
+      if (!data || typeof data !== "object") return;
+      if (data.answers && typeof data.answers === "object") state.answers = data.answers;
+      if (data.flags && typeof data.flags === "object") state.flags = data.flags;
+      if (data.highlights && typeof data.highlights === "object") state.highlights = data.highlights;
+      if (typeof data.activePart === "number") state.activePart = data.activePart;
+      if (typeof data.timerRemaining === "number" && data.timerRemaining > 0) {
+        state.timerRemaining = data.timerRemaining;
+      }
+      if (typeof data.timerPaused === "boolean") state.timerPaused = data.timerPaused;
+      if (typeof data.isSubmitted === "boolean") state.isSubmitted = data.isSubmitted;
+      if (data.scoreSummary) state.scoreSummary = data.scoreSummary;
+      if (Array.isArray(data.history)) state.history = data.history;
+      if (data.textSize === "large" || data.textSize === "normal") {
+        state.textSize = data.textSize;
+        applyTextSizeClass();
+      }
+    }
+
+    function scheduleAutoSave() {
+      updateSyncBadge("saving", "Saving...");
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        persistProgressNow();
+      }, 450);
+    }
+
+    async function persistProgressNow() {
+      captureCurrentZoneHighlights();
+      const payload = {
+        testId: TEST_DATA.id,
+        activePart: state.activePart,
+        answers: state.answers,
+        flags: state.flags,
+        highlights: state.highlights,
+        timerRemaining: state.timerRemaining,
+        timerPaused: state.timerPaused,
+        isSubmitted: state.isSubmitted,
+        scoreSummary: state.scoreSummary,
+        history: state.history,
+        textSize: state.textSize,
+        updatedAt: new Date().toISOString()
+      };
+
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      if (isCloudReady && db && userId && auth?.currentUser) {
+        try {
+          const docRef = doc(db, "artifacts", appId, "users", userId, "listening_progress", TEST_DATA.id);
+          await setDoc(docRef, payload, { merge: true });
+          updateSyncBadge("saved", "All Changes Saved");
+          return;
+        } catch (err) {
+          console.warn("Firestore save error, falling back to local:", err);
+        }
+      }
+
+      try {
+        localStorage.setItem(getLocalFallbackKey(), JSON.stringify(payload));
+        updateSyncBadge("saved", "All Changes Saved");
+      } catch (e) {
+        updateSyncBadge("saved", "Saved Locally");
+      }
+    }
+
+    // =========================================================================
+    // 5. AUDIO ENGINE & SAFE JUMP HELPER
+    // =========================================================================
+    const audioEl = document.getElementById("audio-engine");
+    const btnPlay = document.getElementById("btn-audio-play");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
+    const scrubber = document.getElementById("audio-scrubber");
+    const currTimeEl = document.getElementById("audio-current-time");
+    const durationEl = document.getElementById("audio-duration");
+    const volumeSlider = document.getElementById("audio-volume");
+    const btnMute = document.getElementById("btn-audio-mute");
+
+    function initAudioEngine() {
+      const configuredSrc = TEST_DATA.audioConfig?.src;
+      if (configuredSrc && configuredSrc !== "AUDIO_SRC_HERE") {
+        audioEl.src = configuredSrc;
+        document.getElementById("audio-status-banner").classList.add("hidden");
+      }
+
+      // Preserve playbackRate on source loads
+      audioEl.addEventListener("loadedmetadata", () => {
+        audioEl.playbackRate = state.playbackRate;
+        scrubber.max = audioEl.duration || 100;
+        durationEl.textContent = formatMMSS(audioEl.duration);
+        document.getElementById("audio-status-banner").classList.add("hidden");
+      });
+
+      audioEl.addEventListener("play", () => {
+        audioEl.playbackRate = state.playbackRate;
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+      });
+
+      audioEl.addEventListener("pause", () => {
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+      });
+
+      audioEl.addEventListener("timeupdate", () => {
+        const cur = audioEl.currentTime || 0;
+        currTimeEl.textContent = formatMMSS(cur);
+        if (!scrubber._isSeeking) {
+          scrubber.value = cur;
+        }
+        syncActiveTranscriptLine(cur);
+      });
+
+      audioEl.addEventListener("error", () => {
+        if (audioEl.src && !audioEl.src.endsWith("AUDIO_SRC_HERE")) {
+          document.getElementById("audio-status-banner").classList.remove("hidden");
+          document.getElementById("audio-status-text").innerHTML =
+            `Audio source could not be loaded. Click <strong>Load Local Audio (.mp3)</strong> to load an audio file from your computer.`;
+        }
+      });
+
+      btnPlay.addEventListener("click", () => {
+        if (!audioEl.src || audioEl.src.endsWith("AUDIO_SRC_HERE")) {
+          showToast("Please load a local .mp3 file first.");
+          document.getElementById("audio-status-banner").classList.remove("hidden");
+          return;
+        }
+        if (audioEl.paused) {
+          audioEl.playbackRate = state.playbackRate;
+          audioEl.play().catch(() => showToast("Unable to start playback."));
+        } else {
+          audioEl.pause();
+        }
+      });
+
+      scrubber.addEventListener("input", () => {
+        scrubber._isSeeking = true;
+        currTimeEl.textContent = formatMMSS(Number(scrubber.value));
+      });
+
+      scrubber.addEventListener("change", () => {
+        const target = Number(scrubber.value);
+        scrubber._isSeeking = false;
+        jumpToSeconds(target, !audioEl.paused);
+      });
+
+      volumeSlider.addEventListener("input", () => {
+        audioEl.volume = Number(volumeSlider.value);
+        audioEl.muted = audioEl.volume === 0;
+        updateMuteIcons();
+      });
+
+      btnMute.addEventListener("click", () => {
+        audioEl.muted = !audioEl.muted;
+        updateMuteIcons();
+      });
+
+      // Speed buttons
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const speed = parseFloat(btn.dataset.speed);
+          state.playbackRate = speed;
+          audioEl.playbackRate = speed;
+          document.querySelectorAll(".speed-btn").forEach((b) => {
+            b.className = "speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition";
+          });
+          btn.className = "speed-btn px-2 py-1 text-xs font-semibold rounded-md bg-white text-teal-700 shadow-sm transition";
+        });
+      });
+
+      // Jump to Current Part
+      document.getElementById("btn-jump-part").addEventListener("click", () => {
+        const startSec = TEST_DATA.audioConfig?.partTimestamps?.[state.activePart] ?? 0;
+        jumpToSeconds(startSec, true);
+      });
+
+      // Load Local Audio (.mp3)
+      document.getElementById("local-audio-input").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (currentLocalAudioUrl) {
+          URL.revokeObjectURL(currentLocalAudioUrl);
+        }
+        currentLocalAudioUrl = URL.createObjectURL(file);
+        audioEl.src = currentLocalAudioUrl;
+        audioEl.playbackRate = state.playbackRate;
+        audioEl.load();
+        document.getElementById("audio-status-banner").classList.add("hidden");
+        showToast(`Loaded audio: ${file.name}`);
+      });
+
+      document.getElementById("btn-dismiss-audio-banner").addEventListener("click", () => {
+        document.getElementById("audio-status-banner").classList.add("hidden");
+      });
+    }
+
+    function updateMuteIcons() {
+      const volOn = document.getElementById("icon-vol-on");
+      const volOff = document.getElementById("icon-vol-off");
+      if (audioEl.muted || audioEl.volume === 0) {
+        volOn.classList.add("hidden");
+        volOff.classList.remove("hidden");
+      } else {
+        volOn.classList.remove("hidden");
+        volOff.classList.add("hidden");
+      }
+    }
+
+    // Safe jumpToSeconds helper checking readyState before seeking
+    function jumpToSeconds(targetSeconds, autoPlay = true) {
+      if (!audioEl.src || audioEl.src.endsWith("AUDIO_SRC_HERE")) {
+        showToast(`Timestamp ${formatMMSS(targetSeconds)} — Load an .mp3 file to play audio.`);
+        return;
+      }
+      const performSeek = () => {
+        const maxDur = Number.isFinite(audioEl.duration) ? audioEl.duration : targetSeconds;
+        audioEl.currentTime = Math.max(0, Math.min(targetSeconds, maxDur));
+        audioEl.playbackRate = state.playbackRate;
+        if (autoPlay) {
+          audioEl.play().catch(() => {});
+        }
+      };
+
+      if (audioEl.readyState >= 1) {
+        performSeek();
+      } else {
+        const onReady = () => {
+          audioEl.removeEventListener("loadedmetadata", onReady);
+          performSeek();
+        };
+        audioEl.addEventListener("loadedmetadata", onReady);
+        audioEl.load();
+      }
+    }
+
+    // =========================================================================
+    // 6. COUNTDOWN TIMER
+    // =========================================================================
+    function startTimerLoop() {
+      clearInterval(timerInterval);
+      renderTimerUI();
+      timerInterval = setInterval(() => {
+        if (state.isSubmitted || state.timerPaused) return;
+        if (state.timerRemaining > 0) {
+          state.timerRemaining -= 1;
+          renderTimerUI();
+          if (state.timerRemaining % 10 === 0) {
+            scheduleAutoSave();
+          }
+          if (state.timerRemaining === 0) {
+            showToast("Time is up! Submitting test automatically.");
+            gradeAndSubmitTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderTimerUI() {
+      const display = document.getElementById("timer-display");
+      const toggleBtn = document.getElementById("btn-timer-toggle");
+      display.textContent = formatMMSS(state.timerRemaining);
+
+      // Turn red in final 5 minutes (<= 300s)
+      if (state.timerRemaining <= 300) {
+        display.classList.remove("text-white");
+        display.classList.add("text-red-400");
+      } else {
+        display.classList.add("text-white");
+        display.classList.remove("text-red-400");
+      }
+
+      toggleBtn.textContent = state.timerPaused ? "Resume" : "Pause";
+    }
+
+    // =========================================================================
+    // 7. RENDERING WORKSPACE (ACTIVE TEST & GRADED REVIEW MODE)
+    // =========================================================================
+    function getQuestionByNumber(num) {
+      return TEST_DATA.questions.find((q) => q.number === num);
+    }
+
+    function renderInlineInput(qNum) {
+      const q = getQuestionByNumber(qNum);
+      const val = state.answers[String(qNum)] || "";
+      const isFlagged = !!state.flags[String(qNum)];
+      let gradedClass = "";
+      let badgeHtml = "";
+
+      if (state.isSubmitted && q) {
+        const correct = isAnswerCorrect(val, q.answer);
+        gradedClass = correct ? "graded-correct" : "graded-incorrect";
+        badgeHtml = correct
+          ? `<span class="inline-flex items-center text-xs font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded ml-1">✓</span>`
+          : `<span class="inline-flex items-center text-xs font-bold text-red-700 bg-red-100 px-1.5 py-0.5 rounded ml-1">✕ <span class="underline ml-1">${escapeHtml(q.answer[0])}</span></span>`;
+      }
+
+      return `
+        <span id="q-anchor-${qNum}" class="inline-flex items-center gap-1.5 flex-wrap align-middle my-0.5 scroll-mt-24">
+          <span class="q-badge">${qNum}</span>
+          <input
+            type="text"
+            data-q-input="${qNum}"
+            value="${escapeHtml(val)}"
+            placeholder="Answer ${qNum}"
+            autocomplete="off"
+            spellcheck="false"
+            ${state.isSubmitted ? "disabled" : ""}
+            class="ielts-input ${gradedClass}"
+            aria-label="Question ${qNum}"
+          />
+          <button
+            type="button"
+            data-flag-btn="${qNum}"
+            title="${isFlagged ? "Unflag Question" : "Flag Question for Review"}"
+            class="px-1.5 py-0.5 rounded text-sm transition ${isFlagged ? "text-amber-500 bg-amber-50 border border-amber-300" : "text-slate-300 hover:text-amber-500"}"
+          >★</button>
+          ${badgeHtml}
+        </span>
+      `;
+    }
+
+    function renderActivePartWorkspace() {
+      const partObj = TEST_DATA.parts.find((p) => p.part === state.activePart) || TEST_DATA.parts[0];
+      const root = document.getElementById("questions-render-root");
+
+      let html = `
+        <div class="bg-white rounded-2xl border border-slate-300 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-[#0f2942]">${escapeHtml(partObj.title)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${escapeHtml(partObj.subtitle)} • Listen carefully and answer all questions</p>
+            </div>
+            <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-full border border-slate-200">
+              Part ${partObj.part} of ${totalParts}
+            </span>
+          </div>
+        </div>
+      `;
+
+      partObj.sections.forEach((sec) => {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 sm:p-7 shadow-xs space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">${escapeHtml(sec.heading)}</h3>
+              <p class="text-sm font-medium text-slate-700 bg-slate-50 border-l-4 border-teal-600 px-3.5 py-2 rounded-r-lg mt-2">
+                ${escapeHtml(sec.instruction)}
+              </p>
+            </div>
+        `;
+
+        if (sec.type === "sentence_completion") {
+          html += `<ol class="space-y-4 list-decimal list-inside marker:font-bold marker:text-slate-700">`;
+          sec.questionNumbers.forEach((qNum) => {
+            const q = getQuestionByNumber(qNum);
+            html += `
+              <li class="leading-relaxed text-slate-800 pl-1">
+                <span>${escapeHtml(q.prefix)}</span>
+                ${renderInlineInput(qNum)}
+                <span>${escapeHtml(q.suffix)}</span>
+              </li>
+            `;
+          });
+          html += `</ol>`;
+        } else if (sec.type === "table_completion") {
+          html += `
+            <div class="overflow-x-auto">
+              <div class="text-center font-bold text-base text-[#0f2942] bg-slate-100 border border-b-0 border-slate-400 rounded-t-xl py-2.5">
+                ${escapeHtml(sec.tableTitle)}
+              </div>
+              <table class="ielts-table rounded-t-none">
+                <thead>
+                  <tr>
+                    ${sec.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sec.rows
+                    .map(
+                      (row) => `
+                    <tr>
+                      ${row
+                        .map((cell) => {
+                          const cellContent = cell.segments
+                            .map((seg) => {
+                              if (typeof seg === "string") return escapeHtml(seg);
+                              if (seg && typeof seg.q === "number") return renderInlineInput(seg.q);
+                              return "";
+                            })
+                            .join("");
+                          return `<td>${cellContent}</td>`;
+                        })
+                        .join("")}
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        html += `</div>`;
+      });
+
+      // Graded Explanations & Transcript Evidence Cards (Shown in Review Mode)
+      if (state.isSubmitted) {
+        const partQuestions = TEST_DATA.questions.filter((q) => q.part === partObj.part);
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 sm:p-7 shadow-xs space-y-4">
+            <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">Detailed Answer Key & Transcript Explanations</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Review distractors and jump directly to each answer in the transcript</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${partQuestions
+                .map((q) => {
+                  const userAns = state.answers[String(q.number)] || "";
+                  const correct = isAnswerCorrect(userAns, q.answer);
+                  const statusBadge = correct
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Correct</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-300">Incorrect</span>`;
+
+                  const promptPreview =
+                    q.type === "sentence_completion"
+                      ? `${escapeHtml(q.prefix)} <strong>[${q.number}]</strong> ${escapeHtml(q.suffix)}`
+                      : escapeHtml(q.contextLabel || `Question ${q.number}`);
+
+                  return `
+                    <div id="review-card-${q.number}" class="rounded-xl border ${correct ? "border-emerald-200 bg-emerald-50/30" : "border-red-200 bg-red-50/30"} p-4 space-y-2.5 transition">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="q-badge">${q.number}</span>
+                          ${statusBadge}
+                          <span class="text-xs text-slate-500 font-mono">${formatMMSS(q.timestamp)}</span>
+                        </div>
+                        <button
+                          type="button"
+                          data-locate-q="${q.number}"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f2942] hover:bg-teal-700 text-white shadow-xs transition flex items-center gap-1.5"
+                        >
+                          <svg class="w-3.5 h-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                          </svg>
+                          <span>Locate in Transcript</span>
+                        </button>
+                      </div>
+
+                      <div class="text-sm text-slate-800">${promptPreview}</div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+                          <span class="text-slate-500 block">Your Answer:</span>
+                          <span class="font-bold ${correct ? "text-emerald-700" : "text-red-700"} text-sm">
+                            ${userAns.trim() ? escapeHtml(userAns) : "(No answer)"}
+                          </span>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+                          <span class="text-slate-500 block">Accepted Answer(s):</span>
+                          <span class="font-bold text-emerald-700 text-sm">
+                            ${q.answer.map((a) => escapeHtml(a)).join(" / ")}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="bg-white border-l-4 border-teal-600 rounded-r-lg p-3 text-xs space-y-1.5">
+                        <div class="text-slate-700 italic">
+                          <span class="font-bold not-italic text-teal-800">Transcript Evidence:</span> "${escapeHtml(q.evidence)}"
+                        </div>
+                        <div class="text-slate-600">
+                          <span class="font-bold text-slate-800">Explanation:</span> ${escapeHtml(q.explanation)}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = html;
+
+      // Restore saved highlights for questions zone if available
+      const savedQHtml = state.highlights?.[String(partObj.part)]?.questionsHtml;
+      if (savedQHtml && !state.isSubmitted) {
+        // Re-apply mark elements safely without overwriting live input values
+        restoreHighlightsIntoZone(root, savedQHtml);
+      }
+
+      bindQuestionEvents();
+      renderBottomNavigation();
+      updateReviewModeLayout();
+    }
+
+    function bindQuestionEvents() {
+      // Text inputs
+      document.querySelectorAll("[data-q-input]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const qNum = e.target.dataset.qInput;
+          state.answers[qNum] = e.target.value;
+          renderBottomNavigation();
+          scheduleAutoSave();
+        });
+      });
+
+      // Flag buttons
+      document.querySelectorAll("[data-flag-btn]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const qNum = btn.dataset.flagBtn;
+          state.flags[qNum] = !state.flags[qNum];
+          renderActivePartWorkspace();
+          scheduleAutoSave();
+        });
+      });
+
+      // Locate in Transcript buttons
+      document.querySelectorAll("[data-locate-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.locateQ);
+          locateQuestionInTranscript(qNum);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. TRANSCRIPT RENDERING, SYNC & EVIDENCE SPOTLIGHTING
+    // =========================================================================
+    function renderTranscriptPane() {
+      const partObj = TEST_DATA.parts.find((p) => p.part === state.activePart) || TEST_DATA.parts[0];
+      document.getElementById("transcript-part-label").textContent = `Part ${partObj.part}`;
+      const container = document.getElementById("transcript-scroll-area");
+
+      container.innerHTML = partObj.transcript
+        .map(
+          (line) => `
+          <div id="transcript-line-${line.id}" data-line-id="${line.id}" class="transcript-line p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-[#0f2942] uppercase tracking-wide">${escapeHtml(line.speaker)}</span>
+              <button
+                type="button"
+                data-jump-seconds="${line.seconds}"
+                class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-teal-100 hover:bg-teal-600 text-teal-800 hover:text-white transition"
+                title="Play from ${formatMMSS(line.seconds)}"
+              >
+                ▶ ${formatMMSS(line.seconds)}
+              </button>
+            </div>
+            <p class="transcript-text text-sm text-slate-800 leading-relaxed" data-raw-text="${escapeHtml(line.text)}">${escapeHtml(line.text)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      // Clickable timestamp jump buttons
+      container.querySelectorAll("[data-jump-seconds]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const secs = Number(btn.dataset.jumpSeconds);
+          jumpToSeconds(secs, true);
+        });
+      });
+    }
+
+    function syncActiveTranscriptLine(currentSec) {
+      if (!state.isSubmitted) return;
+      const partObj = TEST_DATA.parts.find((p) => p.part === state.activePart);
+      if (!partObj) return;
+
+      let matchedLine = null;
+      for (let i = 0; i < partObj.transcript.length; i++) {
+        if (currentSec >= partObj.transcript[i].seconds) {
+          matchedLine = partObj.transcript[i];
+        } else {
+          break;
+        }
+      }
+
+      if (matchedLine && matchedLine.id !== state.activeTranscriptLineId) {
+        state.activeTranscriptLineId = matchedLine.id;
+        document.querySelectorAll(".transcript-line").forEach((el) => el.classList.remove("active-line"));
+        const activeEl = document.getElementById(`transcript-line-${matchedLine.id}`);
+        if (activeEl) {
+          activeEl.classList.add("active-line");
+        }
+      }
+    }
+
+    function locateQuestionInTranscript(qNum) {
+      const q = getQuestionByNumber(qNum);
+      if (!q) return;
+
+      // Switch to question's Part if needed
+      if (state.activePart !== q.part) {
+        state.activePart = q.part;
+        renderActivePartWorkspace();
+      }
+
+      // Re-render clean transcript lines so previous evidence spotlights clear cleanly
+      renderTranscriptPane();
+
+      const lineEl = document.getElementById(`transcript-line-${q.lineId}`);
+      if (lineEl) {
+        lineEl.classList.add("located-line");
+        const textP = lineEl.querySelector(".transcript-text");
+        if (textP && q.evidence) {
+          spotlightEvidenceInElement(textP, q.evidence);
+        }
+        lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const jumpTime = typeof q.timestamp === "number" ? q.timestamp : 0;
+      jumpToSeconds(jumpTime, true);
+    }
+
+    // Whitespace-tolerant phrase spotlighting with fallback to full line highlight
+    function spotlightEvidenceInElement(paragraphEl, evidenceQuote) {
+      const fullText = paragraphEl.textContent || "";
+      const escapedTokens = evidenceQuote
+        .trim()
+        .split(/\s+/)
+        .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      if (escapedTokens.length === 0) return;
+
+      const flexibleRegex = new RegExp(`(${escapedTokens.join("\\s+")})`, "i");
+      const match = fullText.match(flexibleRegex);
+
+      if (match && typeof match.index === "number") {
+        const before = escapeHtml(fullText.slice(0, match.index));
+        const matched = escapeHtml(match[0]);
+        const after = escapeHtml(fullText.slice(match.index + match[0].length));
+        paragraphEl.innerHTML = `${before}<mark class="evidence-phrase">${matched}</mark>${after}`;
+      } else {
+        // Fallback: highlight entire line text
+        paragraphEl.innerHTML = `<mark class="evidence-phrase">${escapeHtml(fullText)}</mark>`;
+      }
+    }
+
+    // =========================================================================
+    // 9. BOTTOM NAVIGATION BAR & PALETTE
+    // =========================================================================
+    function renderBottomNavigation() {
+      // Part Tabs
+      const tabsContainer = document.getElementById("part-tabs-container");
+      tabsContainer.innerHTML = TEST_DATA.parts
+        .map((p) => {
+          const partQs = TEST_DATA.questions.filter((q) => q.part === p.part);
+          const answeredCount = partQs.filter((q) => (state.answers[String(q.number)] || "").trim() !== "").length;
+          const isActive = state.activePart === p.part;
+          return `
+            <button
+              type="button"
+              data-part-tab="${p.part}"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 border ${
+                isActive
+                  ? "bg-[#0f2942] text-white border-[#0f2942] shadow-xs"
+                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
+              }"
+            >
+              <span>Part ${p.part}</span>
+              <span class="px-1.5 py-0.2 rounded-md text-[11px] ${
+                isActive ? "bg-teal-600 text-white" : "bg-white text-slate-600"
+              }">${answeredCount}/${partQs.length}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      tabsContainer.querySelectorAll("[data-part-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetPart = Number(btn.dataset.partTab);
+          if (targetPart !== state.activePart) {
+            captureCurrentZoneHighlights();
+            state.activePart = targetPart;
+            document.getElementById("btn-jump-part").querySelector("span").textContent = `Jump to Part ${targetPart}`;
+            renderActivePartWorkspace();
+            scheduleAutoSave();
+          }
+        });
+      });
+
+      // Question Palette (1–14)
+      const paletteEl = document.getElementById("question-palette");
+      paletteEl.innerHTML = TEST_DATA.questions
+        .map((q) => {
+          const numStr = String(q.number);
+          const ans = (state.answers[numStr] || "").trim();
+          const isFlagged = !!state.flags[numStr];
+
+          let btnClasses = "bg-white hover:bg-slate-100 text-slate-700 border-slate-300";
+          if (state.isSubmitted) {
+            const correct = isAnswerCorrect(ans, q.answer);
+            btnClasses = correct
+              ? "bg-emerald-600 text-white border-emerald-700"
+              : "bg-red-600 text-white border-red-700";
+          } else if (ans !== "") {
+            btnClasses = "bg-[#0f2942] text-white border-[#0f2942]";
+          }
+
+          return `
+            <button
+              type="button"
+              data-palette-q="${q.number}"
+              title="Question ${q.number}${isFlagged ? " (Flagged)" : ""}"
+              class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${btnClasses}"
+            >
+              ${q.number}
+              ${
+                isFlagged
+                  ? `<span class="absolute -top-1.5 -right-1 text-[10px] text-amber-400 drop-shadow">★</span>`
+                  : ""
+              }
+            </button>
+          `;
+        })
+        .join("");
+
+      paletteEl.querySelectorAll("[data-palette-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.paletteQ);
+          const q = getQuestionByNumber(qNum);
+          if (!q) return;
+          if (state.activePart !== q.part) {
+            state.activePart = q.part;
+            renderActivePartWorkspace();
+          }
+          const anchor = document.getElementById(`q-anchor-${qNum}`);
+          if (anchor) {
+            anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+            const inp = anchor.querySelector("input");
+            if (inp && !inp.disabled) inp.focus();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 10. TEXT HIGHLIGHTING (WITH INTERACTIVE CONTROL EXCLUSION)
+    // =========================================================================
+    function initTextHighlighting() {
+      document.addEventListener("mouseup", (e) => {
+        // Ignore clicks on interactive controls
+        if (e.target.closest("input, select, textarea, button, label, .ielts-input, .q-badge")) {
+          return;
+        }
+
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+        const range = selection.getRangeAt(0);
+        const text = selection.toString();
+        if (!text || !text.trim()) return;
+
+        // Ensure selection is inside an allowed highlightable zone
+        const startContainerEl =
+          range.startContainer.nodeType === Node.ELEMENT_NODE
+            ? range.startContainer
+            : range.startContainer.parentElement;
+        const endContainerEl =
+          range.endContainer.nodeType === Node.ELEMENT_NODE
+            ? range.endContainer
+            : range.endContainer.parentElement;
+
+        const zoneStart = startContainerEl?.closest(".highlightable-zone");
+        const zoneEnd = endContainerEl?.closest(".highlightable-zone");
+
+        if (!zoneStart || zoneStart !== zoneEnd) {
+          return;
+        }
+
+        // Do not wrap if selection spans across input/button elements
+        const fragment = range.cloneContents();
+        if (fragment.querySelector("input, select, textarea, button, table, tr, td, th, li")) {
+          selection.removeAllRanges();
+          return;
+        }
+
+        try {
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          mark.title = "Click to remove highlight";
+          range.surroundContents(mark);
+          selection.removeAllRanges();
+          captureCurrentZoneHighlights();
+          scheduleAutoSave();
+        } catch (err) {
+          // Cross-node partial selection fallback
+          selection.removeAllRanges();
+        }
+      });
+
+      // Click existing highlight to remove it
+      document.addEventListener("click", (e) => {
+        const mark = e.target.closest("mark.user-highlight");
+        if (mark) {
+          const parent = mark.parentNode;
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+          captureCurrentZoneHighlights();
+          scheduleAutoSave();
+        }
+      });
+
+      // Clear Highlights button
+      document.getElementById("btn-clear-highlights").addEventListener("click", () => {
+        document.querySelectorAll("mark.user-highlight").forEach((mark) => {
+          const parent = mark.parentNode;
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+        });
+        state.highlights[String(state.activePart)] = {};
+        scheduleAutoSave();
+        showToast(`Cleared highlights in Part ${state.activePart}`);
+      });
+    }
+
+    function captureCurrentZoneHighlights() {
+      const partKey = String(state.activePart);
+      if (!state.highlights[partKey]) state.highlights[partKey] = {};
+      const qZone = document.getElementById("questions-render-root");
+      if (qZone && !state.isSubmitted) {
+        // Store marked text snippets so they can be re-applied cleanly
+        const marks = Array.from(qZone.querySelectorAll("mark.user-highlight")).map((m) => m.textContent);
+        state.highlights[partKey].questionTexts = marks;
+      }
+    }
+
+    function restoreHighlightsIntoZone(rootEl, _unused) {
+      const partKey = String(state.activePart);
+      const texts = state.highlights?.[partKey]?.questionTexts;
+      if (!Array.isArray(texts) || texts.length === 0) return;
+
+      texts.forEach((snippet) => {
+        if (!snippet || snippet.length < 2) return;
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement?.closest("input, button, mark, .q-badge")) continue;
+          const idx = node.nodeValue.indexOf(snippet);
+          if (idx !== -1) {
+            const range = document.createRange();
+            range.setStart(node, idx);
+            range.setEnd(node, idx + snippet.length);
+            const mark = document.createElement("mark");
+            mark.className = "user-highlight";
+            mark.title = "Click to remove highlight";
+            try {
+              range.surroundContents(mark);
+            } catch (e) {}
+            break;
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 11. SCORING, SUBMISSION & SPLIT-SCREEN REVIEW MODE
+    // =========================================================================
+    function handleAttemptSubmit() {
+      if (state.isSubmitted) {
+        openResultsModal();
+        return;
+      }
+
+      const unanswered = TEST_DATA.questions.filter(
+        (q) => !(state.answers[String(q.number)] || "").trim()
+      );
+
+      if (unanswered.length > 0) {
+        const listStr = unanswered.map((q) => `Q${q.number}`).join(", ");
+        document.getElementById("confirm-submit-message").textContent =
+          `You have ${unanswered.length} unanswered question(s) (${listStr}). Are you sure you want to submit your test now?`;
+        const modal = document.getElementById("modal-confirm-submit");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        gradeAndSubmitTest();
+      }
+    }
+
+    function gradeAndSubmitTest() {
+      let correctCount = 0;
+      const partStats = {};
+
+      TEST_DATA.parts.forEach((p) => {
+        partStats[p.part] = { part: p.part, title: p.title, correct: 0, total: 0 };
+      });
+
+      TEST_DATA.questions.forEach((q) => {
+        const userAns = state.answers[String(q.number)] || "";
+        const ok = isAnswerCorrect(userAns, q.answer);
+        if (ok) {
+          correctCount++;
+          partStats[q.part].correct++;
+        }
+        partStats[q.part].total++;
+      });
+
+      const accuracy = Math.round((correctCount / totalQuestions) * 100);
+      const elapsedSec = Math.max(1, defaultTotalSeconds - state.timerRemaining);
+
+      state.isSubmitted = true;
+      state.timerPaused = true;
+      state.scoreSummary = {
+        rawScore: correctCount,
+        total: totalQuestions,
+        accuracy,
+        timeTakenFormatted: formatMMSS(elapsedSec),
+        partBreakdown: Object.values(partStats),
+        submittedAt: new Date().toLocaleString()
+      };
+
+      // Add attempt to history
+      state.history.unshift(state.scoreSummary);
+      updateHistoryCountBadge();
+
+      renderActivePartWorkspace();
+      openResultsModal();
+      scheduleAutoSave();
+    }
+
+    function openResultsModal() {
+      if (!state.scoreSummary) return;
+      const s = state.scoreSummary;
+      document.getElementById("res-raw-score").textContent = `${s.rawScore} / ${s.total}`;
+      document.getElementById("res-accuracy").textContent = `${s.accuracy}%`;
+      document.getElementById("res-time-taken").textContent = s.timeTakenFormatted;
+
+      document.getElementById("res-part-breakdown").innerHTML = s.partBreakdown
+        .map((pb) => {
+          const pct = Math.round((pb.correct / pb.total) * 100);
+          return `
+            <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+              <span class="font-semibold text-slate-800">${escapeHtml(pb.title)}</span>
+              <span class="font-bold text-[#0f2942]">${pb.correct} / ${pb.total} <span class="text-xs font-medium text-slate-500">(${pct}%)</span></span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const modal = document.getElementById("modal-results");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateReviewModeLayout() {
+      const transcriptPane = document.getElementById("transcript-pane");
+      const resizer = document.getElementById("split-resizer");
+      const reviewBanner = document.getElementById("review-mode-banner");
+      const submitBtn = document.getElementById("btn-submit-test");
+
+      if (state.isSubmitted) {
+        transcriptPane.classList.remove("hidden");
+        transcriptPane.classList.add("flex");
+        resizer.classList.remove("hidden");
+        resizer.classList.add("lg:flex");
+        reviewBanner.classList.remove("hidden");
+        submitBtn.textContent = "View Results";
+
+        if (state.scoreSummary) {
+          document.getElementById("review-score-headline").textContent =
+            `Score: ${state.scoreSummary.rawScore} / ${state.scoreSummary.total} (${state.scoreSummary.accuracy}%)`;
+        }
+        renderTranscriptPane();
+      } else {
+        transcriptPane.classList.add("hidden");
+        transcriptPane.classList.remove("flex");
+        resizer.classList.add("hidden");
+        resizer.classList.remove("lg:flex");
+        reviewBanner.classList.add("hidden");
+        submitBtn.textContent = "Submit Test";
+      }
+    }
+
+    function restartTestAttempt() {
+      // Keep completed score history intact; clear active answers, flags, highlights, and timer
+      state.answers = {};
+      state.flags = {};
+      state.highlights = {};
+      state.timerRemaining = defaultTotalSeconds;
+      state.timerPaused = false;
+      state.isSubmitted = false;
+      state.scoreSummary = null;
+      state.activePart = 1;
+      state.locatedQuestionNum = null;
+      state.activeTranscriptLineId = null;
+
+      document.getElementById("modal-results").classList.add("hidden");
+      document.getElementById("modal-results").classList.remove("flex");
+
+      renderTimerUI();
+      renderActivePartWorkspace();
+      scheduleAutoSave();
+      showToast("Test reset! Past scores remain saved in Scores History.");
+    }
+
+    // =========================================================================
+    // 12. SPLIT-PANE RESIZER (DESKTOP)
+    // =========================================================================
+    function initSplitPaneResizer() {
+      const resizer = document.getElementById("split-resizer");
+      const leftPane = document.getElementById("transcript-pane");
+      const workspace = document.getElementById("workspace-container");
+      let isDragging = false;
+
+      resizer.addEventListener("mousedown", () => {
+        isDragging = true;
+        resizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const rect = workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const pct = Math.max(25, Math.min(70, (offsetX / rect.width) * 100));
+        leftPane.style.width = `${pct}%`;
+      });
+
+      document.addEventListener("mouseup", () => {
+        if (isDragging) {
+          isDragging = false;
+          resizer.classList.remove("dragging");
+          document.body.style.cursor = "";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 13. SCORES HISTORY & TEXT SIZE CONTROLS
+    // =========================================================================
+    function updateHistoryCountBadge() {
+      document.getElementById("history-count-badge").textContent = String(state.history.length);
+    }
+
+    function openHistoryModal() {
+      const container = document.getElementById("history-list-container");
+      if (state.history.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-500 text-sm">
+            No completed attempts yet. Complete and submit the test to record your score here!
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.history
+          .map(
+            (item, idx) => `
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-teal-700 uppercase">Attempt #${state.history.length - idx}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.submittedAt || "Completed")}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-extrabold text-[#0f2942]">${item.rawScore} / ${item.total} (${item.accuracy}%)</div>
+                <div class="text-xs text-slate-500">Time: ${escapeHtml(item.timeTakenFormatted)}</div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const modal = document.getElementById("modal-history");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function applyTextSizeClass() {
+      const btn = document.getElementById("btn-text-size");
+      if (state.textSize === "large") {
+        document.body.classList.remove("text-size-normal");
+        document.body.classList.add("text-size-large");
+        btn.textContent = "Text: Large";
+      } else {
+        document.body.classList.remove("text-size-large");
+        document.body.classList.add("text-size-normal");
+        btn.textContent = "Text: Normal";
+      }
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION
+    // =========================================================================
+    async function bootstrap() {
+      document.getElementById("test-title").textContent = TEST_DATA.title;
+      document.getElementById("test-subtitle").textContent =
+        `${totalParts} Part${totalParts > 1 ? "s" : ""} • ${totalQuestions} Questions`;
+
+      initAudioEngine();
+      initTextHighlighting();
+      initSplitPaneResizer();
+
+      // Header & Modal Button Listeners
+      document.getElementById("btn-timer-toggle").addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.timerPaused = !state.timerPaused;
+        renderTimerUI();
+        scheduleAutoSave();
+      });
+
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.timerRemaining = defaultTotalSeconds;
+        state.timerPaused = false;
+        renderTimerUI();
+        scheduleAutoSave();
+        showToast("Timer reset to 12:00");
+      });
+
+      document.getElementById("btn-text-size").addEventListener("click", () => {
+        state.textSize = state.textSize === "normal" ? "large" : "normal";
+        applyTextSizeClass();
+        scheduleAutoSave();
+      });
+
+      document.getElementById("btn-submit-test").addEventListener("click", handleAttemptSubmit);
+
+      document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+        const m = document.getElementById("modal-confirm-submit");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+        const m = document.getElementById("modal-confirm-submit");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+        gradeAndSubmitTest();
+      });
+
+      document.getElementById("btn-close-results").addEventListener("click", () => {
+        const m = document.getElementById("modal-results");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("btn-enter-review").addEventListener("click", () => {
+        const m = document.getElementById("modal-results");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("btn-open-summary").addEventListener("click", openResultsModal);
+      document.getElementById("btn-restart-modal").addEventListener("click", restartTestAttempt);
+      document.getElementById("btn-restart-top").addEventListener("click", restartTestAttempt);
+
+      document.getElementById("btn-history").addEventListener("click", openHistoryModal);
+      document.getElementById("btn-close-history").addEventListener("click", () => {
+        document.getElementById("modal-history").classList.add("hidden");
+        document.getElementById("modal-history").classList.remove("flex");
+      });
+      document.getElementById("btn-close-history-footer").addEventListener("click", () => {
+        document.getElementById("modal-history").classList.add("hidden");
+        document.getElementById("modal-history").classList.remove("flex");
+      });
+
+      // Restore Cloud/Session State then render UI
+      await initCloudAndRestore();
+      updateHistoryCountBadge();
+      renderActivePartWorkspace();
+      startTimerLoop();
+    }
+
+    window.addEventListener("DOMContentLoaded", bootstrap);
+  </script>
+</body>
+</html>
