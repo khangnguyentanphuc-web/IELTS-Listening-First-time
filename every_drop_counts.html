@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Listening Practice — Unit 9: Every Drop Counts (Q1–10)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    body.text-large .readable-content {
+      font-size: 1.075rem;
+      line-height: 1.72;
+    }
+
+    body.text-large .question-prompt-text {
+      font-size: 1.05rem;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* User Highlight Styling */
+    mark.user-highlight {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0.05em 0.2em;
+      border-radius: 0.2em;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    mark.user-highlight:hover {
+      background-color: #facc15;
+      outline: 1px solid #ca8a04;
+    }
+
+    /* Transcript Evidence Spotlight Styling */
+    mark.evidence-phrase {
+      background-color: #bfdbfe;
+      color: #1e3a8a;
+      font-weight: 600;
+      padding: 0.1em 0.3em;
+      border-radius: 0.25rem;
+      border-bottom: 2px solid #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      animation: evidencePulse 1.6s ease-in-out 2;
+    }
+
+    @keyframes evidencePulse {
+      0%, 100% { background-color: #bfdbfe; }
+      50% { background-color: #93c5fd; }
+    }
+
+    /* Active Transcript Line Synced with Playback */
+    .transcript-line.active-line {
+      background-color: #eff6ff;
+      border-left-color: #2563eb;
+      box-shadow: inset 0 0 0 1px #bfdbfe;
+    }
+
+    .transcript-line.located-line {
+      background-color: #dbeafe;
+      border-left-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Custom Range Slider for Audio Scrubber & Volume */
+    input[type="range"].ielts-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].ielts-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+
+    input[type="range"].ielts-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #2563eb;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].ielts-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Split-Pane Resizer on Desktop */
+    @media (min-width: 1024px) {
+      .review-split-container {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        height: calc(100vh - 216px);
+        min-height: 520px;
+      }
+
+      .review-left-pane {
+        overflow-y: auto;
+        height: 100%;
+      }
+
+      .review-right-pane {
+        overflow-y: auto;
+        height: 100%;
+        flex: 1 1 0%;
+        min-width: 320px;
+      }
+
+      .split-resizer {
+        width: 10px;
+        cursor: col-resize;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        touch-action: none;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease;
+      }
+
+      .split-resizer:hover,
+      .split-resizer.dragging {
+        background-color: #dbeafe;
+      }
+
+      .split-resizer-grip {
+        width: 4px;
+        height: 44px;
+        border-radius: 9999px;
+        background-color: #94a3b8;
+      }
+
+      .split-resizer:hover .split-resizer-grip,
+      .split-resizer.dragging .split-resizer-grip {
+        background-color: #2563eb;
+      }
+    }
+
+    /* Subtle scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP HEADER BAR                                                     -->
+  <!-- ===================================================================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Brand + Test Title + Session Badge -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm tracking-tight shrink-0 shadow">
+          IELTS
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="headerTestTitle" class="text-sm sm:text-base font-bold tracking-tight truncate"></h1>
+            <span id="sessionBadge" class="inline-flex items-center gap-1.5 text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700 px-2 py-0.5 rounded-full" title="Isolated Cloud Session ID">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="sessionIdText">Session: Connecting...</span>
+            </span>
+          </div>
+          <p id="headerSubtitle" class="text-xs text-slate-400 truncate"></p>
+        </div>
+      </div>
+
+      <!-- Center: Timer & Live Sync Status -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Timer Box -->
+        <div id="timerContainer" class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 transition-colors">
+          <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span id="timerDisplay" class="mono-num text-sm font-bold text-white">08:00</span>
+          <button id="btnTimerToggle" type="button" class="ml-1 px-2 py-0.5 text-xs font-medium rounded bg-slate-700 hover:bg-slate-600 text-slate-100 transition cursor-pointer" title="Pause or Resume Timer">
+            Pause
+          </button>
+          <button id="btnTimerReset" type="button" class="px-2 py-0.5 text-xs font-medium rounded bg-slate-700/70 hover:bg-slate-600 text-slate-300 transition cursor-pointer" title="Reset Timer">
+            Reset
+          </button>
+        </div>
+
+        <!-- Live Sync Badge -->
+        <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300" title="Cloud Progress Sync Status">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncStatusText">Initializing...</span>
+        </div>
+      </div>
+
+      <!-- Right: Utility & Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btnScoresHistory" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+          Scores History
+        </button>
+        <button id="btnTextSize" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Toggle Text Size">
+          Text: Normal
+        </button>
+        <button id="btnClearHighlights" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer" title="Clear All Text Highlights">
+          Clear Highlights
+        </button>
+        <button id="btnRestartTest" type="button" class="hidden px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+          Restart / Try Again
+        </button>
+        <button id="btnSubmitTest" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
+          Submit Test
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PERSISTENT AUDIO PLAYER BAR                                        -->
+  <!-- ===================================================================== -->
+  <section aria-label="Listening Audio Player" class="bg-white border-b border-slate-200 sticky top-[57px] sm:top-[53px] z-30 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+      <!-- Hidden native audio element -->
+      <audio id="audioEngine" preload="metadata"></audio>
+
+      <!-- Left: Play/Pause + Time + Scrubber -->
+      <div class="flex items-center gap-2.5 flex-1 min-w-[260px]">
+        <button id="btnPlayPause" type="button" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow transition cursor-pointer" aria-label="Play or Pause Audio">
+          <svg id="iconPlay" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+          </svg>
+        </button>
+
+        <span id="audioCurrentTime" class="mono-num text-xs font-semibold text-slate-700 w-11 text-right shrink-0">00:00</span>
+
+        <input id="audioScrubber" type="range" min="0" max="100" step="0.1" value="0" class="ielts-slider flex-1 min-w-[90px]" aria-label="Seek Audio Position" />
+
+        <span id="audioDuration" class="mono-num text-xs font-medium text-slate-500 w-11 shrink-0">00:00</span>
+      </div>
+
+      <!-- Center: Jump to Current Part + Speed Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnJumpCurrentPart" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer">
+          Jump to Current Part
+        </button>
+
+        <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200" role="group" aria-label="Playback Speed">
+          <button type="button" data-speed="0.75" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">0.75x</button>
+          <button type="button" data-speed="1" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md bg-white text-blue-700 shadow-2xs transition cursor-pointer">1x</button>
+          <button type="button" data-speed="1.25" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">1.25x</button>
+          <button type="button" data-speed="1.5" class="speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">1.5x</button>
+        </div>
+      </div>
+
+      <!-- Right: Volume + Mute + Load Local Audio -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button id="btnMuteToggle" type="button" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition cursor-pointer" aria-label="Mute or Unmute Audio" title="Mute / Unmute">
+            <svg id="iconVolumeOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="iconVolumeOff" class="w-4 h-4 hidden text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" class="ielts-slider w-20" aria-label="Volume Control" />
+        </div>
+
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-white cursor-pointer transition shadow-2xs">
+          <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Load Local Audio (.mp3)</span>
+          <input id="localAudioInput" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Subtle Audio Source / Status Banner -->
+    <div id="audioStatusBar" class="bg-slate-50 border-t border-slate-100 px-3 sm:px-5 py-1 text-[11px] text-slate-500 flex items-center justify-between gap-2 flex-wrap">
+      <span id="audioSourceMessage">Audio source placeholder ("AUDIO_SRC_HERE") active. Click "Load Local Audio (.mp3)" to attach your recording file.</span>
+      <span id="audioTrackCue" class="font-mono text-slate-600 font-medium"></span>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN WORKSPACE / REVIEW SPLIT-PANE                                 -->
+  <!-- ===================================================================== -->
+  <main id="mainWorkspace" class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 pb-24">
+    <!-- Active Test Single-Pane Container -->
+    <div id="activeTestView" class="space-y-5"></div>
+
+    <!-- Review Mode Resizable Dual-Pane Split-Screen Container -->
+    <div id="reviewModeView" class="hidden review-split-container rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <!-- Left Pane: Audio Transcript -->
+      <aside id="reviewLeftPane" class="review-left-pane w-full lg:w-[46%] bg-slate-50/80 border-b lg:border-b-0 border-slate-200 p-4 sm:p-5 readable-content">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 sticky top-0 bg-slate-50/95 backdrop-blur-xs z-10 pt-1">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">Audio Transcript</h2>
+            <p class="text-xs text-slate-500">Click any timestamp to jump &amp; play • Select text to highlight</p>
+          </div>
+          <span id="transcriptPartBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800"></span>
+        </div>
+        <div id="transcriptLinesContainer" class="space-y-2.5"></div>
+      </aside>
+
+      <!-- Draggable Divider -->
+      <div id="splitResizer" class="split-resizer hidden lg:flex" role="separator" aria-orientation="vertical" aria-label="Resize transcript and questions panes" title="Drag to resize panes">
+        <div class="split-resizer-grip"></div>
+      </div>
+
+      <!-- Right Pane: Graded Questions & Explanations -->
+      <section id="reviewRightPane" class="review-right-pane bg-white p-4 sm:p-5 space-y-5 readable-content">
+        <div id="reviewBanner" class="rounded-xl bg-gradient-to-r from-slate-900 to-blue-950 text-white p-4 flex flex-wrap items-center justify-between gap-3"></div>
+        <div id="reviewQuestionsContainer" class="space-y-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. BOTTOM NAVIGATION BAR (PART TABS + QUESTION PALETTE)               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 fixed bottom-0 left-0 right-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Dynamic Part Tabs -->
+      <div id="partTabsContainer" class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Listening Parts"></div>
+
+      <!-- Dynamic Question Palette -->
+      <div id="questionPaletteContainer" class="flex items-center gap-1 flex-wrap" aria-label="Question Palette"></div>
+
+      <!-- Palette Legend -->
+      <div class="hidden xl:flex items-center gap-3 text-[11px] font-medium text-slate-600">
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> Unanswered</span>
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Answered</span>
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400 inline-block"></span> ★ Flagged</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MODALS (CONFIRM SUBMIT, SCORE SUMMARY, SCORES HISTORY, TOAST)     -->
+  <!-- ===================================================================== -->
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed top-20 right-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-xs font-medium shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div id="confirmSubmitModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Submit Listening Test?</h3>
+      <p id="confirmSubmitText" class="text-sm text-slate-600"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btnCancelSubmit" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          Keep Working
+        </button>
+        <button id="btnConfirmSubmit" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+          Submit &amp; Grade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Summary Modal -->
+  <div id="scoreSummaryModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Test Completed</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Listening Score Summary</h3>
+        </div>
+        <button id="btnCloseSummaryModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="Close Summary Modal">
+          ✕
+        </button>
+      </div>
+
+      <div id="summaryStatsGrid" class="grid grid-cols-3 gap-3"></div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Per-Part Breakdown</h4>
+        <div id="summaryPartBreakdown" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+        <button id="btnModalTryAgain" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">
+          Restart / Try Again
+        </button>
+        <button id="btnEnterReviewFromModal" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+          Open Transcript Review
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scores History Modal -->
+  <div id="scoresHistoryModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Completed Scores History</h3>
+          <p class="text-xs text-slate-500">Saved automatically to your isolated session profile</p>
+        </div>
+        <button id="btnCloseHistoryModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="Close Scores History">
+          ✕
+        </button>
+      </div>
+      <div id="scoresHistoryList" class="overflow-y-auto space-y-2.5 flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. HARD-CODED TEST DATA & APPLICATION LOGIC                          -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // A. HARD-CODED TEST DATA (UNIT 9: EVERY DROP COUNTS — QUESTIONS 1–10)
+    // =========================================================================
+    const TEST_DATA = {
+      id: "ielts-listening-unit-9-every-drop-counts",
+      title: "Unit 9: Every drop counts",
+      subtitle: "Computer-Delivered IELTS Listening Practice • 1 Part • 10 Questions (Tracks 20 & 21)",
+      // ~8 minutes (480 seconds) scaled for a 1-part / 10-question listening test
+      recommendedSeconds: 480,
+      audioConfig: {
+        src: "./CI45CD2_TRACK20-21.mp3",
+        partTimestamps: {
+          1: 0
+        }
+      },
+      parts: [
+        {
+          partNumber: 1,
+          title: "Part 1 — Tutorial on an Essay on Weather Control",
+          context: "You are going to hear a student (Jo) talking to her tutor about an essay she has written on controlling the weather. Listen carefully and answer Questions 1–10.",
+          audioCue: "Track 20 (Questions 1–5) & Track 21 (Questions 6–10)",
+          transcript: [
+            // Track 20 (Questions 1–5)
+            { id: "t20-l1", seconds: 0, speaker: "Tutor", text: "Hello, Jo. Come in and take a seat. I wanted to talk to you about your essay on weather control." },
+            { id: "t20-l2", seconds: 5, speaker: "Student", text: "Right. What did you think?" },
+            { id: "t20-l3", seconds: 9, speaker: "Tutor", text: "Well, let's start by looking at your introduction. You say that global warming is causing extreme weather conditions around the world." },
+            { id: "t20-l4", seconds: 16, speaker: "Student", text: "That's right, isn't it?" },
+            { id: "t20-l5", seconds: 19, speaker: "Tutor", text: "Well, you need to be careful here. Yes, there is a lot of evidence that this is the case, but the issue is still controversial. You need to specify that many experts believe this is the case, rather than saying, 'This is how it is.'" },
+            { id: "t20-l6", seconds: 31, speaker: "Student", text: "OK." },
+            { id: "t20-l7", seconds: 34, speaker: "Tutor", text: "Then you look at the issues surrounding extreme weather, er, and how it has a negative effect in some countries." },
+            { id: "t20-l8", seconds: 41, speaker: "Student", text: "I was worried that that section was a bit disorganised." },
+            { id: "t20-l9", seconds: 45, speaker: "Tutor", text: "No, not at all. It's very good, but I was slightly surprised when, in the same paragraph, you mentioned an advantage of extreme weather." },
+            { id: "t20-l10", seconds: 53, speaker: "Student", text: "Not the right place for it?" },
+            { id: "t20-l11", seconds: 56, speaker: "Tutor", text: "Not really, no. In fact, I would question the need to put it there at all. At one point you're talking about droughts, hurricanes, floods, etc., and then suddenly you're talking about people being able to sunbathe on the beach in January." },
+            { id: "t20-l12", seconds: 70, speaker: "Student", text: "Ah, I see what you mean. I think I was going to elaborate on that, add more information, but I guess I forgot to do so." },
+            { id: "t20-l13", seconds: 77, speaker: "Tutor", text: "OK, then there's the section on weather-control programmes. This made interesting reading, but your ideas didn't really lead on from each other. Did you write a plan before you did this?" },
+            { id: "t20-l14", seconds: 87, speaker: "Student", text: "Er, no." },
+            { id: "t20-l15", seconds: 90, speaker: "Tutor", text: "Well, you really ought to. Here's an example. You talk about experiments to control hurricanes, then you write about rain-making experiments, and then for no apparent reason, you go back to talking about hurricane control." },
+            { id: "t20-l16", seconds: 103, speaker: "Student", text: "So, a bit messy?" },
+            { id: "t20-l17", seconds: 106, speaker: "Tutor", text: "A bit, yes. Next, you go on to talk about something called 'cloud seeding'. Great, you gave a good, clear explanation about what cloud seeding is, that it's a way of using science and chemistry to make clouds produce rain, and you give some examples of where it's been used." },
+            { id: "t20-l18", seconds: 120, speaker: "Student", text: "So, that section's all right?" },
+            { id: "t20-l19", seconds: 123, speaker: "Tutor", text: "Ah, well, listen to this. 'The chemical silver nitrate is introduced into clouds to encourage them to produce rain.' Silver nitrate?" },
+            { id: "t20-l20", seconds: 132, speaker: "Student", text: "Oh, that was careless. I meant silver iodide." },
+            { id: "t20-l21", seconds: 136, speaker: "Tutor", text: "Exactly, I would hate to think what might happen if you started firing silver nitrate into clouds. OK, finally, the conclusion." },
+            { id: "t20-l22", seconds: 144, speaker: "Student", text: "I always have problems with the conclusion. I never really know what to say." },
+            { id: "t20-l23", seconds: 149, speaker: "Tutor", text: "Well, you summarise your main points and give a few opinions, which is great, but you then start talking about environmental systems. This was not only in the wrong place, but I couldn't see where it fitted in with the rest of the essay generally." },
+            { id: "t20-l24", seconds: 162, speaker: "Student", text: "Right. So, there's a bit of room for improvement, then." },
+
+            // Track 21 (Questions 6–10)
+            { id: "t21-l1", seconds: 168, speaker: "Tutor", text: "All right, let's go back to the section in your essay on cloud seeding. Apart from your silver nitrate / silver iodide mistake, you've missed a few bits out." },
+            { id: "t21-l2", seconds: 176, speaker: "Student", text: "Have I?" },
+            { id: "t21-l3", seconds: 178, speaker: "Tutor", text: "I'm afraid so. What I'd like you to do is talk me through the process of cloud seeding, what it involves and so on, and I'll stop you if you've forgotten something. OK?" },
+            { id: "t21-l4", seconds: 187, speaker: "Student", text: "Fine. Well, first of all silver nitr, er, iodide is fired into the cloud from the ground using a rocket." },
+            { id: "t21-l5", seconds: 194, speaker: "Tutor", text: "Good, and you could mention that sometimes it's dropped from above by aircraft." },
+            { id: "t21-l6", seconds: 200, speaker: "Student", text: "Right, and this is the first stage, the primary stage, which is called static seeding. The silver iodide causes a chemical reaction with the tiny water drops in the cloud, and they freeze." },
+            { id: "t21-l7", seconds: 211, speaker: "Tutor", text: "OK, so you've got millions of tiny ice particles because the water droplets in the cloud freeze. What happens next?" },
+            { id: "t21-l8", seconds: 218, speaker: "Student", text: "Next, er, there's a process called riming. R-I-M-I-N-G. That's when the ice particles, well, they join up to form bigger pieces of ice, and when they're heavy enough, they fall from the sky." },
+            { id: "t21-l9", seconds: 230, speaker: "Tutor", text: "Good, and then?" },
+            { id: "t21-l10", seconds: 233, speaker: "Student", text: "Well, as they fall, they turn to rain or snow. And, er, well, that's it, isn't it?" },
+            { id: "t21-l11", seconds: 240, speaker: "Tutor", text: "Well, usually, yes, but you've mentioned that there's a first stage, a primary stage, so surely you should have mentioned...?" },
+            { id: "t21-l12", seconds: 247, speaker: "Student", text: "Oh, the secondary stage." },
+            { id: "t21-l13", seconds: 250, speaker: "Tutor", text: "Which is known as?" },
+            { id: "t21-l14", seconds: 252, speaker: "Student", text: "Dynamic seeding, of course, how could I have left that bit out? Let me think. OK, so the water droplets turn to ice, and, er ..." },
+            { id: "t21-l15", seconds: 261, speaker: "Tutor", text: "What happens when water freezes? When anything freezes, for that matter. Something that may seem surprising." },
+            { id: "t21-l16", seconds: 268, speaker: "Student", text: "Oh, of course, it releases heat." },
+            { id: "t21-l17", seconds: 272, speaker: "Tutor", text: "Exactly, it releases heat. And what can happen to a cloud when freezing water inside it does this?" },
+            { id: "t21-l18", seconds: 279, speaker: "Student", text: "The cloud gets bigger, and contains even more moisture." },
+            { id: "t21-l19", seconds: 284, speaker: "Tutor", text: "Exactly, and not only do they become bigger, but they also...?" },
+            { id: "t21-l20", seconds: 290, speaker: "Student", text: "They, er, produce storms. No, hang on, that's not right. They last longer, that's it." },
+            { id: "t21-l21", seconds: 297, speaker: "Tutor", text: "Right. They last longer, which means they can be seeded again to produce even more rain." }
+          ]
+        }
+      ],
+      matchingComments: [
+        { code: "A", label: "It is not well organised." },
+        { code: "B", label: "It contains information that is not, or may not be, correct." },
+        { code: "C", label: "It contains information that is not relevant." }
+      ],
+      questions: [
+        // Questions 1–5 (Matching — Track 20)
+        {
+          id: "q1",
+          number: 1,
+          part: 1,
+          type: "matching",
+          prompt: "the introduction",
+          options: ["A", "B", "C"],
+          answer: ["B"],
+          lineId: "t20-l5",
+          timestamp: 19,
+          evidence: "Yes, there is a lot of evidence that this is the case, but the issue is still controversial. You need to specify that many experts believe this is the case, rather than saying, 'This is how it is.'",
+          explanation: "The tutor points out that stating global warming is causing extreme weather as an absolute fact is problematic because the issue is still controversial—matching comment B ('information that is not, or may not be, correct')."
+        },
+        {
+          id: "q2",
+          number: 2,
+          part: 1,
+          type: "matching",
+          prompt: "the description of problems caused by the weather",
+          options: ["A", "B", "C"],
+          answer: ["C"],
+          lineId: "t20-l11",
+          timestamp: 56,
+          evidence: "At one point you're talking about droughts, hurricanes, floods, etc., and then suddenly you're talking about people being able to sunbathe on the beach in January.",
+          explanation: "The tutor explicitly says the section is not disorganised (distractor for A), but objects to mentioning an advantage (sunbathing in January) inside a discussion of weather problems—matching comment C ('information that is not relevant')."
+        },
+        {
+          id: "q3",
+          number: 3,
+          part: 1,
+          type: "matching",
+          prompt: "the section on weather-control programmes",
+          options: ["A", "B", "C"],
+          answer: ["A"],
+          lineId: "t20-l15",
+          timestamp: 90,
+          evidence: "You talk about experiments to control hurricanes, then you write about rain-making experiments, and then for no apparent reason, you go back to talking about hurricane control.",
+          explanation: "Because Jo wrote without a plan, her ideas jump back and forth between hurricane control and rain-making ('a bit messy'), matching comment A ('It is not well organised')."
+        },
+        {
+          id: "q4",
+          number: 4,
+          part: 1,
+          type: "matching",
+          prompt: "the description of cloud seeding",
+          options: ["A", "B", "C"],
+          answer: ["B"],
+          lineId: "t20-l19",
+          timestamp: 123,
+          evidence: "'The chemical silver nitrate is introduced into clouds to encourage them to produce rain.' Silver nitrate?",
+          explanation: "Although the tutor praises the general explanation of cloud seeding, Jo mistakenly wrote 'silver nitrate' instead of 'silver iodide', matching comment B ('contains information that is not, or may not be, correct')."
+        },
+        {
+          id: "q5",
+          number: 5,
+          part: 1,
+          type: "matching",
+          prompt: "the conclusion",
+          options: ["A", "B", "C"],
+          answer: ["C"],
+          lineId: "t20-l23",
+          timestamp: 149,
+          evidence: "you then start talking about environmental systems. This was not only in the wrong place, but I couldn't see where it fitted in with the rest of the essay generally.",
+          explanation: "Summarising main points and giving opinions is fine, but bringing up 'environmental systems' doesn't fit the rest of the essay—matching comment C ('contains information that is not relevant')."
+        },
+
+        // Questions 6–10 (Flow-chart completion — Track 21)
+        {
+          id: "q6",
+          number: 6,
+          part: 1,
+          type: "flow_chart",
+          stageLabel: "Stage 1",
+          prefix: "The chemical silver iodide is introduced into a cloud by a rocket or by",
+          suffix: ".",
+          answer: ["aircraft", "an aircraft"],
+          lineId: "t21-l5",
+          timestamp: 194,
+          evidence: "Good, and you could mention that sometimes it's dropped from above by aircraft.",
+          explanation: "Jo mentions firing silver iodide from the ground using a rocket (distractor), and the tutor adds that it is sometimes dropped from above by 'aircraft'."
+        },
+        {
+          id: "q7",
+          number: 7,
+          part: 1,
+          type: "flow_chart",
+          stageLabel: "Stage 2",
+          prefix: "This causes tiny water drops in the cloud to",
+          suffix: "in a process called static seeding.",
+          answer: ["freeze"],
+          lineId: "t21-l6",
+          timestamp: 200,
+          evidence: "The silver iodide causes a chemical reaction with the tiny water drops in the cloud, and they freeze.",
+          explanation: "In static seeding, silver iodide triggers a chemical reaction causing tiny water drops in the cloud to 'freeze'."
+        },
+        {
+          id: "q8",
+          number: 8,
+          part: 1,
+          type: "flow_chart",
+          stageLabel: "Stage 3",
+          prefix: "Lots of very small pieces of",
+          suffix: "join together in a process called riming.",
+          answer: ["ice"],
+          lineId: "t21-l8",
+          timestamp: 218,
+          evidence: "That's when the ice particles, well, they join up to form bigger pieces of ice, and when they're heavy enough, they fall from the sky.",
+          explanation: "During riming, tiny 'ice' particles join together to form bigger pieces of ice before falling as rain or snow."
+        },
+        {
+          id: "q9",
+          number: 9,
+          part: 1,
+          type: "flow_chart",
+          stageLabel: "Stage 5",
+          prefix: "A secondary effect, known as dynamic seeding, occurs when water that freezes",
+          suffix: ".",
+          answer: ["releases heat"],
+          lineId: "t21-l16",
+          timestamp: 268,
+          evidence: "Oh, of course, it releases heat.",
+          explanation: "In dynamic seeding, freezing water 'releases heat', which warms and expands the cloud."
+        },
+        {
+          id: "q10",
+          number: 10,
+          part: 1,
+          type: "flow_chart",
+          stageLabel: "Stage 6",
+          prefix: "Sometimes this can cause the clouds to grow larger and",
+          suffix: ".",
+          answer: ["last longer"],
+          lineId: "t21-l20",
+          timestamp: 290,
+          evidence: "They, er, produce storms. No, hang on, that's not right. They last longer, that's it.",
+          explanation: "Jo first guesses 'produce storms' (distractor) and self-corrects to 'last longer', allowing the clouds to be seeded again for more rain."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // B. APPLICATION STATE & ISOLATED USER SESSION
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "ielts-listening-app";
+    let firebaseConfig = null;
+    try {
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
+    } catch (e) {
+      console.warn("Firebase config parse warning:", e);
+    }
+
+    let db = null;
+    let auth = null;
+    let currentUserId = null;
+    let localObjectUrl = null;
+    let isSeekingProgrammatically = false;
+    let saveDebounceTimer = null;
+    let timerInterval = null;
+    let locatedEvidenceInfo = null; // { lineId, phrase }
+
+    const defaultState = {
+      activePart: 1,
+      answers: {},       // { [questionId]: string }
+      flags: {},         // { [questionId]: boolean }
+      highlights: {},    // { [partNumber]: [ { id, text, before, after } ] }
+      timerRemaining: TEST_DATA.recommendedSeconds,
+      timerRunning: true,
+      textLarge: false,
+      playbackSpeed: 1,
+      submitted: false,
+      reviewMode: false,
+      lastResult: null,
+      scoreHistory: []
+    };
+
+    let state = structuredClone(defaultState);
+
+    // =========================================================================
+    // C. DOM REFERENCES
+    // =========================================================================
+    const dom = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      headerSubtitle: document.getElementById("headerSubtitle"),
+      sessionIdText: document.getElementById("sessionIdText"),
+      timerContainer: document.getElementById("timerContainer"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      btnTimerToggle: document.getElementById("btnTimerToggle"),
+      btnTimerReset: document.getElementById("btnTimerReset"),
+      syncStatusBadge: document.getElementById("syncStatusBadge"),
+      syncDot: document.getElementById("syncDot"),
+      syncStatusText: document.getElementById("syncStatusText"),
+      btnScoresHistory: document.getElementById("btnScoresHistory"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnRestartTest: document.getElementById("btnRestartTest"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+
+      audioEngine: document.getElementById("audioEngine"),
+      btnPlayPause: document.getElementById("btnPlayPause"),
+      iconPlay: document.getElementById("iconPlay"),
+      iconPause: document.getElementById("iconPause"),
+      audioCurrentTime: document.getElementById("audioCurrentTime"),
+      audioScrubber: document.getElementById("audioScrubber"),
+      audioDuration: document.getElementById("audioDuration"),
+      btnJumpCurrentPart: document.getElementById("btnJumpCurrentPart"),
+      speedButtons: Array.from(document.querySelectorAll(".speed-btn")),
+      btnMuteToggle: document.getElementById("btnMuteToggle"),
+      iconVolumeOn: document.getElementById("iconVolumeOn"),
+      iconVolumeOff: document.getElementById("iconVolumeOff"),
+      volumeSlider: document.getElementById("volumeSlider"),
+      localAudioInput: document.getElementById("localAudioInput"),
+      audioSourceMessage: document.getElementById("audioSourceMessage"),
+      audioTrackCue: document.getElementById("audioTrackCue"),
+
+      activeTestView: document.getElementById("activeTestView"),
+      reviewModeView: document.getElementById("reviewModeView"),
+      reviewLeftPane: document.getElementById("reviewLeftPane"),
+      reviewRightPane: document.getElementById("reviewRightPane"),
+      splitResizer: document.getElementById("splitResizer"),
+      transcriptPartBadge: document.getElementById("transcriptPartBadge"),
+      transcriptLinesContainer: document.getElementById("transcriptLinesContainer"),
+      reviewBanner: document.getElementById("reviewBanner"),
+      reviewQuestionsContainer: document.getElementById("reviewQuestionsContainer"),
+
+      partTabsContainer: document.getElementById("partTabsContainer"),
+      questionPaletteContainer: document.getElementById("questionPaletteContainer"),
+
+      toastBanner: document.getElementById("toastBanner"),
+      toastMessage: document.getElementById("toastMessage"),
+      confirmSubmitModal: document.getElementById("confirmSubmitModal"),
+      confirmSubmitText: document.getElementById("confirmSubmitText"),
+      btnCancelSubmit: document.getElementById("btnCancelSubmit"),
+      btnConfirmSubmit: document.getElementById("btnConfirmSubmit"),
+      scoreSummaryModal: document.getElementById("scoreSummaryModal"),
+      summaryStatsGrid: document.getElementById("summaryStatsGrid"),
+      summaryPartBreakdown: document.getElementById("summaryPartBreakdown"),
+      btnCloseSummaryModal: document.getElementById("btnCloseSummaryModal"),
+      btnModalTryAgain: document.getElementById("btnModalTryAgain"),
+      btnEnterReviewFromModal: document.getElementById("btnEnterReviewFromModal"),
+      scoresHistoryModal: document.getElementById("scoresHistoryModal"),
+      scoresHistoryList: document.getElementById("scoresHistoryList"),
+      btnCloseHistoryModal: document.getElementById("btnCloseHistoryModal")
+    };
+
+    // =========================================================================
+    // D. HELPER FUNCTIONS
+    // =========================================================================
+    function showToast(message) {
+      dom.toastMessage.textContent = message;
+      dom.toastBanner.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        dom.toastBanner.classList.add("hidden");
+      }, 3200);
+    }
+
+    function setSyncStatus(status, label) {
+      dom.syncStatusText.textContent = label;
+      dom.syncDot.className = "w-2 h-2 rounded-full";
+      if (status === "saving") {
+        dom.syncDot.classList.add("bg-amber-400", "animate-pulse");
+      } else if (status === "saved") {
+        dom.syncDot.classList.add("bg-emerald-400");
+      } else if (status === "restored") {
+        dom.syncDot.classList.add("bg-sky-400");
+      } else {
+        dom.syncDot.classList.add("bg-slate-400");
+      }
+    }
+
+    function formatMMSS(totalSeconds) {
+      if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return "00:00";
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = Math.floor(totalSeconds % 60);
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function normalizeAnswer(val) {
+      return String(val || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?;:]+$/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function isQuestionCorrect(question, userAnswer) {
+      const normUser = normalizeAnswer(userAnswer);
+      if (!normUser) return false;
+      const acceptable = Array.isArray(question.answer) ? question.answer : [question.answer];
+      return acceptable.some((ans) => normalizeAnswer(ans) === normUser);
+    }
+
+    function getPartQuestions(partNum) {
+      return TEST_DATA.questions.filter((q) => q.part === partNum);
+    }
+
+    function getTranscriptLineById(lineId) {
+      for (const part of TEST_DATA.parts) {
+        const found = part.transcript.find((l) => l.id === lineId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // E. FIREBASE AUTH & FIRESTORE PERSISTENCE
+    // =========================================================================
+    async function initCloudSession() {
+      if (!firebaseConfig) {
+        currentUserId = "local-guest-" + Math.random().toString(36).slice(2, 8);
+        dom.sessionIdText.textContent = `Session: ${currentUserId}`;
+        setSyncStatus("saved", "All Changes Saved (Local)");
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUserId = auth.currentUser?.uid || crypto.randomUUID();
+        dom.sessionIdText.textContent = `Session: ${currentUserId}`;
+
+        await loadProgressFromCloud();
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        currentUserId = currentUserId || ("guest-" + Math.random().toString(36).slice(2, 8));
+        dom.sessionIdText.textContent = `Session: ${currentUserId}`;
+        setSyncStatus("offline", "Offline Mode");
+      }
+    }
+
+    function getProgressDocRef() {
+      if (!db || !currentUserId) return null;
+      return doc(db, "artifacts", appId, "users", currentUserId, "listening_progress", TEST_DATA.id);
+    }
+
+    async function loadProgressFromCloud() {
+      const ref = getProgressDocRef();
+      if (!ref) return;
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          state = {
+            ...structuredClone(defaultState),
+            ...data,
+            answers: data.answers || {},
+            flags: data.flags || {},
+            highlights: data.highlights || {},
+            scoreHistory: Array.isArray(data.scoreHistory) ? data.scoreHistory : []
+          };
+          applyTextSizePreference();
+          applyPlaybackSpeed(state.playbackSpeed || 1);
+          renderAll();
+          setSyncStatus("restored", "Progress Restored");
+          showToast("Progress restored from your session.");
+        } else {
+          setSyncStatus("saved", "All Changes Saved");
+        }
+      } catch (err) {
+        console.error("Failed to load cloud progress:", err);
+        setSyncStatus("offline", "Sync Paused");
+      }
+    }
+
+    function scheduleSaveProgress() {
+      setSyncStatus("saving", "Saving...");
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(async () => {
+        const ref = getProgressDocRef();
+        if (!ref) {
+          setSyncStatus("saved", "All Changes Saved");
+          return;
+        }
+        try {
+          await setDoc(ref, {
+            testId: TEST_DATA.id,
+            activePart: state.activePart,
+            answers: state.answers,
+            flags: state.flags,
+            highlights: state.highlights,
+            timerRemaining: state.timerRemaining,
+            timerRunning: state.timerRunning,
+            textLarge: state.textLarge,
+            playbackSpeed: state.playbackSpeed,
+            submitted: state.submitted,
+            reviewMode: state.reviewMode,
+            lastResult: state.lastResult,
+            scoreHistory: state.scoreHistory,
+            updatedAt: Date.now()
+          }, { merge: true });
+          setSyncStatus("saved", "All Changes Saved");
+        } catch (err) {
+          console.error("Error saving progress:", err);
+          setSyncStatus("offline", "Sync Retry Needed");
+        }
+      }, 300);
+    }
+
+    // =========================================================================
+    // F. AUDIO ENGINE & SAFE SEEKING
+    // =========================================================================
+    function initAudioPlayer() {
+      const src = TEST_DATA.audioConfig?.src;
+      if (src && src !== "AUDIO_SRC_HERE") {
+        dom.audioEngine.src = src;
+        dom.audioSourceMessage.textContent = `Configured audio loaded: ${src}`;
+      } else {
+        dom.audioSourceMessage.textContent = `Placeholder source ("AUDIO_SRC_HERE") active. Use "Load Local Audio (.mp3)" to play your recording.`;
+      }
+
+      dom.audioEngine.volume = parseFloat(dom.volumeSlider.value);
+      applyPlaybackSpeed(state.playbackSpeed || 1);
+
+      dom.btnPlayPause.addEventListener("click", () => {
+        if (dom.audioEngine.paused) {
+          dom.audioEngine.play().catch(() => {
+            showToast("No playable audio loaded yet. Click 'Load Local Audio (.mp3)' to select a file.");
+          });
+        } else {
+          dom.audioEngine.pause();
+        }
+      });
+
+      dom.audioEngine.addEventListener("play", () => {
+        dom.iconPlay.classList.add("hidden");
+        dom.iconPause.classList.remove("hidden");
+      });
+
+      dom.audioEngine.addEventListener("pause", () => {
+        dom.iconPlay.classList.remove("hidden");
+        dom.iconPause.classList.add("hidden");
+      });
+
+      dom.audioEngine.addEventListener("loadedmetadata", () => {
+        const dur = dom.audioEngine.duration || 0;
+        dom.audioDuration.textContent = formatMMSS(dur);
+        dom.audioScrubber.max = dur > 0 ? dur : 100;
+        dom.audioEngine.playbackRate = state.playbackSpeed || 1;
+      });
+
+      dom.audioEngine.addEventListener("timeupdate", () => {
+        if (isSeekingProgrammatically) return;
+        const curr = dom.audioEngine.currentTime || 0;
+        const dur = dom.audioEngine.duration || 0;
+        dom.audioCurrentTime.textContent = formatMMSS(curr);
+        if (dur > 0) {
+          dom.audioScrubber.max = dur;
+          dom.audioScrubber.value = curr;
+        }
+        updateActiveTranscriptLine(curr);
+      });
+
+      dom.audioScrubber.addEventListener("input", () => {
+        const target = parseFloat(dom.audioScrubber.value) || 0;
+        dom.audioCurrentTime.textContent = formatMMSS(target);
+        jumpToSeconds(target, false);
+      });
+
+      dom.btnJumpCurrentPart.addEventListener("click", () => {
+        const partStart = TEST_DATA.audioConfig?.partTimestamps?.[state.activePart] ?? 0;
+        jumpToSeconds(partStart, true);
+        showToast(`Jumped to Part ${state.activePart} (${formatMMSS(partStart)})`);
+      });
+
+      dom.speedButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const speed = parseFloat(btn.dataset.speed);
+          applyPlaybackSpeed(speed);
+          scheduleSaveProgress();
+        });
+      });
+
+      dom.volumeSlider.addEventListener("input", () => {
+        const vol = parseFloat(dom.volumeSlider.value);
+        dom.audioEngine.volume = vol;
+        dom.audioEngine.muted = vol === 0;
+        updateVolumeIcon();
+      });
+
+      dom.btnMuteToggle.addEventListener("click", () => {
+        dom.audioEngine.muted = !dom.audioEngine.muted;
+        if (!dom.audioEngine.muted && dom.audioEngine.volume === 0) {
+          dom.audioEngine.volume = 0.7;
+          dom.volumeSlider.value = 0.7;
+        }
+        updateVolumeIcon();
+      });
+
+      dom.localAudioInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (localObjectUrl) {
+          URL.revokeObjectURL(localObjectUrl);
+        }
+        localObjectUrl = URL.createObjectURL(file);
+        const preservedSpeed = state.playbackSpeed || 1;
+        dom.audioEngine.src = localObjectUrl;
+        dom.audioEngine.load();
+        dom.audioEngine.playbackRate = preservedSpeed;
+        dom.audioSourceMessage.textContent = `Loaded local file: ${file.name}`;
+        showToast(`Loaded audio: ${file.name}`);
+      });
+    }
+
+    function applyPlaybackSpeed(speed) {
+      state.playbackSpeed = speed;
+      dom.audioEngine.playbackRate = speed;
+      dom.speedButtons.forEach((btn) => {
+        const active = parseFloat(btn.dataset.speed) === speed;
+        btn.className = active
+          ? "speed-btn px-2 py-1 text-xs font-semibold rounded-md bg-white text-blue-700 shadow-2xs transition cursor-pointer"
+          : "speed-btn px-2 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+    }
+
+    function updateVolumeIcon() {
+      const muted = dom.audioEngine.muted || dom.audioEngine.volume === 0;
+      dom.iconVolumeOn.classList.toggle("hidden", muted);
+      dom.iconVolumeOff.classList.toggle("hidden", !muted);
+    }
+
+    function jumpToSeconds(targetSeconds, autoPlay = true) {
+      const safeSec = Math.max(0, Number(targetSeconds) || 0);
+      const audio = dom.audioEngine;
+
+      if (!audio.src || audio.src.endsWith("/AUDIO_SRC_HERE")) {
+        dom.audioCurrentTime.textContent = formatMMSS(safeSec);
+        dom.audioScrubber.value = safeSec;
+        if (autoPlay) {
+          showToast(`Cue at ${formatMMSS(safeSec)} — load an audio file (.mp3) to hear playback.`);
+        }
+        return;
+      }
+
+      const performSeek = () => {
+        isSeekingProgrammatically = true;
+        const maxDur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : safeSec;
+        audio.currentTime = Math.min(safeSec, maxDur);
+        audio.playbackRate = state.playbackSpeed || 1;
+        dom.audioCurrentTime.textContent = formatMMSS(audio.currentTime);
+        dom.audioScrubber.value = audio.currentTime;
+        isSeekingProgrammatically = false;
+        if (autoPlay) {
+          audio.play().catch(() => {});
+        }
+      };
+
+      if (audio.readyState >= 1) {
+        performSeek();
+      } else {
+        const onMeta = () => {
+          audio.removeEventListener("loadedmetadata", onMeta);
+          performSeek();
+        };
+        audio.addEventListener("loadedmetadata", onMeta);
+      }
+    }
+
+    function updateActiveTranscriptLine(currentSec) {
+      if (!state.reviewMode) return;
+      const partObj = TEST_DATA.parts.find((p) => p.partNumber === state.activePart);
+      if (!partObj) return;
+
+      let activeLineId = null;
+      for (let i = 0; i < partObj.transcript.length; i++) {
+        const line = partObj.transcript[i];
+        const nextLine = partObj.transcript[i + 1];
+        if (currentSec >= line.seconds && (!nextLine || currentSec < nextLine.seconds)) {
+          activeLineId = line.id;
+          break;
+        }
+      }
+
+      dom.transcriptLinesContainer.querySelectorAll(".transcript-line").forEach((el) => {
+        el.classList.toggle("active-line", el.dataset.lineId === activeLineId);
+      });
+
+      if (activeLineId) {
+        const activeLineObj = partObj.transcript.find((l) => l.id === activeLineId);
+        const trackLabel = activeLineObj && activeLineObj.id.startsWith("t21") ? "Track 21 (Q6–10)" : "Track 20 (Q1–5)";
+        dom.audioTrackCue.textContent = `${trackLabel} • ${activeLineObj?.speaker || ""}`;
+      }
+    }
+
+    // =========================================================================
+    // G. COUNTDOWN TIMER
+    // =========================================================================
+    function initTimer() {
+      updateTimerDisplay();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerRunning && !state.submitted && state.timerRemaining > 0) {
+          state.timerRemaining -= 1;
+          updateTimerDisplay();
+          if (state.timerRemaining === 0) {
+            state.timerRunning = false;
+            showToast("Time is up! Submitting your test...");
+            finalizeSubmission();
+          }
+        }
+      }, 1000);
+
+      dom.btnTimerToggle.addEventListener("click", () => {
+        if (state.submitted) return;
+        state.timerRunning = !state.timerRunning;
+        updateTimerDisplay();
+        scheduleSaveProgress();
+      });
+
+      dom.btnTimerReset.addEventListener("click", () => {
+        state.timerRemaining = TEST_DATA.recommendedSeconds;
+        state.timerRunning = !state.submitted;
+        updateTimerDisplay();
+        scheduleSaveProgress();
+        showToast("Timer reset.");
+      });
+    }
+
+    function updateTimerDisplay() {
+      dom.timerDisplay.textContent = formatMMSS(state.timerRemaining);
+      dom.btnTimerToggle.textContent = state.timerRunning ? "Pause" : "Resume";
+
+      // Turn red in final 5 minutes (<= 300 seconds)
+      const isUrgent = state.timerRemaining <= 300;
+      if (isUrgent) {
+        dom.timerContainer.className = "flex items-center gap-1.5 bg-rose-950/90 border border-rose-500 rounded-lg px-2.5 py-1.5 text-rose-200 transition-colors";
+        dom.timerDisplay.className = "mono-num text-sm font-extrabold text-rose-300";
+      } else {
+        dom.timerContainer.className = "flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white transition-colors";
+        dom.timerDisplay.className = "mono-num text-sm font-bold text-white";
+      }
+    }
+
+    // =========================================================================
+    // H. TEXT HIGHLIGHTING (PERSISTENT PER PART, IGNORING FORM CONTROLS)
+    // =========================================================================
+    function isInsideInteractiveControl(node) {
+      if (!node) return false;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return false;
+      return Boolean(el.closest("input, select, textarea, button, label"));
+    }
+
+    function isHighlightableContainer(node) {
+      if (!node) return false;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return false;
+      return Boolean(el.closest(".highlightable-zone"));
+    }
+
+    function initTextHighlighting() {
+      document.addEventListener("mouseup", (e) => {
+        if (isInsideInteractiveControl(e.target)) return;
+
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+        const range = selection.getRangeAt(0);
+        const selectedText = selection.toString().trim();
+        if (!selectedText) return;
+
+        if (!isHighlightableContainer(range.startContainer) || !isHighlightableContainer(range.endContainer)) {
+          return;
+        }
+
+        // Avoid wrapping across interactive controls
+        const fragment = range.extractContents();
+        if (fragment.querySelector && fragment.querySelector("input, select, textarea, button")) {
+          range.insertNode(fragment);
+          selection.removeAllRanges();
+          return;
+        }
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.dataset.highlightId = "hl-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+        mark.title = "Click to remove highlight";
+        mark.appendChild(fragment);
+
+        range.insertNode(mark);
+        selection.removeAllRanges();
+
+        savePartHighlightsFromDom(state.activePart);
+        scheduleSaveProgress();
+      });
+
+      // Click existing highlight to remove
+      document.addEventListener("click", (e) => {
+        const mark = e.target.closest("mark.user-highlight");
+        if (!mark) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        const parent = mark.parentNode;
+        if (!parent) return;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+
+        savePartHighlightsFromDom(state.activePart);
+        scheduleSaveProgress();
+        showToast("Highlight removed.");
+      });
+
+      dom.btnClearHighlights.addEventListener("click", () => {
+        state.highlights = {};
+        renderAll();
+        scheduleSaveProgress();
+        showToast("All highlights cleared.");
+      });
+    }
+
+    function savePartHighlightsFromDom(partNum) {
+      const zones = document.querySelectorAll(".highlightable-zone");
+      const recorded = [];
+      zones.forEach((zone) => {
+        zone.querySelectorAll("mark.user-highlight").forEach((m) => {
+          recorded.push({
+            id: m.dataset.highlightId,
+            text: m.textContent
+          });
+        });
+      });
+      state.highlights[partNum] = recorded;
+    }
+
+    function applySavedHighlightsToZone(containerEl, partNum) {
+      const savedList = state.highlights?.[partNum] || [];
+      if (!savedList.length || !containerEl) return;
+
+      savedList.forEach((hl) => {
+        if (!hl?.text) return;
+        highlightFirstOccurrenceInElement(containerEl, hl.text, hl.id);
+      });
+    }
+
+    function highlightFirstOccurrenceInElement(rootEl, phrase, highlightId) {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement?.closest("mark, input, select, textarea, button, script, style")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      let node;
+      while ((node = walker.nextNode())) {
+        const idx = node.nodeValue.indexOf(phrase);
+        if (idx !== -1) {
+          const range = document.createRange();
+          range.setStart(node, idx);
+          range.setEnd(node, idx + phrase.length);
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          mark.dataset.highlightId = highlightId || ("hl-" + Math.random().toString(36).slice(2, 7));
+          mark.title = "Click to remove highlight";
+          range.surroundContents(mark);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // I. RENDERING: ACTIVE TEST VIEW
+    // =========================================================================
+    function renderHeaderAndMeta() {
+      dom.headerTestTitle.textContent = TEST_DATA.title;
+      const totalParts = TEST_DATA.parts.length;
+      const totalQs = TEST_DATA.questions.length;
+      dom.headerSubtitle.textContent = `${totalParts} ${totalParts === 1 ? "Part" : "Parts"} • ${totalQs} Questions • ${TEST_DATA.subtitle}`;
+
+      dom.btnRestartTest.classList.toggle("hidden", !state.submitted);
+      dom.btnSubmitTest.classList.toggle("hidden", state.submitted);
+    }
+
+    function renderActiveTestView() {
+      const partObj = TEST_DATA.parts.find((p) => p.partNumber === state.activePart) || TEST_DATA.parts[0];
+      const partQuestions = getPartQuestions(partObj.partNumber);
+      const matchingQs = partQuestions.filter((q) => q.type === "matching");
+      const flowChartQs = partQuestions.filter((q) => q.type === "flow_chart");
+
+      let html = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs highlightable-zone readable-content">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Listening Section ${partObj.partNumber}</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${partObj.title}</h2>
+            </div>
+            <span class="text-xs font-mono font-medium bg-slate-100 text-slate-700 px-3 py-1 rounded-full">${partObj.audioCue}</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed">${partObj.context}</p>
+        </div>
+      `;
+
+      // Block 1: Questions 1–5 (Matching)
+      if (matchingQs.length > 0) {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5 highlightable-zone readable-content">
+            <div class="border-b border-slate-100 pb-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Questions 1–5 (Matching)</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">NB: You may use any letter more than once</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">
+                What comment does the tutor make about each part of the student's essay? Write the correct letter, <strong>A–C</strong>, next to Questions 1–5.
+              </p>
+            </div>
+
+            <!-- Comments Reference Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">Comments</div>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                ${TEST_DATA.matchingComments.map((c) => `
+                  <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold mr-2">${c.code}</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-800">${c.label}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Question Cards 1–5 -->
+            <div class="space-y-3">
+              ${matchingQs.map((q) => renderMatchingQuestionCard(q)).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // Block 2: Questions 6–10 (Flow-chart completion)
+      if (flowChartQs.length > 0) {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5 highlightable-zone readable-content">
+            <div class="border-b border-slate-100 pb-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Questions 6–10 (Flow-chart completion)</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">Write NO MORE THAN TWO WORDS for each answer</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">
+                Complete the flow chart below describing the <strong>Cloud seeding</strong> process.
+              </p>
+            </div>
+
+            <!-- Flow-Chart Visual Diagram + Table -->
+            <div class="rounded-xl border border-blue-100 bg-gradient-to-br from-sky-50/70 via-white to-blue-50/50 p-4 sm:p-5 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-5 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                  <span class="text-sm font-bold text-slate-900">Cloud Seeding Process Flow Chart</span>
+                </div>
+                <span class="text-xs text-slate-500">Static seeding → Riming → Precipitation → Dynamic seeding</span>
+              </div>
+
+              <!-- Visual Step Flow Strip -->
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 text-center">
+                ${flowChartQs.map((q, idx) => {
+                  const val = state.answers[q.id] || "";
+                  const filled = Boolean(val.trim());
+                  return `
+                    <div class="rounded-xl border ${filled ? "border-blue-300 bg-blue-50/70" : "border-slate-200 bg-white"} p-2.5 flex flex-col justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wide text-blue-700">${q.stageLabel || `Step ${idx + 1}`}</span>
+                      <span class="text-xs font-bold text-slate-800 my-1">Q${q.number}</span>
+                      <span class="text-xs font-mono truncate px-1.5 py-0.5 rounded ${filled ? "bg-blue-600 text-white font-semibold" : "bg-slate-100 text-slate-400"}">${filled ? val : "______"}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Structured Flow-Chart Table -->
+              <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                      <th class="py-2.5 px-4 w-32">Stage</th>
+                      <th class="py-2.5 px-4">Process</th>
+                      <th class="py-2.5 px-4 w-16 text-center">Flag</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${renderFlowChartRowsWithStage4(flowChartQs)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      dom.activeTestView.innerHTML = html;
+      attachActiveTestListeners();
+      applySavedHighlightsToZone(dom.activeTestView, partObj.partNumber);
+    }
+
+    function renderMatchingQuestionCard(q) {
+      const selected = state.answers[q.id] || "";
+      const flagged = Boolean(state.flags[q.id]);
+
+      return `
+        <div id="card-${q.id}" class="rounded-xl border ${flagged ? "border-amber-400 bg-amber-50/30" : "border-slate-200 bg-white"} p-4 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0 mono-num">${q.number}</span>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Essay Part</div>
+                <div class="question-prompt-text font-semibold text-slate-900">${q.prompt}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+              <!-- Radio buttons A-C -->
+              <div class="inline-flex items-center gap-1.5" role="radiogroup" aria-label="Question ${q.number} options">
+                ${q.options.map((opt) => {
+                  const checked = selected === opt;
+                  return `
+                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition ${
+                      checked
+                        ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                        : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-300"
+                    }">
+                      <input type="radio" name="q_${q.id}" value="${opt}" ${checked ? "checked" : ""} data-qid="${q.id}" class="sr-only q-radio" />
+                      <span>${opt}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Dropdown fallback/companion -->
+              <select data-qid="${q.id}" aria-label="Select comment for Question ${q.number}" class="q-select text-xs font-semibold rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-slate-800 focus:border-blue-500 focus:outline-none">
+                <option value="">--</option>
+                ${q.options.map((opt) => `<option value="${opt}" ${selected === opt ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
+
+              <!-- Flag button -->
+              <button type="button" data-flag-qid="${q.id}" class="q-flag-btn p-2 rounded-lg border text-xs font-bold transition cursor-pointer ${
+                flagged ? "bg-amber-400 text-slate-950 border-amber-500" : "bg-white hover:bg-slate-100 text-slate-500 border-slate-300"
+              }" title="Flag Question ${q.number} for review" aria-pressed="${flagged}">
+                ★
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlowChartRowsWithStage4(flowChartQs) {
+      // Insert Stage 4 ("These fall from the sky, turning to rain or snow.") right after Q8 (Stage 3)
+      const rows = [];
+      flowChartQs.forEach((q) => {
+        const val = state.answers[q.id] || "";
+        const flagged = Boolean(state.flags[q.id]);
+        rows.push(`
+          <tr id="card-${q.id}" class="${flagged ? "bg-amber-50/40" : ""}">
+            <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${q.stageLabel || ""}</td>
+            <td class="py-3 px-4 text-slate-800 leading-relaxed question-prompt-text">
+              <span>${q.prefix}</span>
+              <span class="inline-flex items-center align-baseline mx-1">
+                <span class="px-1.5 py-0.5 text-xs font-bold rounded bg-blue-100 text-blue-800 mr-1 mono-num">${q.number}</span>
+                <input
+                  type="text"
+                  value="${escapeAttr(val)}"
+                  data-qid="${q.id}"
+                  placeholder="1–2 words"
+                  aria-label="Answer for Question ${q.number}"
+                  class="q-text-input w-36 sm:w-44 px-2.5 py-1 text-sm font-semibold rounded-lg border-2 ${
+                    val.trim() ? "border-blue-500 bg-blue-50/40 text-slate-900" : "border-slate-300 bg-white text-slate-900"
+                  } focus:border-blue-600 focus:outline-none"
+                />
+              </span>
+              <span>${q.suffix}</span>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button type="button" data-flag-qid="${q.id}" class="q-flag-btn p-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
+                flagged ? "bg-amber-400 text-slate-950 border-amber-500" : "bg-white hover:bg-slate-100 text-slate-500 border-slate-300"
+              }" title="Flag Question ${q.number}" aria-pressed="${flagged}">
+                ★
+              </button>
+            </td>
+          </tr>
+        `);
+
+        if (q.number === 8) {
+          rows.push(`
+            <tr class="bg-slate-50/70">
+              <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">Stage 4</td>
+              <td colspan="2" class="py-3 px-4 text-slate-700">These fall from the sky, turning to rain or snow.</td>
+            </tr>
+          `);
+        }
+      });
+      return rows.join("");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function attachActiveTestListeners() {
+      dom.activeTestView.querySelectorAll(".q-radio").forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const qid = e.target.dataset.qid;
+          state.answers[qid] = e.target.value;
+          renderActiveTestView();
+          renderBottomNav();
+          scheduleSaveProgress();
+        });
+      });
+
+      dom.activeTestView.querySelectorAll(".q-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const qid = e.target.dataset.qid;
+          state.answers[qid] = e.target.value;
+          renderActiveTestView();
+          renderBottomNav();
+          scheduleSaveProgress();
+        });
+      });
+
+      dom.activeTestView.querySelectorAll(".q-text-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const qid = e.target.dataset.qid;
+          state.answers[qid] = e.target.value;
+          renderBottomNav();
+          scheduleSaveProgress();
+        });
+      });
+
+      dom.activeTestView.querySelectorAll(".q-flag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.flagQid;
+          state.flags[qid] = !state.flags[qid];
+          renderActiveTestView();
+          renderBottomNav();
+          scheduleSaveProgress();
+        });
+      });
+    }
+
+    // =========================================================================
+    // J. SCORING, SUMMARY MODAL & TRANSCRIPT-LINKED REVIEW MODE
+    // =========================================================================
+    function initSubmissionAndReview() {
+      dom.btnSubmitTest.addEventListener("click", () => {
+        const total = TEST_DATA.questions.length;
+        const answeredCount = TEST_DATA.questions.filter((q) => String(state.answers[q.id] || "").trim() !== "").length;
+        const unanswered = total - answeredCount;
+
+        if (unanswered > 0) {
+          dom.confirmSubmitText.textContent = `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"} out of ${total}. Are you sure you want to submit and grade your test now?`;
+        } else {
+          dom.confirmSubmitText.textContent = `All ${total} questions are answered. Ready to submit and view your graded review?`;
+        }
+        dom.confirmSubmitModal.classList.remove("hidden");
+      });
+
+      dom.btnCancelSubmit.addEventListener("click", () => {
+        dom.confirmSubmitModal.classList.add("hidden");
+      });
+
+      dom.btnConfirmSubmit.addEventListener("click", () => {
+        dom.confirmSubmitModal.classList.add("hidden");
+        finalizeSubmission();
+      });
+
+      dom.btnCloseSummaryModal.addEventListener("click", () => {
+        dom.scoreSummaryModal.classList.add("hidden");
+      });
+
+      dom.btnEnterReviewFromModal.addEventListener("click", () => {
+        dom.scoreSummaryModal.classList.add("hidden");
+        state.reviewMode = true;
+        renderAll();
+        scheduleSaveProgress();
+      });
+
+      dom.btnModalTryAgain.addEventListener("click", () => {
+        dom.scoreSummaryModal.classList.add("hidden");
+        restartTestCleanly();
+      });
+
+      dom.btnRestartTest.addEventListener("click", () => {
+        restartTestCleanly();
+      });
+
+      dom.btnScoresHistory.addEventListener("click", () => {
+        renderScoresHistoryModal();
+        dom.scoresHistoryModal.classList.remove("hidden");
+      });
+
+      dom.btnCloseHistoryModal.addEventListener("click", () => {
+        dom.scoresHistoryModal.classList.add("hidden");
+      });
+
+      initSplitPaneResizer();
+    }
+
+    function finalizeSubmission() {
+      state.timerRunning = false;
+      updateTimerDisplay();
+
+      const totalQuestions = TEST_DATA.questions.length;
+      let correctCount = 0;
+
+      const perPartMap = {};
+      TEST_DATA.parts.forEach((p) => {
+        perPartMap[p.partNumber] = { part: p.partNumber, title: p.title, correct: 0, total: 0 };
+      });
+
+      TEST_DATA.questions.forEach((q) => {
+        const userAns = state.answers[q.id] || "";
+        const ok = isQuestionCorrect(q, userAns);
+        if (ok) correctCount += 1;
+        if (perPartMap[q.part]) {
+          perPartMap[q.part].total += 1;
+          if (ok) perPartMap[q.part].correct += 1;
+        }
+      });
+
+      const accuracy = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+      const elapsedSeconds = Math.max(0, TEST_DATA.recommendedSeconds - state.timerRemaining);
+
+      const resultObj = {
+        score: correctCount,
+        total: totalQuestions,
+        accuracy,
+        timeTakenSeconds: elapsedSeconds,
+        perPart: Object.values(perPartMap),
+        completedAt: new Date().toISOString()
+      };
+
+      state.submitted = true;
+      state.reviewMode = true;
+      state.lastResult = resultObj;
+      state.scoreHistory = [resultObj, ...(state.scoreHistory || [])].slice(0, 25);
+
+      openSummaryModal(resultObj);
+      renderAll();
+      scheduleSaveProgress();
+    }
+
+    function openSummaryModal(res) {
+      dom.summaryStatsGrid.innerHTML = `
+        <div class="rounded-xl bg-blue-50 border border-blue-100 p-3.5 text-center">
+          <div class="text-xs font-semibold text-blue-700">Raw Score</div>
+          <div class="text-2xl font-extrabold text-blue-950 mono-num mt-0.5">${res.score} / ${res.total}</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3.5 text-center">
+          <div class="text-xs font-semibold text-emerald-700">Accuracy</div>
+          <div class="text-2xl font-extrabold text-emerald-950 mono-num mt-0.5">${res.accuracy}%</div>
+        </div>
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-3.5 text-center">
+          <div class="text-xs font-semibold text-slate-600">Time Taken</div>
+          <div class="text-2xl font-extrabold text-slate-900 mono-num mt-0.5">${formatMMSS(res.timeTakenSeconds)}</div>
+        </div>
+      `;
+
+      dom.summaryPartBreakdown.innerHTML = res.perPart.map((pp) => {
+        const pct = pp.total > 0 ? Math.round((pp.correct / pp.total) * 100) : 0;
+        return `
+          <div class="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-2.5 bg-slate-50/60">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">${pp.title}</span>
+            <span class="text-xs sm:text-sm font-bold mono-num text-blue-700">${pp.correct} / ${pp.total} (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      dom.scoreSummaryModal.classList.remove("hidden");
+    }
+
+    function renderScoresHistoryModal() {
+      const history = state.scoreHistory || [];
+      if (!history.length) {
+        dom.scoresHistoryList.innerHTML = `
+          <div class="text-center py-8 text-sm text-slate-500">
+            No completed attempts recorded yet. Submit the test to save your score here.
+          </div>
+        `;
+        return;
+      }
+
+      dom.scoresHistoryList.innerHTML = history.map((item, idx) => {
+        const dateStr = item.completedAt ? new Date(item.completedAt).toLocaleString() : "Attempt";
+        return `
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-800">Attempt #${history.length - idx} • ${item.score} / ${item.total} (${item.accuracy}%)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${dateStr} • Time: ${formatMMSS(item.timeTakenSeconds || 0)}</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.accuracy >= 70 ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}">
+              ${item.accuracy}%
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function restartTestCleanly() {
+      const preservedHistory = state.scoreHistory || [];
+      const preservedSpeed = state.playbackSpeed || 1;
+      const preservedTextLarge = state.textLarge || false;
+
+      state = {
+        ...structuredClone(defaultState),
+        scoreHistory: preservedHistory,
+        playbackSpeed: preservedSpeed,
+        textLarge: preservedTextLarge,
+        timerRemaining: TEST_DATA.recommendedSeconds,
+        timerRunning: true,
+        submitted: false,
+        reviewMode: false,
+        lastResult: null
+      };
+      locatedEvidenceInfo = null;
+      applyTextSizePreference();
+      updateTimerDisplay();
+      renderAll();
+      scheduleSaveProgress();
+      showToast("Test reset cleanly. Completed score history preserved.");
+    }
+
+    // =========================================================================
+    // K. REVIEW MODE SPLIT-PANE, TRANSCRIPT & LOCATE IN TRANSCRIPT
+    // =========================================================================
+    function renderReviewModeView() {
+      const partObj = TEST_DATA.parts.find((p) => p.partNumber === state.activePart) || TEST_DATA.parts[0];
+      const partQuestions = getPartQuestions(partObj.partNumber);
+      const res = state.lastResult || { score: 0, total: TEST_DATA.questions.length, accuracy: 0, timeTakenSeconds: 0 };
+
+      dom.transcriptPartBadge.textContent = `Part ${partObj.partNumber} Transcript`;
+
+      // Render speaker-labeled lines with clickable MM:SS [data-jump-seconds] buttons
+      dom.transcriptLinesContainer.innerHTML = partObj.transcript.map((line) => {
+        const isLocated = locatedEvidenceInfo && locatedEvidenceInfo.lineId === line.id;
+        const speakerColor = line.speaker === "Tutor" ? "text-blue-700 bg-blue-50 border-blue-200" : "text-emerald-700 bg-emerald-50 border-emerald-200";
+        const contentHtml = isLocated && locatedEvidenceInfo.phrase
+          ? buildSpotlightedLineHtml(line.text, locatedEvidenceInfo.phrase)
+          : escapeHtml(line.text);
+
+        return `
+          <div id="line-${line.id}" data-line-id="${line.id}" class="transcript-line rounded-xl border-l-4 ${isLocated ? "located-line" : "border-slate-300 bg-white"} p-3 shadow-2xs transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${speakerColor}">${escapeHtml(line.speaker)}</span>
+              <button
+                type="button"
+                data-jump-seconds="${line.seconds}"
+                class="jump-ts-btn mono-num text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white transition cursor-pointer"
+                title="Jump audio to ${formatMMSS(line.seconds)}"
+              >
+                ${formatMMSS(line.seconds)}
+              </button>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${contentHtml}</p>
+          </div>
+        `;
+      }).join("");
+
+      // Attach timestamp jump listeners in Left Pane
+      dom.transcriptLinesContainer.querySelectorAll("[data-jump-seconds]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = parseFloat(btn.dataset.jumpSeconds) || 0;
+          jumpToSeconds(sec, true);
+        });
+      });
+
+      applySavedHighlightsToZone(dom.transcriptLinesContainer, partObj.partNumber);
+
+      // Render Review Banner on Right Pane
+      dom.reviewBanner.innerHTML = `
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-300">Transcript-Linked Review Mode</div>
+          <div class="text-lg font-extrabold mt-0.5">Score: ${res.score} / ${res.total} (${res.accuracy}% Accuracy) • Time: ${formatMMSS(res.timeTakenSeconds || 0)}</div>
+        </div>
+        <button id="btnReopenSummary" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+          View Summary Modal
+        </button>
+      `;
+
+      document.getElementById("btnReopenSummary")?.addEventListener("click", () => {
+        openSummaryModal(res);
+      });
+
+      // Render Graded Question Cards on Right Pane
+      dom.reviewQuestionsContainer.innerHTML = partQuestions.map((q) => {
+        const userAnsRaw = String(state.answers[q.id] || "").trim();
+        const userAnsDisplay = userAnsRaw || "No answer provided";
+        const correct = isQuestionCorrect(q, userAnsRaw);
+        const officialList = Array.isArray(q.answer) ? q.answer : [q.answer];
+        const linkedLine = getTranscriptLineById(q.lineId);
+        const jumpSec = typeof q.timestamp === "number" ? q.timestamp : (linkedLine?.seconds ?? 0);
+
+        return `
+          <div id="review-q-${q.id}" class="rounded-xl border ${correct ? "border-emerald-200 bg-emerald-50/25" : "border-rose-200 bg-rose-50/25"} p-4 sm:p-5 space-y-3 highlightable-zone">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg ${correct ? "bg-emerald-600" : "bg-rose-600"} text-white font-bold text-sm flex items-center justify-center mono-num">${q.number}</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${correct ? "text-emerald-700" : "text-rose-700"}">${correct ? "Correct" : "Incorrect"}</span>
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                    ${q.type === "matching" ? `Essay Part: ${escapeHtml(q.prompt)}` : `${escapeHtml(q.stageLabel || "Step")} — ${escapeHtml(q.prefix)} [___] ${escapeHtml(q.suffix)}`}
+                  </h4>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-locate-qid="${q.id}"
+                class="locate-transcript-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Locate in Transcript (${formatMMSS(jumpSec)})</span>
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-white rounded-xl border border-slate-200/80 p-3">
+              <div>
+                <span class="font-semibold text-slate-500">Your Answer:</span>
+                <span class="ml-1.5 font-bold ${correct ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(userAnsDisplay)}</span>
+              </div>
+              <div>
+                <span class="font-semibold text-slate-500">Official Answer(s):</span>
+                <span class="ml-1.5 font-bold text-slate-900">${escapeHtml(officialList.join(" / "))}</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3 space-y-1.5 text-xs sm:text-sm">
+              <div class="font-bold text-blue-900">Transcript Evidence Quote:</div>
+              <p class="italic text-slate-800">"${escapeHtml(q.evidence)}"</p>
+              <div class="font-bold text-slate-800 pt-1">Explanation &amp; Distractors:</div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(q.explanation)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Attach "Locate in Transcript" button listeners
+      dom.reviewQuestionsContainer.querySelectorAll(".locate-transcript-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.locateQid;
+          locateQuestionInTranscript(qid);
+        });
+      });
+
+      applySavedHighlightsToZone(dom.reviewQuestionsContainer, partObj.partNumber);
+    }
+
+    function locateQuestionInTranscript(questionId) {
+      const q = TEST_DATA.questions.find((item) => item.id === questionId);
+      if (!q) return;
+
+      if (state.activePart !== q.part) {
+        state.activePart = q.part;
+        renderBottomNav();
+      }
+
+      locatedEvidenceInfo = {
+        lineId: q.lineId,
+        phrase: q.evidence || ""
+      };
+
+      renderReviewModeView();
+
+      const lineEl = document.getElementById(`line-${q.lineId}`);
+      if (lineEl) {
+        lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const linkedLine = getTranscriptLineById(q.lineId);
+      const targetSec = typeof q.timestamp === "number" ? q.timestamp : (linkedLine?.seconds ?? 0);
+      jumpToSeconds(targetSec, true);
+    }
+
+    /**
+     * Whitespace-tolerant spotlight matcher for question.evidence inside a transcript line.
+     * Falls back to spotlighting the entire line text if an exact/whitespace-normalized match isn't found.
+     */
+    function buildSpotlightedLineHtml(lineText, evidencePhrase) {
+      const cleanLine = String(lineText || "");
+      const cleanEvidence = String(evidencePhrase || "").trim();
+      if (!cleanEvidence) {
+        return `<mark class="evidence-phrase">${escapeHtml(cleanLine)}</mark>`;
+      }
+
+      // 1. Direct substring match
+      const directIdx = cleanLine.indexOf(cleanEvidence);
+      if (directIdx !== -1) {
+        const before = cleanLine.slice(0, directIdx);
+        const match = cleanLine.slice(directIdx, directIdx + cleanEvidence.length);
+        const after = cleanLine.slice(directIdx + cleanEvidence.length);
+        return `${escapeHtml(before)}<mark class="evidence-phrase">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+      }
+
+      // 2. Whitespace-tolerant regex match
+      const tokens = cleanEvidence.split(/\s+/).filter(Boolean).map(escapeRegex);
+      if (tokens.length > 0) {
+        const pattern = new RegExp(tokens.join("\\s+"), "i");
+        const m = pattern.exec(cleanLine);
+        if (m) {
+          const start = m.index;
+          const end = start + m[0].length;
+          return `${escapeHtml(cleanLine.slice(0, start))}<mark class="evidence-phrase">${escapeHtml(cleanLine.slice(start, end))}</mark>${escapeHtml(cleanLine.slice(end))}`;
+        }
+      }
+
+      // 3. Fallback to spotlighting full line
+      return `<mark class="evidence-phrase">${escapeHtml(cleanLine)}</mark>`;
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function initSplitPaneResizer() {
+      let isDragging = false;
+
+      dom.splitResizer.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        dom.splitResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        e.preventDefault();
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!isDragging || window.innerWidth < 1024) return;
+        const containerRect = dom.reviewModeView.getBoundingClientRect();
+        const relativeX = e.clientX - containerRect.left;
+        const minW = 260;
+        const maxW = containerRect.width - 320;
+        const clamped = Math.max(minW, Math.min(maxW, relativeX));
+        dom.reviewLeftPane.style.width = `${clamped}px`;
+        dom.reviewLeftPane.style.flex = "none";
+      });
+
+      document.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dom.splitResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    // =========================================================================
+    // L. BOTTOM NAVIGATION BAR (PART TABS + QUESTION PALETTE)
+    // =========================================================================
+    function renderBottomNav() {
+      // Dynamic Part Tabs
+      dom.partTabsContainer.innerHTML = TEST_DATA.parts.map((p) => {
+        const qs = getPartQuestions(p.partNumber);
+        const answered = qs.filter((q) => String(state.answers[q.id] || "").trim() !== "").length;
+        const active = state.activePart === p.partNumber;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-part-num="${p.partNumber}"
+            class="part-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-2 ${
+              active
+                ? "bg-blue-600 text-white shadow-2xs"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+            }"
+          >
+            <span>Part ${p.partNumber}</span>
+            <span class="mono-num px-1.5 py-0.5 rounded text-[11px] ${
+              active ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200"
+            }">${answered}/${qs.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      dom.partTabsContainer.querySelectorAll(".part-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pNum = parseInt(btn.dataset.partNum, 10);
+          state.activePart = pNum;
+          renderAll();
+          scheduleSaveProgress();
+        });
+      });
+
+      // Dynamic Question Palette
+      dom.questionPaletteContainer.innerHTML = TEST_DATA.questions.map((q) => {
+        const ans = String(state.answers[q.id] || "").trim();
+        const flagged = Boolean(state.flags[q.id]);
+        let classes = "bg-white hover:bg-slate-100 text-slate-800 border-slate-300";
+
+        if (state.submitted) {
+          const ok = isQuestionCorrect(q, ans);
+          classes = ok
+            ? "bg-emerald-600 text-white border-emerald-700"
+            : "bg-rose-600 text-white border-rose-700";
+        } else if (ans) {
+          classes = "bg-blue-600 hover:bg-blue-700 text-white border-blue-700";
+        } else if (flagged) {
+          classes = "bg-amber-100 hover:bg-amber-200 text-amber-950 border-amber-400";
+        }
+
+        const flagDot = flagged ? `<span class="text-[9px] leading-none text-amber-300 ml-0.5">★</span>` : "";
+
+        return `
+          <button
+            type="button"
+            data-palette-qid="${q.id}"
+            data-palette-part="${q.part}"
+            class="palette-q-btn w-7 h-7 rounded-lg border text-xs font-bold mono-num flex items-center justify-center transition cursor-pointer ${classes}"
+            title="Go to Question ${q.number}${flagged ? " (Flagged)" : ""}"
+          >
+            ${q.number}${flagDot}
+          </button>
+        `;
+      }).join("");
+
+      dom.questionPaletteContainer.querySelectorAll(".palette-q-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.paletteQid;
+          const pNum = parseInt(btn.dataset.palettePart, 10);
+          if (state.activePart !== pNum) {
+            state.activePart = pNum;
+            renderAll();
+            scheduleSaveProgress();
+          }
+          if (state.reviewMode) {
+            locateQuestionInTranscript(qid);
+          } else {
+            const targetCard = document.getElementById(`card-${qid}`);
+            targetCard?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // M. TEXT SIZE TOGGLE & MASTER RENDER
+    // =========================================================================
+    function applyTextSizePreference() {
+      document.body.classList.toggle("text-large", Boolean(state.textLarge));
+      dom.btnTextSize.textContent = state.textLarge ? "Text: Large" : "Text: Normal";
+    }
+
+    function initTextSizeToggle() {
+      dom.btnTextSize.addEventListener("click", () => {
+        state.textLarge = !state.textLarge;
+        applyTextSizePreference();
+        scheduleSaveProgress();
+      });
+    }
+
+    function renderAll() {
+      renderHeaderAndMeta();
+      const showReview = Boolean(state.submitted && state.reviewMode);
+      dom.activeTestView.classList.toggle("hidden", showReview);
+      dom.reviewModeView.classList.toggle("hidden", !showReview);
+
+      if (showReview) {
+        renderReviewModeView();
+      } else {
+        renderActiveTestView();
+      }
+
+      renderBottomNav();
+    }
+
+    // =========================================================================
+    // N. BOOTSTRAP APPLICATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      initAudioPlayer();
+      initTimer();
+      initTextHighlighting();
+      initSubmissionAndReview();
+      initTextSizeToggle();
+      renderAll();
+      await initCloudSession();
+    });
+  </script>
+</body>
+</html>
