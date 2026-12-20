@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Listening — Health &amp; Fitness in the Workplace</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d7dee8;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --mark: #fef08a;
+      --evidence: #fde047;
+      --font-scale: 1;
+    }
+
+    body.large-text {
+      --font-scale: 1.14;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-title { font-weight: 700; font-size: 1rem; }
+    .brand-sub { font-size: 0.8rem; color: #cbd5e1; }
+
+    .header-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .timer-box.danger {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    button, .file-btn {
+      font: inherit;
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topbar button {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .topbar button:hover { background: #334155; }
+    .btn-primary {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    /* Audio Player Bar */
+    .audio-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 56px;
+      z-index: 30;
+    }
+
+    .audio-controls { display: flex; align-items: center; gap: 8px; flex: 1 1 320px; }
+    .scrub { flex: 1; min-width: 120px; accent-color: var(--primary); }
+    .time-readout { font-variant-numeric: tabular-nums; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+    .speed-group { display: inline-flex; gap: 3px; }
+    .speed-group button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    input[type="file"].sr-only { display: none; }
+
+    /* Workspace & Split Pane */
+    .workspace {
+      flex: 1;
+      display: flex;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      gap: 0;
+    }
+
+    .workspace.review-mode .transcript-pane {
+      display: flex;
+      flex-direction: column;
+      width: 44%;
+      min-width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      max-height: calc(100vh - 195px);
+    }
+
+    .transcript-pane { display: none; }
+
+    .divider {
+      display: none;
+      width: 10px;
+      cursor: col-resize;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .divider::after {
+      content: "";
+      width: 3px;
+      height: 44px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+
+    .workspace.review-mode .divider { display: flex; }
+
+    .questions-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pane-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .transcript-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .t-line {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      line-height: 1.5;
+    }
+
+    .t-line.active-line {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+
+    .jump-btn {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      margin-right: 6px;
+      font-variant-numeric: tabular-nums;
+      background: #e2e8f0;
+      border: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .map-box {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+      text-align: center;
+    }
+
+    .map-box img {
+      max-width: 100%;
+      max-height: 420px;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-card.correct { border-color: #86efac; background: var(--success-soft); }
+    .q-card.incorrect { border-color: #fca5a5; background: var(--danger-soft); }
+
+    .q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .q-num { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .flag-btn.flagged { background: var(--warn-soft); border-color: #f59e0b; color: var(--warn); font-weight: 700; }
+
+    .options { display: flex; flex-direction: column; gap: 6px; }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    select.map-select {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+      max-width: 220px;
+    }
+
+    .review-meta {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    mark.user-highlight {
+      background: var(--mark);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    mark.evidence-phrase {
+      background: var(--evidence);
+      color: #0f172a;
+      padding: 1px 3px;
+      border-radius: 3px;
+      outline: 2px solid #eab308;
+    }
+
+    /* Bottom Palette */
+    .bottom-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+    }
+
+    .part-tabs, .palette { display: flex; flex-wrap: wrap; gap: 6px; }
+    .part-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .pal-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      font-weight: 700;
+      position: relative;
+    }
+    .pal-btn.answered { background: #dbeafe; border-color: #60a5fa; }
+    .pal-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 0.72rem;
+      color: var(--warn);
+    }
+    .pal-btn.correct { background: #bbf7d0; border-color: #22c55e; }
+    .pal-btn.incorrect { background: #fecaca; border-color: #ef4444; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 860px) {
+      .workspace.review-mode { flex-direction: column; gap: 12px; }
+      .workspace.review-mode .transcript-pane { width: 100% !important; max-height: 320px; }
+      .divider { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-title" id="testTitle">Loading...</div>
+      <div class="brand-sub" id="testSubtitle"></div>
+    </div>
+    <div class="header-group">
+      <span class="pill" id="sessionBadge">Session: local</span>
+      <span class="pill" id="syncBadge">All Changes Saved</span>
+      <div class="timer-box" id="timerBox">
+        <span id="timerDisplay">10:00</span>
+        <button type="button" id="toggleTimerBtn">Pause</button>
+        <button type="button" id="resetTimerBtn">Reset</button>
+      </div>
+      <button type="button" id="historyBtn">Scores History</button>
+      <button type="button" id="textSizeBtn">Text: Normal</button>
+      <button type="button" id="clearHighlightsBtn">Clear Highlights</button>
+      <button type="button" class="btn-primary" id="submitBtn">Submit Test</button>
+    </div>
+  </header>
+
+  <section class="audio-bar" aria-label="Audio Player">
+    <audio id="audioEngine" preload="metadata"></audio>
+    <div class="audio-controls">
+      <button type="button" class="btn-primary" id="playPauseBtn">Play</button>
+      <input type="range" class="scrub" id="scrubBar" min="0" max="100" step="0.1" value="0" aria-label="Seek audio" />
+      <span class="time-readout" id="timeReadout">00:00 / 00:00</span>
+    </div>
+    <div class="header-group">
+      <div class="speed-group" id="speedGroup">
+        <button type="button" data-speed="0.75">0.75x</button>
+        <button type="button" data-speed="1" class="active">1x</button>
+        <button type="button" data-speed="1.25">1.25x</button>
+        <button type="button" data-speed="1.5">1.5x</button>
+      </div>
+      <button type="button" id="muteBtn">Mute</button>
+      <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="1" style="width:74px" aria-label="Volume" />
+      <button type="button" id="jumpPartBtn">Jump to Current Part</button>
+      <label class="file-btn" for="localAudioInput">Load Local Audio (.mp3)</label>
+      <input type="file" id="localAudioInput" accept="audio/*" class="sr-only" />
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <aside class="transcript-pane" id="transcriptPane">
+      <div class="pane-header">
+        <span>Audio Transcript (Review Mode)</span>
+        <span id="transcriptPartLabel" style="font-weight:500;color:var(--muted)"></span>
+      </div>
+      <div class="transcript-body" id="transcriptBody"></div>
+    </aside>
+
+    <div class="divider" id="paneDivider" title="Drag to resize"></div>
+
+    <section class="questions-pane" id="questionsPane">
+      <div class="card highlightable" id="partContextCard"></div>
+      <div id="questionsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="part-tabs" id="partTabs"></div>
+    <div class="palette" id="questionPalette"></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Optional Firebase SDKs (auto-falls back to localStorage if unconfigured) -->
+  <script type="module">
+    const FIREBASE_CONFIG = null; // Paste Firebase config object here to enable cloud sync
+
+    const TEST_DATA = {
+      id: "ielts-listening-unit-2-health-fitness-workplace",
+      title: "Unit 2: Health & Fitness in the Workplace",
+      subtitle: "Listening Section 2 (Track 3)",
+      audioConfig: {
+        src: "./CI56WB_TRACK3.mp3",
+        partTimestamps: { 2: 0 }
+      },
+      parts: [
+        {
+          part: 2,
+          label: "Part 2",
+          title: "Conference Introduction & Venue Map",
+          instructions: "Listen to a speaker introducing a conference. Answer Questions 1–10.",
+          imageSrc: "./CI56CD1_TRACK3_MAP.png",
+          imageAlt: "Conference venue map showing Main entrance, Entrance hall, Reception, Main hall, and locations A–H",
+          transcript: [
+            { id: "p2-l1", seconds: 0, speaker: "Speaker", text: "Hello, and welcome to the conference. As you know, it's called Health & Fitness in the Workplace, and the name speaks for itself." },
+            { id: "p2-l2", seconds: 10, speaker: "Speaker", text: "In planning the programme for this conference, we've taken into account the answers that you gave us in our questionnaires. Of course, some of the issues we cover will be more relevant to some of you than to others, but we think we've included all the main ones that you indicated are important to you." },
+            { id: "p2-l3", seconds: 28, speaker: "Speaker", text: "Now, the whole subject of health and fitness in the workplace is something that didn't get much attention not that many years ago. Companies and organisations focused purely on the jobs that people were doing, and any assessment of them concerned how well they were doing their jobs." },
+            { id: "p2-l4", seconds: 48, speaker: "Speaker", text: "There are also psychological factors, and there is considerable evidence that a fit and healthy person does their job better than someone who doesn't maintain a good level of health and fitness." },
+            { id: "p2-l5", seconds: 64, speaker: "Speaker", text: "Now, some of you may think you're already doing as much as you can, but I promise you that you're all going to learn something new." },
+            { id: "p2-l6", seconds: 78, speaker: "Speaker", text: "One of the great things about an event like this is that it's a great opportunity to share information, so in every session there will be a slot for people to talk about their own practices and experiences." },
+            { id: "p2-l7", seconds: 98, speaker: "Speaker", text: "For those of you going to the session on Setting Up a Fitness Centre at work, you go out of the Main Hall here through those doors, turn right at reception and go along the corridor to the Taylor Room, which is on your left." },
+            { id: "p2-l8", seconds: 116, speaker: "Speaker", text: "The talk on Healthy Eating Schemes is in the Martin Suite. For that, you need to go out of this hall the other way, through the doors at that end, and that takes you straight through to the Martin Suite." },
+            { id: "p2-l9", seconds: 134, speaker: "Speaker", text: "Now, those of you attending the session on Transport Initiatives, you're in the Fender Room. To get there, you need to go out of those doors that bring you out opposite reception, turn left and left again into a corridor. The Fender Room is the third door on your right." },
+            { id: "p2-l10", seconds: 155, speaker: "Speaker", text: "For those of you who have signed up for the workshop on Running Sports Teams, that will take place in the Gibson Suite. You'll find that if you go out of here, turn right at reception and then right again. The first door you come to on the left is the Gibson Suite." },
+            { id: "p2-l11", seconds: 176, speaker: "Speaker", text: "Finally, if you need any more information or have any queries while the conference is going on, you'll find me in the Conference Coordinator's Office. From here, that's to the left of Reception and along the corridor past the Entrance Hall. If you keep going along the corridor, you'll find my door at the end on your right." }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: "q1", number: 1, part: 2, type: "mcq",
+          prompt: "The speaker says that the conference includes issues which",
+          options: ["A. were requested by participants.", "B. are seldom discussed.", "C. cause disagreement."],
+          answer: ["A"],
+          lineId: "p2-l2", timestamp: 10,
+          evidence: "we've taken into account the answers that you gave us in our questionnaires",
+          explanation: "Questionnaire responses from participants shaped the programme (A). B and C are distractors not supported by the talk."
+        },
+        {
+          id: "q2", number: 2, part: 2, type: "mcq",
+          prompt: "The speaker says that in the past, this subject",
+          options: ["A. caused problems in the workplace.", "B. was not something companies focused on.", "C. did not need to be addressed."],
+          answer: ["B"],
+          lineId: "p2-l3", timestamp: 28,
+          evidence: "didn't get much attention not that many years ago. Companies and organisations focused purely on the jobs that people were doing",
+          explanation: "Previously companies focused only on job tasks rather than employee health (B)."
+        },
+        {
+          id: "q3", number: 3, part: 2, type: "mcq",
+          prompt: "The speaker mentions a connection between health and fitness and",
+          options: ["A. keeping employees.", "B. employees' performance.", "C. a company's reputation."],
+          answer: ["B"],
+          lineId: "p2-l4", timestamp: 48,
+          evidence: "a fit and healthy person does their job better than someone who doesn't maintain a good level of health and fitness",
+          explanation: "Evidence links fitness to doing the job better (B)."
+        },
+        {
+          id: "q4", number: 4, part: 2, type: "mcq",
+          prompt: "What does the speaker say about the people attending the conference?",
+          options: ["A. Some of them may feel that there is not much they can learn.", "B. All of them have attended the conference before.", "C. Most of them are familiar with the speakers."],
+          answer: ["A"],
+          lineId: "p2-l5", timestamp: 64,
+          evidence: "some of you may think you're already doing as much as you can, but I promise you that you're all going to learn something new",
+          explanation: "The speaker acknowledges some attendees may assume they already know enough (A)."
+        },
+        {
+          id: "q5", number: 5, part: 2, type: "mcq",
+          prompt: "The speaker says that in the sessions, participants will",
+          options: ["A. work together in pairs.", "B. pretend to have various roles.", "C. describe real events."],
+          answer: ["C"],
+          lineId: "p2-l6", timestamp: 78,
+          evidence: "a slot for people to talk about their own practices and experiences",
+          explanation: "Participants share their own real workplace practices and experiences (C)."
+        },
+        {
+          id: "q6", number: 6, part: 2, type: "map_plan",
+          prompt: "Setting Up a Fitness Centre",
+          options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          answer: [],
+          lineId: "p2-l7", timestamp: 98,
+          evidence: "Taylor Room, which is on your left",
+          explanation: "Room: Taylor Room (out of Main Hall, turn right at reception, along corridor on left). Add the A–H letter from your map."
+        },
+        {
+          id: "q7", number: 7, part: 2, type: "map_plan",
+          prompt: "Healthy Eating Schemes",
+          options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          answer: [],
+          lineId: "p2-l8", timestamp: 116,
+          evidence: "takes you straight through to the Martin Suite",
+          explanation: "Room: Martin Suite (doors at the other end of Main Hall). Add the A–H letter from your map."
+        },
+        {
+          id: "q8", number: 8, part: 2, type: "map_plan",
+          prompt: "Transport Initiatives",
+          options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          answer: [],
+          lineId: "p2-l9", timestamp: 134,
+          evidence: "The Fender Room is the third door on your right",
+          explanation: "Room: Fender Room (opposite reception, left then left into corridor, third door on right). Add the A–H letter from your map."
+        },
+        {
+          id: "q9", number: 9, part: 2, type: "map_plan",
+          prompt: "Running Sports Teams",
+          options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          answer: [],
+          lineId: "p2-l10", timestamp: 155,
+          evidence: "first door you come to on the left is the Gibson Suite",
+          explanation: "Room: Gibson Suite (right at reception then right again, first door on left). Add the A–H letter from your map."
+        },
+        {
+          id: "q10", number: 10, part: 2, type: "map_plan",
+          prompt: "Conference Coordinator's Office",
+          options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+          answer: [],
+          lineId: "p2-l11", timestamp: 176,
+          evidence: "find my door at the end on your right",
+          explanation: "Left of Reception along corridor past Entrance Hall, at the end on the right. Add the A–H letter from your map."
+        }
+      ]
+    };
+
+    const totalQ = TEST_DATA.questions.length;
+    const defaultTimerSec = Math.max(300, Math.round((totalQ / 40) * 32 * 60));
+
+    const storageKey = `ielts_state_${TEST_DATA.id}`;
+    const historyKey = `ielts_history_${TEST_DATA.id}`;
+    let sessionId = sessionStorage.getItem("ielts_session_id");
+    if (!sessionId) {
+      sessionId = "u_" + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem("ielts_session_id", sessionId);
+    }
+
+    const defaultState = () => ({
+      activePart: TEST_DATA.parts[0].part,
+      answers: {},
+      flags: {},
+      highlights: {}, // { [part]: [{ lineId/selector, quote }] }
+      remainingSec: defaultTimerSec,
+      timerRunning: true,
+      elapsedSec: 0,
+      largeText: false,
+      playbackRate: 1,
+      submitted: false,
+      lastResult: null,
+      spotlight: null // { lineId, evidence }
+    });
+
+    let state = { ...defaultState(), ...(JSON.parse(localStorage.getItem(storageKey) || "null") || {}) };
+    let scoreHistory = JSON.parse(localStorage.getItem(historyKey) || "[]");
+    let localObjectUrl = null;
+    let timerInterval = null;
+
+    const audio = document.getElementById("audioEngine");
+    const syncBadge = document.getElementById("syncBadge");
+
+    function setSyncStatus(text) { syncBadge.textContent = text; }
+
+    function saveState() {
+      setSyncStatus("Saving...");
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      setTimeout(() => setSyncStatus("All Changes Saved"), 150);
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function jumpToSeconds(targetSeconds, autoPlay = false) {
+      const sec = Math.max(0, Number(targetSeconds) || 0);
+      const applySeek = () => {
+        try { audio.currentTime = sec; } catch (_) {}
+        audio.playbackRate = state.playbackRate || 1;
+        if (autoPlay) audio.play().catch(() => {});
+      };
+      if (audio.readyState >= 1) applySeek();
+      else audio.addEventListener("loadedmetadata", applySeek, { once: true });
+    }
+
+    function initAudio() {
+      audio.playbackRate = state.playbackRate || 1;
+      if (TEST_DATA.audioConfig.src && TEST_DATA.audioConfig.src !== "AUDIO_SRC_HERE") {
+        audio.src = TEST_DATA.audioConfig.src;
+      }
+    }
+
+    function renderHeader() {
+      document.getElementById("testTitle").textContent = TEST_DATA.title;
+      document.getElementById("testSubtitle").textContent = `${TEST_DATA.parts.length} Part · ${totalQ} Questions`;
+      document.getElementById("sessionBadge").textContent = `Session: ${sessionId}`;
+      document.body.classList.toggle("large-text", !!state.largeText);
+      document.getElementById("textSizeBtn").textContent = state.largeText ? "Text: Large" : "Text: Normal";
+      renderTimer();
+    }
+
+    function renderTimer() {
+      const el = document.getElementById("timerDisplay");
+      const box = document.getElementById("timerBox");
+      el.textContent = fmtTime(state.remainingSec);
+      box.classList.toggle("danger", state.remainingSec <= 300);
+      document.getElementById("toggleTimerBtn").textContent = state.timerRunning ? "Pause" : "Resume";
+    }
+
+    function renderPartContext() {
+      const partObj = TEST_DATA.parts.find(p => p.part === state.activePart) || TEST_DATA.parts[0];
+      const box = document.getElementById("partContextCard");
+      const imgHtml = partObj.imageSrc
+        ? `<div class="map-box">
+             <img src="${partObj.imageSrc}" alt="${partObj.imageAlt || ""}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+             <div style="display:none;color:var(--warn);font-size:0.88rem;">Map image not found at <code>${partObj.imageSrc}</code>. Upload it next to your HTML file or use a matching relative path.</div>
+             <div style="font-size:0.8rem;color:var(--muted);">Map file: <code>${partObj.imageSrc}</code></div>
+           </div>`
+        : "";
+      box.innerHTML = `
+        <div style="font-weight:700;font-size:1.05rem;">${partObj.label}: ${partObj.title}</div>
+        <div style="color:var(--muted);margin-top:4px;">${partObj.instructions}</div>
+        ${imgHtml}
+      `;
+      applySavedHighlights(box, `ctx-${partObj.part}`);
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      const partQs = TEST_DATA.questions.filter(q => q.part === state.activePart);
+      list.innerHTML = "";
+
+      partQs.forEach(q => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card-${q.id}`;
+
+        const userVal = state.answers[q.id] ?? "";
+        const flagged = !!state.flags[q.id];
+
+        let gradedStatus = null;
+        if (state.submitted && Array.isArray(q.answer) && q.answer.length > 0) {
+          const normUser = String(userVal).trim().toLowerCase();
+          gradedStatus = q.answer.some(a => String(a).trim().toLowerCase() === normUser);
+          card.classList.add(gradedStatus ? "correct" : "incorrect");
+        }
+
+        let controlHtml = "";
+        if (q.type === "mcq") {
+          controlHtml = `<div class="options">` + q.options.map(opt => {
+            const letter = opt.trim().charAt(0);
+            const checked = userVal === letter ? "checked" : "";
+            return `<label class="opt-row"><input type="radio" name="${q.id}" value="${letter}" ${checked} ${state.submitted ? "disabled" : ""} /> <span>${opt}</span></label>`;
+          }).join("") + `</div>`;
+        } else if (q.type === "map_plan") {
+          const opts = [`<option value="">-- Select A–H --</option>`].concat(
+            (q.options || []).map(l => `<option value="${l}" ${userVal === l ? "selected" : ""}>${l}</option>`)
+          ).join("");
+          controlHtml = `<select class="map-select" data-qid="${q.id}" ${state.submitted ? "disabled" : ""}>${opts}</select>`;
+        }
+
+        const reviewHtml = state.submitted ? `
+          <div class="review-meta">
+            <div><strong>Your answer:</strong> ${userVal || "<em>Unanswered</em>"} · <strong>Key:</strong> ${q.answer.length ? q.answer.join(" / ") : "<em>Add A–H from map</em>"}</div>
+            <div><strong>Evidence:</strong> "${q.evidence}"</div>
+            <div><strong>Explanation:</strong> ${q.explanation}</div>
+            <div><button type="button" class="locate-btn" data-qid="${q.id}">Locate in Transcript</button></div>
+          </div>` : "";
+
+        card.innerHTML = `
+          <div class="q-top">
+            <div class="highlightable" id="prompt-${q.id}"><span class="q-num">${q.number}.</span>${q.prompt}</div>
+            <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${q.id}" title="Flag question">★</button>
+          </div>
+          ${controlHtml}
+          ${reviewHtml}
+        `;
+
+        card.querySelectorAll(`input[name="${q.id}"]`).forEach(radio => {
+          radio.addEventListener("change", () => {
+            state.answers[q.id] = radio.value;
+            saveState();
+            renderBottomBar();
+          });
+        });
+
+        const sel = card.querySelector(`select[data-qid="${q.id}"]`);
+        if (sel) {
+          sel.addEventListener("change", () => {
+            state.answers[q.id] = sel.value;
+            saveState();
+            renderBottomBar();
+          });
+        }
+
+        card.querySelector(`[data-flag="${q.id}"]`).addEventListener("click", () => {
+          state.flags[q.id] = !state.flags[q.id];
+          saveState();
+          renderQuestions();
+          renderBottomBar();
+        });
+
+        const locBtn = card.querySelector(".locate-btn");
+        if (locBtn) {
+          locBtn.addEventListener("click", () => locateInTranscript(q));
+        }
+
+        applySavedHighlights(card.querySelector(`#prompt-${q.id}`), `q-${q.id}`);
+        list.appendChild(card);
+      });
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function spotlightText(text, evidence) {
+      if (!evidence) return text;
+      const tokens = evidence.trim().split(/\s+/).map(escapeRegExp).join("\\s+");
+      const re = new RegExp(`(${tokens})`, "i");
+      return text.replace(re, `<mark class="evidence-phrase">$1</mark>`);
+    }
+
+    function renderTranscript() {
+      const partObj = TEST_DATA.parts.find(p => p.part === state.activePart) || TEST_DATA.parts[0];
+      document.getElementById("transcriptPartLabel").textContent = partObj.label;
+      const body = document.getElementById("transcriptBody");
+      body.innerHTML = "";
+
+      const spot = state.spotlight;
+      partObj.transcript.forEach(line => {
+        const div = document.createElement("div");
+        div.className = "t-line highlightable";
+        div.id = `line-${line.id}`;
+        const isSpotted = spot && spot.lineId === line.id;
+        const textHtml = isSpotted ? spotlightText(line.text, spot.evidence) : line.text;
+        div.innerHTML = `
+          <button type="button" class="jump-btn" data-jump-seconds="${line.seconds}">${fmtTime(line.seconds)}</button>
+          <strong>${line.speaker}:</strong> <span class="t-text">${textHtml}</span>
+        `;
+        div.querySelector("[data-jump-seconds]").addEventListener("click", () => jumpToSeconds(line.seconds, true));
+        applySavedHighlights(div.querySelector(".t-text"), `t-${line.id}`);
+        body.appendChild(div);
+      });
+    }
+
+    function locateInTranscript(q) {
+      state.activePart = q.part;
+      state.spotlight = { lineId: q.lineId, evidence: q.evidence };
+      saveState();
+      syncReviewLayout();
+      renderPartContext();
+      renderQuestions();
+      renderTranscript();
+      renderBottomBar();
+
+      const targetLine = document.getElementById(`line-${q.lineId}`);
+      if (targetLine) {
+        targetLine.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      jumpToSeconds(q.timestamp ?? 0, true);
+    }
+
+    function renderBottomBar() {
+      const tabs = document.getElementById("partTabs");
+      tabs.innerHTML = "";
+      TEST_DATA.parts.forEach(p => {
+        const qs = TEST_DATA.questions.filter(q => q.part === p.part);
+        const done = qs.filter(q => String(state.answers[q.id] || "").trim() !== "").length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `part-tab ${p.part === state.activePart ? "active" : ""}`;
+        btn.textContent = `${p.label} (${done}/${qs.length})`;
+        btn.addEventListener("click", () => {
+          state.activePart = p.part;
+          saveState();
+          renderAll();
+        });
+        tabs.appendChild(btn);
+      });
+
+      const pal = document.getElementById("questionPalette");
+      pal.innerHTML = "";
+      TEST_DATA.questions.forEach(q => {
+        const val = String(state.answers[q.id] || "").trim();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        if (val) btn.classList.add("answered");
+        if (state.flags[q.id]) btn.classList.add("flagged");
+        if (state.submitted && Array.isArray(q.answer) && q.answer.length > 0) {
+          const ok = q.answer.some(a => String(a).trim().toLowerCase() === val.toLowerCase());
+          btn.classList.add(ok ? "correct" : "incorrect");
+        }
+        btn.textContent = q.number;
+        btn.addEventListener("click", () => {
+          state.activePart = q.part;
+          saveState();
+          renderAll();
+          document.getElementById(`card-${q.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        pal.appendChild(btn);
+      });
+    }
+
+    function syncReviewLayout() {
+      document.getElementById("workspace").classList.toggle("review-mode", !!state.submitted);
+    }
+
+    function applySavedHighlights(container, bucketKey) {
+      if (!container) return;
+      const list = state.highlights[bucketKey] || [];
+      list.forEach(phrase => {
+        if (!phrase || phrase.length < 2) return;
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && node.parentElement.closest("mark,button,select,input,label")) continue;
+          const idx = node.nodeValue.indexOf(phrase);
+          if (idx !== -1) {
+            const range = document.createRange();
+            range.setStart(node, idx);
+            range.setEnd(node, idx + phrase.length);
+            const mark = document.createElement("mark");
+            mark.className = "user-highlight";
+            range.surroundContents(mark);
+            break;
+          }
+        }
+      });
+    }
+
+    function setupHighlighting() {
+      document.addEventListener("mouseup", () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+        const text = sel.toString().trim();
+        if (!text) return;
+        const range = sel.getRangeAt(0);
+        const host = range.commonAncestorContainer.nodeType === 1
+          ? range.commonAncestorContainer
+          : range.commonAncestorContainer.parentElement;
+        if (!host || host.closest("input,select,textarea,button,label")) return;
+        const area = host.closest(".highlightable");
+        if (!area) return;
+
+        try {
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          range.surroundContents(mark);
+          sel.removeAllRanges();
+          const bucket = area.id || "misc";
+          state.highlights[bucket] = state.highlights[bucket] || [];
+          if (!state.highlights[bucket].includes(text)) state.highlights[bucket].push(text);
+          saveState();
+        } catch (_) {}
+      });
+
+      document.addEventListener("click", e => {
+        const mark = e.target.closest("mark.user-highlight");
+        if (!mark) return;
+        const phrase = mark.textContent;
+        const area = mark.closest(".highlightable");
+        const parent = mark.parentNode;
+        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+        parent.removeChild(mark);
+        if (area && state.highlights[area.id]) {
+          state.highlights[area.id] = state.highlights[area.id].filter(p => p !== phrase);
+          saveState();
+        }
+      });
+    }
+
+    function openModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function submitTest(force = false) {
+      const unanswered = TEST_DATA.questions.filter(q => String(state.answers[q.id] || "").trim() === "").length;
+      if (!force && unanswered > 0) {
+        openModal(`
+          <h3>Submit Test?</h3>
+          <p>You still have <strong>${unanswered}</strong> unanswered question(s).</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" id="cancelSubmitBtn">Keep Answering</button>
+            <button type="button" class="btn-primary" id="confirmSubmitBtn">Submit Anyway</button>
+          </div>
+        `);
+        document.getElementById("cancelSubmitBtn").onclick = closeModal;
+        document.getElementById("confirmSubmitBtn").onclick = () => { closeModal(); submitTest(true); };
+        return;
+      }
+
+      let correct = 0;
+      let gradableTotal = 0;
+      const partStats = {};
+
+      TEST_DATA.parts.forEach(p => { partStats[p.part] = { correct: 0, total: 0 }; });
+
+      TEST_DATA.questions.forEach(q => {
+        partStats[q.part].total += 1;
+        if (Array.isArray(q.answer) && q.answer.length > 0) {
+          gradableTotal += 1;
+          const userVal = String(state.answers[q.id] || "").trim().toLowerCase();
+          const ok = q.answer.some(a => String(a).trim().toLowerCase() === userVal);
+          if (ok) {
+            correct += 1;
+            partStats[q.part].correct += 1;
+          }
+        }
+      });
+
+      const pct = gradableTotal ? Math.round((correct / gradableTotal) * 100) : 0;
+      const result = {
+        date: new Date().toLocaleString(),
+        correct,
+        gradableTotal,
+        totalQ,
+        pct,
+        timeTakenSec: state.elapsedSec,
+        partStats
+      };
+
+      state.submitted = true;
+      state.timerRunning = false;
+      state.lastResult = result;
+      scoreHistory.unshift(result);
+      localStorage.setItem(historyKey, JSON.stringify(scoreHistory));
+      saveState();
+      renderAll();
+
+      const partRows = Object.entries(partStats).map(([part, s]) => `<li>Part ${part}: ${s.correct} / ${s.total}</li>`).join("");
+      openModal(`
+        <h3>Test Submitted — Review Mode Enabled</h3>
+        <p><strong>Score:</strong> ${correct} / ${totalQ} (${pct}% of ${gradableTotal} keyed items)</p>
+        <p><strong>Time Taken:</strong> ${fmtTime(state.elapsedSec)}</p>
+        <ul>${partRows}</ul>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" id="closeSummaryBtn">Review Transcript</button>
+          <button type="button" class="btn-primary" id="restartBtn">Restart / Try Again</button>
+        </div>
+      `);
+      document.getElementById("closeSummaryBtn").onclick = closeModal;
+      document.getElementById("restartBtn").onclick = () => { closeModal(); restartTest(); };
+    }
+
+    function restartTest() {
+      state = {
+        ...defaultState(),
+        playbackRate: state.playbackRate || 1,
+        largeText: !!state.largeText
+      };
+      saveState();
+      renderAll();
+    }
+
+    function bindEvents() {
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", () => submitTest(false));
+      document.getElementById("textSizeBtn").addEventListener("click", () => {
+        state.largeText = !state.largeText;
+        saveState();
+        renderHeader();
+      });
+
+      document.getElementById("clearHighlightsBtn").addEventListener("click", () => {
+        state.highlights = {};
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("historyBtn").addEventListener("click", () => {
+        const items = scoreHistory.length
+          ? scoreHistory.map(r => `<li><strong>${r.date}</strong> — ${r.correct}/${r.totalQ} (${r.pct}%) · ${fmtTime(r.timeTakenSec)}</li>`).join("")
+          : "<li>No completed attempts yet.</li>";
+        openModal(`<h3>Scores History</h3><ul>${items}</ul><button type="button" id="closeHistBtn">Close</button>`);
+        document.getElementById("closeHistBtn").onclick = closeModal;
+      });
+
+      document.getElementById("toggleTimerBtn").addEventListener("click", () => {
+        state.timerRunning = !state.timerRunning;
+        saveState();
+        renderTimer();
+      });
+
+      document.getElementById("resetTimerBtn").addEventListener("click", () => {
+        state.remainingSec = defaultTimerSec;
+        state.elapsedSec = 0;
+        state.timerRunning = false;
+        saveState();
+        renderTimer();
+      });
+
+      // Audio events
+      document.getElementById("playPauseBtn").addEventListener("click", () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+      audio.addEventListener("play", () => { document.getElementById("playPauseBtn").textContent = "Pause"; });
+      audio.addEventListener("pause", () => { document.getElementById("playPauseBtn").textContent = "Play"; });
+
+      audio.addEventListener("timeupdate", () => {
+        const dur = audio.duration || 0;
+        const cur = audio.currentTime || 0;
+        const scrub = document.getElementById("scrubBar");
+        scrub.max = dur || 100;
+        scrub.value = cur;
+        document.getElementById("timeReadout").textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+
+        const partObj = TEST_DATA.parts.find(p => p.part === state.activePart);
+        if (partObj && state.submitted) {
+          let activeId = null;
+          for (const line of partObj.transcript) {
+            if (cur >= line.seconds) activeId = line.id;
+          }
+          document.querySelectorAll(".t-line").forEach(el => {
+            el.classList.toggle("active-line", el.id === `line-${activeId}`);
+          });
+        }
+      });
+
+      document.getElementById("scrubBar").addEventListener("input", e => {
+        jumpToSeconds(Number(e.target.value), false);
+      });
+
+      document.querySelectorAll("#speedGroup button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rate = Number(btn.dataset.speed);
+          state.playbackRate = rate;
+          audio.playbackRate = rate;
+          document.querySelectorAll("#speedGroup button").forEach(b => b.classList.toggle("active", b === btn));
+          saveState();
+        });
+      });
+
+      document.getElementById("muteBtn").addEventListener("click", () => {
+        audio.muted = !audio.muted;
+        document.getElementById("muteBtn").textContent = audio.muted ? "Unmute" : "Mute";
+      });
+
+      document.getElementById("volumeBar").addEventListener("input", e => {
+        audio.volume = Number(e.target.value);
+      });
+
+      document.getElementById("jumpPartBtn").addEventListener("click", () => {
+        const ts = TEST_DATA.audioConfig.partTimestamps[state.activePart] ?? 0;
+        jumpToSeconds(ts, true);
+      });
+
+      document.getElementById("localAudioInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+        localObjectUrl = URL.createObjectURL(file);
+        audio.src = localObjectUrl;
+        audio.playbackRate = state.playbackRate || 1;
+        audio.play().catch(() => {});
+      });
+
+      // Resizable review divider
+      const divider = document.getElementById("paneDivider");
+      const tPane = document.getElementById("transcriptPane");
+      let dragging = false;
+      divider.addEventListener("mousedown", () => { dragging = true; });
+      window.addEventListener("mouseup", () => { dragging = false; });
+      window.addEventListener("mousemove", e => {
+        if (!dragging) return;
+        const rect = document.getElementById("workspace").getBoundingClientRect();
+        const pct = Math.min(65, Math.max(25, ((e.clientX - rect.left) / rect.width) * 100));
+        tPane.style.width = `${pct}%`;
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      syncReviewLayout();
+      renderPartContext();
+      renderQuestions();
+      renderTranscript();
+      renderBottomBar();
+    }
+
+    initAudio();
+    setupHighlighting();
+    bindEvents();
+    renderAll();
+
+    timerInterval = setInterval(() => {
+      if (state.timerRunning && !state.submitted) {
+        state.remainingSec = Math.max(0, state.remainingSec - 1);
+        state.elapsedSec += 1;
+        renderTimer();
+        if (state.remainingSec === 0) {
+          state.timerRunning = false;
+          submitTest(true);
+        } else if (state.elapsedSec % 10 === 0) {
+          saveState();
+        }
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
