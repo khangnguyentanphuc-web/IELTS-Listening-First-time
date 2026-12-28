@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Listening Practice — Good Moves Accommodation Agency</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       BASE & TYPOGRAPHY
+       ===================================================================== */
+    :root {
+      --font-scale: 1;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      height: 100%;
+      margin: 0;
+    }
+
+    body.text-large {
+      --font-scale: 1.15;
+    }
+
+    .scalable-text {
+      font-size: calc(1rem * var(--font-scale));
+      line-height: 1.6;
+    }
+
+    .scalable-sm {
+      font-size: calc(0.875rem * var(--font-scale));
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       USER HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ===================================================================== */
+    mark.user-highlight {
+      background-color: #fef08a; /* yellow-200 */
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    mark.user-highlight:hover {
+      background-color: #fde047; /* yellow-300 */
+      outline: 1px dashed #ca8a04;
+    }
+
+    mark.evidence-phrase {
+      background-color: #fed7aa; /* orange-200 */
+      color: #7c2d12;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+      animation: pulse-evidence 1.4s ease-out 2;
+    }
+
+    @keyframes pulse-evidence {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+
+    /* Active transcript line synced with audio playback */
+    .transcript-line {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .transcript-line.active-line {
+      background-color: #eff6ff; /* blue-50 */
+      border-left-color: #2563eb; /* blue-600 */
+    }
+
+    .transcript-line.located-line {
+      background-color: #fff7ed; /* orange-50 */
+      border-left-color: #ea580c; /* orange-600 */
+    }
+
+    /* =====================================================================
+       CUSTOM RANGE SLIDERS (AUDIO PLAYER)
+       ===================================================================== */
+    input[type="range"].audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #cbd5e1;
+      height: 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"].audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].audio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       SPLIT-PANE RESIZER (REVIEW MODE)
+       ===================================================================== */
+    .resizer-handle {
+      width: 8px;
+      background-color: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .resizer-handle:hover,
+    .resizer-handle.dragging {
+      background-color: #93c5fd;
+    }
+
+    .resizer-handle::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      background-color: #64748b;
+      border-radius: 999px;
+    }
+
+    /* Custom subtle scrollbars */
+    .pane-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .pane-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .pane-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .pane-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Active Form Input Focus */
+    .ielts-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Active highlight target pulse for question jump */
+    .question-flash {
+      animation: q-flash 1.2s ease-out;
+    }
+    @keyframes q-flash {
+      0% { background-color: #dbeafe; }
+      100% { background-color: transparent; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+  <!-- =====================================================================
+       1. TOP HEADER BAR
+       ===================================================================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Left: Title & Subtitle -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-sm">
+        IE
+      </div>
+      <div class="min-w-0">
+        <h1 id="header-title" class="text-sm sm:text-base font-bold truncate leading-tight">
+          IELTS Listening Practice — Form Completion
+        </h1>
+        <p id="header-subtitle" class="text-xs text-slate-300 truncate">
+          Good Moves Accommodation Agency • 1 Part • 10 Questions
+        </p>
+      </div>
+    </div>
+
+    <!-- Center: Timer Controls -->
+    <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5">
+      <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+      </svg>
+      <span id="timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider text-white min-w-[54px] text-center">
+        08:00
+      </span>
+      <button id="btn-timer-toggle" type="button" class="text-xs font-medium px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white transition" title="Pause / Resume Timer">
+        Pause
+      </button>
+      <button id="btn-timer-reset" type="button" class="text-xs font-medium px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition" title="Reset Timer">
+        Reset
+      </button>
+    </div>
+
+    <!-- Right: Session, Sync, Tools & Submit -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <!-- Live Sync Status Badge -->
+      <div id="sync-badge" class="hidden sm:flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200" title="Cloud Sync Status">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="sync-text">All Changes Saved</span>
+      </div>
+
+      <!-- Session Badge -->
+      <div id="session-badge" class="hidden lg:flex items-center gap-1 text-xs font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700" title="Your isolated user session ID">
+        <span>ID:</span>
+        <span id="session-id-short">guest</span>
+      </div>
+
+      <!-- Text Size Toggle -->
+      <button id="btn-text-size" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="Toggle Text Size">
+        A / <span class="text-sm font-bold">A</span>
+      </button>
+
+      <!-- Clear Highlights -->
+      <button id="btn-clear-highlights" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-200 transition" title="Clear All Text Highlights">
+        Clear Highlights
+      </button>
+
+      <!-- Scores History -->
+      <button id="btn-scores-history" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-200 transition" title="View Completed Attempts">
+        History (<span id="history-count">0</span>)
+      </button>
+
+      <!-- Submit / Restart Button -->
+      <button id="btn-submit-test" type="button" class="text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition">
+        Submit Test
+      </button>
+      <button id="btn-restart-test" type="button" class="hidden text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+        Restart / Try Again
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. PERSISTENT AUDIO PLAYER BAR
+       ===================================================================== -->
+  <section aria-label="Audio Player" class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2 shrink-0 z-20 shadow-sm">
+    <!-- Native hidden audio engine -->
+    <audio id="audio-engine" preload="metadata"></audio>
+
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Play / Pause + Time + Scrubber -->
+      <div class="flex items-center gap-2.5 flex-1 min-w-[240px]">
+        <button id="btn-audio-play" type="button" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm transition" title="Play / Pause Audio">
+          <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <span id="audio-time-current" class="font-mono text-xs font-semibold text-slate-700 w-10 text-right">00:00</span>
+
+        <input id="audio-progress" type="range" min="0" max="100" value="0" step="0.1" class="audio-slider flex-1" aria-label="Audio progress" />
+
+        <span id="audio-time-total" class="font-mono text-xs font-semibold text-slate-500 w-10">00:00</span>
+      </div>
+
+      <!-- Volume + Speed + Jump + Load Local Audio -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Volume -->
+        <div class="hidden sm:flex items-center gap-1.5">
+          <button id="btn-audio-mute" type="button" class="text-slate-600 hover:text-slate-900 p-1 rounded" title="Mute / Unmute">
+            <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+            </svg>
+            <svg id="icon-vol-off" class="w-4 h-4 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+            </svg>
+          </button>
+          <input id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" class="audio-slider w-16" aria-label="Volume" />
+        </div>
+
+        <!-- Playback Speed -->
+        <div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200" role="group" aria-label="Playback Speed">
+          <button type="button" data-speed="0.75" class="speed-btn text-xs font-medium px-2 py-1 rounded-md text-slate-600 hover:text-slate-900">0.75x</button>
+          <button type="button" data-speed="1" class="speed-btn text-xs font-semibold px-2 py-1 rounded-md bg-white text-blue-700 shadow-sm">1x</button>
+          <button type="button" data-speed="1.25" class="speed-btn text-xs font-medium px-2 py-1 rounded-md text-slate-600 hover:text-slate-900">1.25x</button>
+          <button type="button" data-speed="1.5" class="speed-btn text-xs font-medium px-2 py-1 rounded-md text-slate-600 hover:text-slate-900">1.5x</button>
+        </div>
+
+        <!-- Jump to Current Part -->
+        <button id="btn-jump-part" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+          Jump to Part 1
+        </button>
+
+        <!-- Load Local Audio (.mp3) -->
+        <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0l-3 3m3-3l3 3"></path>
+          </svg>
+          <span id="load-audio-label">Load Local Audio (.mp3)</span>
+          <input id="input-local-audio" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Subtle audio status bar if placeholder not replaced -->
+    <div id="audio-status-note" class="mt-1.5 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2.5 py-1 flex items-center justify-between gap-2">
+      <span>No audio file loaded yet (<code>AUDIO_SRC_HERE</code>). Click <strong>Load Local Audio (.mp3)</strong> to load your recording from your computer.</span>
+      <button id="btn-dismiss-audio-note" type="button" class="text-amber-600 hover:text-amber-900 font-bold">&times;</button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. MAIN WORKSPACE (SINGLE-PANE ACTIVE / DUAL-PANE REVIEW)
+       ===================================================================== -->
+  <main id="workspace-container" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+    <!-- LEFT PANE: Audio Transcript (Hidden during Active Test, Visible in Review Mode) -->
+    <aside id="transcript-pane" class="hidden flex-col bg-white border-b lg:border-b-0 lg:border-r border-slate-200 overflow-hidden lg:w-[45%] h-[42vh] lg:h-auto shrink-0">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Audio Transcript</h2>
+          <p class="text-xs text-slate-500">Click any timestamp to jump audio • Highlight text to take notes</p>
+        </div>
+        <span id="transcript-part-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700">Part 1</span>
+      </div>
+      <div id="transcript-content" class="flex-1 overflow-y-auto pane-scroll p-3 sm:p-4 space-y-2 highlightable-area" data-highlight-scope="transcript">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- DRAGGABLE DIVIDER (Review Mode Desktop Only) -->
+    <div id="split-resizer" class="hidden lg:hidden resizer-handle" title="Drag to resize panes"></div>
+
+    <!-- RIGHT PANE (or Full Width in Active Mode): Questions / Form Workspace -->
+    <section id="question-pane" class="flex-1 overflow-y-auto pane-scroll p-4 sm:p-6 lg:p-8">
+      <div id="question-workspace-inner" class="max-w-4xl mx-auto">
+        <!-- Rendered dynamically by renderWorkspace() -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       4. BOTTOM NAVIGATION BAR (PARTS & QUESTION PALETTE)
+       ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 px-3 sm:px-5 py-2.5 shrink-0 z-20 shadow-[0_-2px_6px_rgba(0,0,0,0.03)]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 max-w-full">
+      <!-- Part Tabs -->
+      <div id="part-tabs" class="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0">
+        <!-- Dynamic -->
+      </div>
+
+      <!-- Question Palette (1–10) -->
+      <div id="question-palette" class="flex items-center gap-1.5 flex-wrap">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       5. CUSTOM MODALS (CONFIRM, SUMMARY, HISTORY)
+       ===================================================================== -->
+  <!-- Confirm Submit Modal -->
+  <div id="modal-confirm" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Submit Test?</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 text-sm font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Keep Working
+        </button>
+        <button id="btn-confirm-submit" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+          Submit &amp; Grade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Score Modal (No Band Score) -->
+  <div id="modal-summary" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-bold">Test Completed — Score Summary</h3>
+        <button id="btn-summary-close-x" type="button" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+            <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide">Raw Score</div>
+            <div id="summary-raw-score" class="text-2xl font-extrabold text-blue-900 mt-1">0 / 10</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Accuracy</div>
+            <div id="summary-accuracy" class="text-2xl font-extrabold text-emerald-900 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide">Time Taken</div>
+            <div id="summary-time" class="text-2xl font-extrabold text-slate-900 mt-1">00:00</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Per-Part Breakdown</h4>
+          <div id="summary-breakdown" class="space-y-2">
+            <!-- Dynamic -->
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btn-summary-restart" type="button" class="px-4 py-2 text-sm font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Restart / Try Again
+          </button>
+          <button id="btn-summary-review" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+            Review Answers &amp; Transcript
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scores History Modal -->
+  <div id="modal-history" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Scores History</h3>
+        <button id="btn-history-close" type="button" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <div id="history-list" class="p-6 max-h-[60vh] overflow-y-auto space-y-2.5 text-sm text-slate-600">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 right-4 z-50 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg transition-opacity duration-200"></div>
+
+  <!-- =====================================================================
+       6. APPLICATION SCRIPT (DATA, FIREBASE SYNC, UI, AUDIO, HIGHLIGHTS)
+       ===================================================================== -->
+  <script type="module">
+    /* -------------------------------------------------------------------
+       FIREBASE IMPORTS (Gracefully skipped if globals are absent)
+       ------------------------------------------------------------------- */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -------------------------------------------------------------------
+       1. HARD-CODED TEST DATA (TEST_DATA)
+       ------------------------------------------------------------------- */
+    const TEST_DATA = {
+      id: "ielts-listening-good-moves-accommodation",
+      title: "IELTS Listening Practice — Form Completion",
+      subtitle: "Good Moves Accommodation Agency",
+      recommendedSeconds: 480, // 8 minutes (6 min audio + 2 min review)
+      dangerThresholdSeconds: 300, // Turns red in final 5 minutes
+      audioConfig: {
+        src: "./CI45WB_TRACK4.mp3",
+        partTimestamps: { 1: 0 }
+      },
+      parts: [
+        {
+          part: 1,
+          title: "Part 1: Good Moves Accommodation Agency",
+          instructions: "Now listen and complete the form. Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
+          transcript: [
+            { id: "p1-l1", seconds: 0, speaker: "Ben", text: "Hello. Good Moves Accommodation Agency. Ben speaking. How can I help?" },
+            { id: "p1-l2", seconds: 5, speaker: "Clarice", text: "Good morning. I'm calling about an apartment on your website, and was wondering if I could have some more information." },
+            { id: "p1-l3", seconds: 12, speaker: "Ben", text: "Certainly. Can I take your details before we get started?" },
+            { id: "p1-l4", seconds: 15, speaker: "Clarice", text: "Sure." },
+            { id: "p1-l5", seconds: 17, speaker: "Ben", text: "Right, what's your name, please?" },
+            { id: "p1-l6", seconds: 20, speaker: "Clarice", text: "OK, my name is Clarice Willard, Clarice is C-L-A-R-I-C-E. And Willard, W-I-L-L-A-R-D." },
+            { id: "p1-l7", seconds: 30, speaker: "Ben", text: "And have you got a contact number?" },
+            { id: "p1-l8", seconds: 33, speaker: "Clarice", text: "Yes, I'll give you my mobile, which is 0192 8734566." },
+            { id: "p1-l9", seconds: 41, speaker: "Ben", text: "That's great, thanks. And can I ask how you found us?" },
+            { id: "p1-l10", seconds: 45, speaker: "Clarice", text: "Of course. A family member used you last year and recommended you. So, I had a look at your website and, well, that's why I'm calling now." },
+            { id: "p1-l11", seconds: 55, speaker: "Ben", text: "OK, so, which property are you interested in?" },
+            { id: "p1-l12", seconds: 59, speaker: "Clarice", text: "The apartment on Statham Street, the one on the 3rd floor." },
+            { id: "p1-l13", seconds: 64, speaker: "Ben", text: "Let me see. Ah, I'm afraid that flat's no longer available." },
+            { id: "p1-l14", seconds: 69, speaker: "Clarice", text: "No?" },
+            { id: "p1-l15", seconds: 71, speaker: "Ben", text: "No, it went this morning. It's in a really popular part of town. We do have a house on the same street, if you're interested. It's £950 a month." },
+            { id: "p1-l16", seconds: 82, speaker: "Clarice", text: "Er, no, I think that's much too expensive. I think an apartment is all we can afford." },
+            { id: "p1-l17", seconds: 89, speaker: "Ben", text: "Oh, so it's not just for you?" },
+            { id: "p1-l18", seconds: 92, speaker: "Clarice", text: "No, me and a friend. We're both starting work in the town next month." },
+            { id: "p1-l19", seconds: 98, speaker: "Ben", text: "Oh right, so it's two of you. So, let's see. Do you have any preferences in terms of location?" },
+            { id: "p1-l20", seconds: 105, speaker: "Clarice", text: "Both our jobs are in the town centre, so it would be good to be within walking distance of that, or perhaps a short bus journey away. Neither of us have a car, so we'd be relying on public transport." },
+            { id: "p1-l21", seconds: 118, speaker: "Ben", text: "And what's your budget?" },
+            { id: "p1-l22", seconds: 120, speaker: "Clarice", text: "I'm sorry?" },
+            { id: "p1-l23", seconds: 122, speaker: "Ben", text: "How much can you pay a month?" },
+            { id: "p1-l24", seconds: 125, speaker: "Clarice", text: "Let me see, er. £700 a month is probably our limit." },
+            { id: "p1-l25", seconds: 131, speaker: "Ben", text: "Each?" },
+            { id: "p1-l26", seconds: 133, speaker: "Clarice", text: "No, that would be for the both of us. We wouldn't be able to pay more than £350 each. Oh, and that would have to include bills. Not phone bills, obviously, but things like electricity, gas and water." },
+            { id: "p1-l27", seconds: 149, speaker: "Ben", text: "Hmm, OK, well, we do have a place in the Bampton district, which is about ten minutes by bus from town. It's a two-bedroom apartment, and it's less than your budget, at £600 a month. Bills would be extra, unfortunately, but that should still work out at less than £700. Although remember that electricity and gas prices are going up all the time, so I can't guarantee that." },
+            { id: "p1-l28", seconds: 172, speaker: "Clarice", text: "Do you have an address?" },
+            { id: "p1-l29", seconds: 175, speaker: "Ben", text: "I do. The apartment number is 3, and it's at 57 Thorney Leys Road ..." },
+            { id: "p1-l30", seconds: 182, speaker: "Clarice", text: "Hang on, let me just make a note of that. 57" },
+            { id: "p1-l31", seconds: 186, speaker: "Ben", text: "Thorney Leys Road. Thorney is T-H-O-R-N-E-Y and Leys is L-E-Y-S. And the district is called Bampton. Do you have an email address?" },
+            { id: "p1-l32", seconds: 198, speaker: "Clarice", text: "Yes." },
+            { id: "p1-l33", seconds: 200, speaker: "Ben", text: "In that case, I can send you the details, and then you can think about it. And if you're interested, I could arrange for a visit so you can see the place for yourself. How does that sound?" },
+            { id: "p1-l34", seconds: 212, speaker: "Clarice", text: "Oh, that would be really helpful. It's clarice_willard@....." }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: "q1", number: 1, part: 1, type: "form",
+          label: "Name:", prefix: "", suffix: "",
+          answer: ["Clarice Willard"],
+          lineId: "p1-l6", timestamp: 20,
+          evidence: "my name is Clarice Willard, Clarice is C-L-A-R-I-C-E. And Willard, W-I-L-L-A-R-D.",
+          explanation: "Clarice gives her full name and spells out both Clarice (C-L-A-R-I-C-E) and Willard (W-I-L-L-A-R-D) letter by letter."
+        },
+        {
+          id: "q2", number: 2, part: 1, type: "form",
+          label: "Telephone:", prefix: "", suffix: "",
+          answer: ["0192 8734566", "01928734566"],
+          lineId: "p1-l8", timestamp: 33,
+          evidence: "my mobile, which is 0192 8734566.",
+          explanation: "She provides her mobile phone number digit by digit: 0192 8734566."
+        },
+        {
+          id: "q3", number: 3, part: 1, type: "form",
+          label: "Heard about us from:", prefix: "", suffix: "",
+          answer: ["family member", "a family member"],
+          lineId: "p1-l10", timestamp: 45,
+          evidence: "A family member used you last year and recommended you.",
+          explanation: "The website is a distractor — Clarice only looked at the website after a family member recommended the agency."
+        },
+        {
+          id: "q4", number: 4, part: 1, type: "form",
+          label: "Type of accommodation preferred:", prefix: "", suffix: "",
+          answer: ["apartment", "flat"],
+          lineId: "p1-l16", timestamp: 82,
+          evidence: "I think an apartment is all we can afford.",
+          explanation: "The house on Statham Street (£950/month) is a distractor because it is much too expensive for them."
+        },
+        {
+          id: "q5", number: 5, part: 1, type: "form",
+          label: "Number of people:", prefix: "", suffix: "",
+          answer: ["2", "two"],
+          lineId: "p1-l19", timestamp: 98,
+          evidence: "Oh right, so it's two of you.",
+          explanation: "Clarice says 'me and a friend', and Ben confirms there are two people."
+        },
+        {
+          id: "q6", number: 6, part: 1, type: "form",
+          label: "Preferred location:", prefix: "Wants to be close to", suffix: "",
+          answer: ["town centre", "the town centre", "town center", "the town center"],
+          lineId: "p1-l20", timestamp: 105,
+          evidence: "Both our jobs are in the town centre, so it would be good to be within walking distance of that",
+          explanation: "They want to be within walking distance or a short bus journey of the town centre because neither has a car."
+        },
+        {
+          id: "q7", number: 7, part: 1, type: "form",
+          label: "Price:", prefix: "maximum", suffix: "£ per person",
+          answer: ["350", "£350"],
+          lineId: "p1-l26", timestamp: 133,
+          evidence: "We wouldn't be able to pay more than £350 each.",
+          explanation: "£700 is a distractor — it is the combined limit for both people together, so the maximum per person is £350."
+        },
+        {
+          id: "q8", number: 8, part: 1, type: "form",
+          label: "", prefix: "(including", suffix: ")",
+          answer: ["bills"],
+          lineId: "p1-l26", timestamp: 133,
+          evidence: "that would have to include bills. Not phone bills, obviously, but things like electricity, gas and water.",
+          explanation: "Phone bills are excluded, while utility bills (electricity, gas and water) must be included in the price."
+        },
+        {
+          id: "q9", number: 9, part: 1, type: "form",
+          label: "Additional notes:", prefix: "I suggested Flat 3 at", suffix: "Road in Bampton.",
+          answer: ["57 Thorney Leys", "57 Thorney Leys Road"],
+          lineId: "p1-l29", timestamp: 175,
+          evidence: "The apartment number is 3, and it's at 57 Thorney Leys Road",
+          explanation: "Ben spells out T-H-O-R-N-E-Y L-E-Y-S in the following line. Bampton is the district, not the street name."
+        },
+        {
+          id: "q10", number: 10, part: 1, type: "form",
+          label: "", prefix: "I will send further details to customer by", suffix: "",
+          answer: ["email"],
+          lineId: "p1-l31", timestamp: 186,
+          evidence: "Do you have an email address?",
+          explanation: "Ben asks for her email address so he can send the apartment details."
+        }
+      ]
+    };
+
+    /* -------------------------------------------------------------------
+       2. APPLICATION STATE
+       ------------------------------------------------------------------- */
+    let state = {
+      activePart: 1,
+      answers: {},       // { q1: "Clarice Willard", ... }
+      flags: {},         // { q1: true, ... }
+      highlights: {},    // { "part-1-form": htmlString, "part-1-transcript": htmlString }
+      timerRemaining: TEST_DATA.recommendedSeconds,
+      timerRunning: false,
+      mode: "active",    // "active" | "review"
+      textSize: "normal",
+      playbackRate: 1,
+      locatedLineId: null,
+      locatedQuestionId: null,
+      history: []        // [{ date, rawScore, total, accuracy, timeTaken }]
+    };
+
+    let timerInterval = null;
+    let currentObjectUrl = null;
+    let pendingSeek = null; // { seconds, autoPlay }
+    let saveDebounce = null;
+
+    // Firebase runtime handles
+    let db = null;
+    let auth = null;
+    let userId = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    let cloudEnabled = false;
+
+    /* -------------------------------------------------------------------
+       3. DOM REFERENCES
+       ------------------------------------------------------------------- */
+    const elTimerDisplay = document.getElementById("timer-display");
+    const elBtnTimerToggle = document.getElementById("btn-timer-toggle");
+    const elBtnTimerReset = document.getElementById("btn-timer-reset");
+    const elSyncDot = document.getElementById("sync-dot");
+    const elSyncText = document.getElementById("sync-text");
+    const elSessionIdShort = document.getElementById("session-id-short");
+    const elBtnTextSize = document.getElementById("btn-text-size");
+    const elBtnClearHighlights = document.getElementById("btn-clear-highlights");
+    const elBtnScoresHistory = document.getElementById("btn-scores-history");
+    const elHistoryCount = document.getElementById("history-count");
+    const elBtnSubmitTest = document.getElementById("btn-submit-test");
+    const elBtnRestartTest = document.getElementById("btn-restart-test");
+
+    // Audio
+    const elAudio = document.getElementById("audio-engine");
+    const elBtnPlay = document.getElementById("btn-audio-play");
+    const elIconPlay = document.getElementById("icon-play");
+    const elIconPause = document.getElementById("icon-pause");
+    const elProgress = document.getElementById("audio-progress");
+    const elTimeCurr = document.getElementById("audio-time-current");
+    const elTimeTotal = document.getElementById("audio-time-total");
+    const elVolume = document.getElementById("audio-volume");
+    const elBtnMute = document.getElementById("btn-audio-mute");
+    const elIconVolOn = document.getElementById("icon-vol-on");
+    const elIconVolOff = document.getElementById("icon-vol-off");
+    const elBtnJumpPart = document.getElementById("btn-jump-part");
+    const elInputLocalAudio = document.getElementById("input-local-audio");
+    const elLoadAudioLabel = document.getElementById("load-audio-label");
+    const elAudioStatusNote = document.getElementById("audio-status-note");
+
+    // Workspace
+    const elTranscriptPane = document.getElementById("transcript-pane");
+    const elTranscriptContent = document.getElementById("transcript-content");
+    const elTranscriptPartBadge = document.getElementById("transcript-part-badge");
+    const elSplitResizer = document.getElementById("split-resizer");
+    const elQuestionPane = document.getElementById("question-pane");
+    const elWorkspaceInner = document.getElementById("question-workspace-inner");
+    const elPartTabs = document.getElementById("part-tabs");
+    const elQuestionPalette = document.getElementById("question-palette");
+
+    // Modals
+    const elModalConfirm = document.getElementById("modal-confirm");
+    const elConfirmMessage = document.getElementById("confirm-message");
+    const elModalSummary = document.getElementById("modal-summary");
+    const elModalHistory = document.getElementById("modal-history");
+    const elToast = document.getElementById("toast");
+
+    /* -------------------------------------------------------------------
+       4. HELPERS (FORMATTING, GRADING, TOAST)
+       ------------------------------------------------------------------- */
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.remove("hidden");
+      clearTimeout(elToast._t);
+      elToast._t = setTimeout(() => elToast.classList.add("hidden"), 2600);
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function isQuestionCorrect(q, userVal) {
+      const normUser = normalizeAnswer(userVal);
+      if (!normUser) return false;
+      return q.answer.some(ans => normalizeAnswer(ans) === normUser);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setSyncStatus(status) {
+      if (status === "saving") {
+        elSyncDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        elSyncText.textContent = "Saving...";
+      } else if (status === "restored") {
+        elSyncDot.className = "w-2 h-2 rounded-full bg-sky-400";
+        elSyncText.textContent = "Progress Restored";
+      } else {
+        elSyncDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        elSyncText.textContent = "All Changes Saved";
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       5. FIREBASE AUTHENTICATION & FIRESTORE PERSISTENCE
+       ------------------------------------------------------------------- */
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          userId = "local-" + Math.random().toString(36).slice(2, 8);
+          elSessionIdShort.textContent = userId.slice(0, 8);
+          setSyncStatus("saved");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        userId = auth.currentUser?.uid || ("anon-" + Math.random().toString(36).slice(2, 8));
+        elSessionIdShort.textContent = userId.slice(0, 8);
+        cloudEnabled = true;
+
+        await restoreFromCloud();
+      } catch (err) {
+        console.warn("Cloud sync unavailable, running in local session mode:", err);
+        userId = userId || "local-" + Math.random().toString(36).slice(2, 8);
+        elSessionIdShort.textContent = userId.slice(0, 8);
+        setSyncStatus("saved");
+      }
+    }
+
+    function getProgressDocRef() {
+      return doc(db, "artifacts", appId, "users", userId, "listening_progress", TEST_DATA.id);
+    }
+
+    function scheduleSave() {
+      setSyncStatus("saving");
+      clearTimeout(saveDebounce);
+      saveDebounce = setTimeout(async () => {
+        if (!cloudEnabled || !db || !userId) {
+          setSyncStatus("saved");
+          return;
+        }
+        try {
+          await setDoc(getProgressDocRef(), {
+            answers: state.answers,
+            flags: state.flags,
+            highlights: state.highlights,
+            timerRemaining: state.timerRemaining,
+            activePart: state.activePart,
+            mode: state.mode,
+            textSize: state.textSize,
+            history: state.history,
+            updatedAt: new Date().toISOString()
+          });
+          setSyncStatus("saved");
+        } catch (err) {
+          console.error("Failed to save progress:", err);
+          setSyncStatus("saved");
+        }
+      }, 450);
+    }
+
+    async function restoreFromCloud() {
+      if (!cloudEnabled || !db || !userId) return;
+      try {
+        const snap = await getDoc(getProgressDocRef());
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.answers) state.answers = data.answers;
+          if (data.flags) state.flags = data.flags;
+          if (data.highlights) state.highlights = data.highlights;
+          if (typeof data.timerRemaining === "number") state.timerRemaining = data.timerRemaining;
+          if (data.activePart) state.activePart = data.activePart;
+          if (data.mode) state.mode = data.mode;
+          if (data.textSize) state.textSize = data.textSize;
+          if (Array.isArray(data.history)) state.history = data.history;
+
+          applyTextSize();
+          renderAll();
+          setSyncStatus("restored");
+          setTimeout(() => setSyncStatus("saved"), 3000);
+        }
+      } catch (err) {
+        console.warn("Could not restore progress:", err);
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       6. TIMER LOGIC
+       ------------------------------------------------------------------- */
+    function renderTimer() {
+      elTimerDisplay.textContent = formatTime(state.timerRemaining);
+      if (state.timerRemaining <= TEST_DATA.dangerThresholdSeconds) {
+        elTimerDisplay.classList.add("text-rose-400");
+        elTimerDisplay.classList.remove("text-white");
+      } else {
+        elTimerDisplay.classList.remove("text-rose-400");
+        elTimerDisplay.classList.add("text-white");
+      }
+      elBtnTimerToggle.textContent = state.timerRunning ? "Pause" : "Resume";
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      state.timerRunning = true;
+      renderTimer();
+      timerInterval = setInterval(() => {
+        if (!state.timerRunning || state.mode === "review") return;
+        if (state.timerRemaining > 0) {
+          state.timerRemaining -= 1;
+          renderTimer();
+        } else {
+          state.timerRunning = false;
+          renderTimer();
+          showToast("Time is up! Submitting test...");
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      state.timerRunning = !state.timerRunning;
+      renderTimer();
+      scheduleSave();
+    }
+
+    function resetTimer() {
+      state.timerRemaining = TEST_DATA.recommendedSeconds;
+      state.timerRunning = true;
+      renderTimer();
+      scheduleSave();
+    }
+
+    /* -------------------------------------------------------------------
+       7. AUDIO PLAYER & SAFE SEEKING
+       ------------------------------------------------------------------- */
+    function applyPlaybackRate() {
+      elAudio.playbackRate = state.playbackRate;
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        const rate = parseFloat(btn.dataset.speed);
+        if (rate === state.playbackRate) {
+          btn.className = "speed-btn text-xs font-semibold px-2 py-1 rounded-md bg-white text-blue-700 shadow-sm";
+        } else {
+          btn.className = "speed-btn text-xs font-medium px-2 py-1 rounded-md text-slate-600 hover:text-slate-900";
+        }
+      });
+    }
+
+    function jumpToSeconds(targetSeconds, autoPlay = true) {
+      const sec = Math.max(0, Number(targetSeconds) || 0);
+      if (elAudio.readyState >= 1) {
+        try {
+          elAudio.currentTime = Math.min(sec, isFinite(elAudio.duration) ? elAudio.duration : sec);
+          elAudio.playbackRate = state.playbackRate;
+          if (autoPlay) {
+            elAudio.play().catch(() => {});
+          }
+        } catch (err) {
+          console.warn("Seek error:", err);
+        }
+      } else {
+        pendingSeek = { seconds: sec, autoPlay };
+        if (elAudio.src && !elAudio.src.includes("AUDIO_SRC_HERE")) {
+          elAudio.load();
+        } else {
+          showToast("Load a local .mp3 file to play audio at " + formatTime(sec));
+        }
+      }
+    }
+
+    function updatePlayPauseIcon() {
+      if (elAudio.paused) {
+        elIconPlay.classList.remove("hidden");
+        elIconPause.classList.add("hidden");
+      } else {
+        elIconPlay.classList.add("hidden");
+        elIconPause.classList.remove("hidden");
+      }
+    }
+
+    function initAudio() {
+      if (TEST_DATA.audioConfig.src && TEST_DATA.audioConfig.src !== "AUDIO_SRC_HERE") {
+        elAudio.src = TEST_DATA.audioConfig.src;
+        elAudioStatusNote.classList.add("hidden");
+      }
+
+      elBtnPlay.addEventListener("click", () => {
+        if (!elAudio.src || elAudio.src.includes("AUDIO_SRC_HERE")) {
+          showToast("Please click 'Load Local Audio (.mp3)' first.");
+          return;
+        }
+        if (elAudio.paused) {
+          elAudio.playbackRate = state.playbackRate;
+          elAudio.play().catch(() => showToast("Unable to play audio file."));
+        } else {
+          elAudio.pause();
+        }
+      });
+
+      elAudio.addEventListener("play", updatePlayPauseIcon);
+      elAudio.addEventListener("pause", updatePlayPauseIcon);
+      elAudio.addEventListener("loadedmetadata", () => {
+        elTimeTotal.textContent = formatTime(elAudio.duration);
+        elProgress.max = elAudio.duration || 100;
+        elAudio.playbackRate = state.playbackRate;
+        if (pendingSeek) {
+          const { seconds, autoPlay } = pendingSeek;
+          pendingSeek = null;
+          jumpToSeconds(seconds, autoPlay);
+        }
+      });
+
+      elAudio.addEventListener("timeupdate", () => {
+        elTimeCurr.textContent = formatTime(elAudio.currentTime);
+        if (isFinite(elAudio.duration) && elAudio.duration > 0) {
+          elProgress.value = elAudio.currentTime;
+        }
+        if (state.mode === "review") {
+          syncTranscriptActiveLine(elAudio.currentTime);
+        }
+      });
+
+      elProgress.addEventListener("input", () => {
+        if (elAudio.readyState >= 1) {
+          elAudio.currentTime = parseFloat(elProgress.value) || 0;
+        }
+      });
+
+      elVolume.addEventListener("input", () => {
+        elAudio.volume = parseFloat(elVolume.value);
+        elAudio.muted = elAudio.volume === 0;
+        elIconVolOn.classList.toggle("hidden", elAudio.muted);
+        elIconVolOff.classList.toggle("hidden", !elAudio.muted);
+      });
+
+      elBtnMute.addEventListener("click", () => {
+        elAudio.muted = !elAudio.muted;
+        elIconVolOn.classList.toggle("hidden", elAudio.muted);
+        elIconVolOff.classList.toggle("hidden", !elAudio.muted);
+      });
+
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.playbackRate = parseFloat(btn.dataset.speed);
+          applyPlaybackRate();
+        });
+      });
+
+      elBtnJumpPart.addEventListener("click", () => {
+        const ts = TEST_DATA.audioConfig.partTimestamps[state.activePart] || 0;
+        jumpToSeconds(ts, true);
+      });
+
+      elInputLocalAudio.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (currentObjectUrl) {
+          URL.revokeObjectURL(currentObjectUrl);
+        }
+        currentObjectUrl = URL.createObjectURL(file);
+        elAudio.src = currentObjectUrl;
+        elAudio.load();
+        elLoadAudioLabel.textContent = file.name.length > 18 ? file.name.slice(0, 15) + "..." : file.name;
+        elAudioStatusNote.classList.add("hidden");
+        showToast("Loaded audio: " + file.name);
+      });
+
+      document.getElementById("btn-dismiss-audio-note").addEventListener("click", () => {
+        elAudioStatusNote.classList.add("hidden");
+      });
+    }
+
+    function syncTranscriptActiveLine(currentTime) {
+      const partObj = TEST_DATA.parts.find(p => p.part === state.activePart);
+      if (!partObj) return;
+      let activeLine = null;
+      for (const line of partObj.transcript) {
+        if (currentTime >= line.seconds) {
+          activeLine = line;
+        } else {
+          break;
+        }
+      }
+      document.querySelectorAll(".transcript-line").forEach(el => {
+        if (activeLine && el.dataset.lineId === activeLine.id) {
+          el.classList.add("active-line");
+        } else {
+          el.classList.remove("active-line");
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       8. RENDERING: WORKSPACE, FORM, REVIEW, TRANSCRIPT, NAVIGATION
+       ------------------------------------------------------------------- */
+    function renderAll() {
+      renderTimer();
+      elHistoryCount.textContent = state.history.length;
+
+      const isReview = state.mode === "review";
+      elBtnSubmitTest.classList.toggle("hidden", isReview);
+      elBtnRestartTest.classList.toggle("hidden", !isReview);
+
+      if (isReview) {
+        elTranscriptPane.classList.remove("hidden");
+        elTranscriptPane.classList.add("flex");
+        elSplitResizer.classList.remove("lg:hidden");
+        elSplitResizer.classList.add("hidden", "lg:flex");
+        renderTranscript();
+        renderReviewWorkspace();
+      } else {
+        elTranscriptPane.classList.add("hidden");
+        elTranscriptPane.classList.remove("flex");
+        elSplitResizer.classList.add("lg:hidden");
+        elSplitResizer.classList.remove("lg:flex");
+        renderActiveWorkspace();
+      }
+
+      renderPartTabs();
+      renderQuestionPalette();
+      applyPlaybackRate();
+    }
+
+    function renderActiveWorkspace() {
+      const part = TEST_DATA.parts.find(p => p.part === state.activePart);
+      const qByNum = {};
+      TEST_DATA.questions.forEach(q => { qByNum[q.number] = q; });
+
+      const flagBtn = (num) => {
+        const q = qByNum[num];
+        const flagged = !!state.flags[q.id];
+        return `
+          <button type="button" data-flag-id="${q.id}" title="Flag question ${num} for review"
+            class="flag-btn shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-sm transition border ${flagged ? "bg-amber-100 border-amber-300 text-amber-600" : "bg-slate-50 border-slate-200 text-slate-300 hover:text-amber-500"}">
+            ★
+          </button>
+        `;
+      };
+
+      const inputBox = (num, placeholder = "") => {
+        const q = qByNum[num];
+        const val = escapeHtml(state.answers[q.id] || "");
+        return `
+          <span class="inline-flex items-center gap-1.5 align-middle">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold shrink-0">${num}</span>
+            <input type="text" data-qid="${q.id}" value="${val}" placeholder="${placeholder}"
+              class="ielts-input border border-slate-300 rounded-md px-2.5 py-1 text-sm font-medium text-slate-900 bg-white w-44 sm:w-52 transition" />
+            ${flagBtn(num)}
+          </span>
+        `;
+      };
+
+      elWorkspaceInner.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden highlightable-area" data-highlight-scope="form">
+          <!-- Part Header -->
+          <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-6 py-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">${escapeHtml(part.title)}</h2>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">Questions 1–10</span>
+            </div>
+            <p class="mt-2 scalable-sm text-slate-700 font-medium">${escapeHtml(part.instructions)}</p>
+          </div>
+
+          <!-- Good Moves Accommodation Agency Form Table -->
+          <div class="p-4 sm:p-6 overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-left scalable-text">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="border border-slate-700 px-4 py-3 font-bold w-[38%]">Good Moves Accommodation Agency</th>
+                  <th class="border border-slate-700 px-4 py-3 font-bold">Details</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-slate-50/70">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Call taken by:</td>
+                  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-900">Ben.</td>
+                </tr>
+                <tr id="row-q1">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Name:</td>
+                  <td class="border border-slate-200 px-4 py-3">${inputBox(1, "Enter name")}</td>
+                </tr>
+                <tr id="row-q2" class="bg-slate-50/40">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Telephone:</td>
+                  <td class="border border-slate-200 px-4 py-3">${inputBox(2, "Enter number")}</td>
+                </tr>
+                <tr id="row-q3">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Heard about us from:</td>
+                  <td class="border border-slate-200 px-4 py-3">${inputBox(3, "Two words max")}</td>
+                </tr>
+                <tr id="row-q4" class="bg-slate-50/40">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Type of accommodation preferred:</td>
+                  <td class="border border-slate-200 px-4 py-3">${inputBox(4, "Type")}</td>
+                </tr>
+                <tr id="row-q5">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Number of people:</td>
+                  <td class="border border-slate-200 px-4 py-3">${inputBox(5, "Number")}</td>
+                </tr>
+                <tr id="row-q6" class="bg-slate-50/40">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Preferred location:</td>
+                  <td class="border border-slate-200 px-4 py-3">
+                    <span class="mr-1.5">Wants to be close to</span>
+                    ${inputBox(6, "Location")}
+                  </td>
+                </tr>
+                <tr id="row-q7">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700">Price:</td>
+                  <td class="border border-slate-200 px-4 py-3 space-y-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span>maximum</span>
+                      ${inputBox(7, "Amount")}
+                      <span>£ per person</span>
+                    </div>
+                    <div id="row-q8" class="flex flex-wrap items-center gap-1.5">
+                      <span>(including</span>
+                      ${inputBox(8, "One word")}
+                      <span>)</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr id="row-q9" class="bg-slate-50/40">
+                  <td class="border border-slate-200 px-4 py-3 font-semibold text-slate-700 align-top">Additional notes:</td>
+                  <td class="border border-slate-200 px-4 py-3 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span>I suggested Flat 3 at</span>
+                      ${inputBox(9, "Address")}
+                      <span>Road in Bampton.</span>
+                    </div>
+                    <div id="row-q10" class="flex flex-wrap items-center gap-1.5">
+                      <span>I will send further details to customer by</span>
+                      ${inputBox(10, "Method")}
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Bind inputs
+      elWorkspaceInner.querySelectorAll("input[data-qid]").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          const qid = e.target.dataset.qid;
+          state.answers[qid] = e.target.value;
+          renderPartTabs();
+          renderQuestionPalette();
+          scheduleSave();
+        });
+      });
+
+      // Bind flags
+      elWorkspaceInner.querySelectorAll(".flag-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const qid = e.currentTarget.dataset.flagId;
+          state.flags[qid] = !state.flags[qid];
+          renderActiveWorkspace();
+          renderQuestionPalette();
+          scheduleSave();
+        });
+      });
+    }
+
+    function renderTranscript() {
+      const part = TEST_DATA.parts.find(p => p.part === state.activePart);
+      elTranscriptPartBadge.textContent = `Part ${part.part}`;
+
+      const locatedQ = TEST_DATA.questions.find(q => q.id === state.locatedQuestionId);
+
+      elTranscriptContent.innerHTML = part.transcript.map(line => {
+        const isLocated = line.id === state.locatedLineId;
+        let displayText = escapeHtml(line.text);
+
+        if (isLocated && locatedQ && locatedQ.evidence) {
+          const escapedEvidence = locatedQ.evidence.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const flexiblePattern = escapedEvidence.replace(/\s+/g, "\\s+");
+          try {
+            const re = new RegExp(flexiblePattern, "i");
+            const rawText = line.text;
+            const match = rawText.match(re);
+            if (match) {
+              const before = escapeHtml(rawText.slice(0, match.index));
+              const hit = escapeHtml(match[0]);
+              const after = escapeHtml(rawText.slice(match.index + match[0].length));
+              displayText = `${before}<mark class="evidence-phrase">${hit}</mark>${after}`;
+            }
+          } catch (_) {
+            // Fallback to full line highlight
+          }
+        }
+
+        const speakerColor = line.speaker === "Ben" ? "text-blue-700" : "text-emerald-700";
+
+        return `
+          <div data-line-id="${line.id}" class="transcript-line rounded-lg px-3 py-2 border border-slate-100 hover:bg-slate-50 ${isLocated ? "located-line" : ""}">
+            <div class="flex items-start gap-2.5">
+              <button type="button" data-jump-seconds="${line.seconds}"
+                class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 border border-slate-200 shrink-0 mt-0.5 transition">
+                ${formatTime(line.seconds)}
+              </button>
+              <div class="scalable-sm text-slate-800 leading-relaxed">
+                <span class="font-bold ${speakerColor} mr-1">${escapeHtml(line.speaker)}:</span>
+                <span>${displayText}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      elTranscriptContent.querySelectorAll("[data-jump-seconds]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const sec = parseFloat(e.currentTarget.dataset.jumpSeconds);
+          jumpToSeconds(sec, true);
+        });
+      });
+
+      if (state.locatedLineId) {
+        const target = elTranscriptContent.querySelector(`[data-line-id="${state.locatedLineId}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function renderReviewWorkspace() {
+      const partQuestions = TEST_DATA.questions.filter(q => q.part === state.activePart);
+
+      elWorkspaceInner.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Review Mode — Graded Answers &amp; Explanations</h2>
+              <p class="text-xs text-slate-500">Click <strong>Locate in Transcript</strong> on any card to spotlight the evidence and jump the audio.</p>
+            </div>
+          </div>
+
+          ${partQuestions.map(q => {
+            const userVal = state.answers[q.id] || "";
+            const correct = isQuestionCorrect(q, userVal);
+            const borderCls = correct ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30";
+            const badgeCls = correct ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800";
+            const contextLabel = [q.label, q.prefix, "____", q.suffix].filter(Boolean).join(" ");
+
+            return `
+              <article id="review-card-${q.id}" class="bg-white rounded-xl border ${borderCls} shadow-sm p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${correct ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">${q.number}</span>
+                    <span class="text-sm font-semibold text-slate-800">${escapeHtml(contextLabel)}</span>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${badgeCls}">
+                    ${correct ? "Correct" : (userVal.trim() ? "Incorrect" : "Unanswered")}
+                  </span>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                  <div class="bg-white border border-slate-200 rounded-lg px-3 py-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-slate-400 block">Your Answer</span>
+                    <span class="font-semibold ${correct ? "text-emerald-700" : "text-rose-700"}">${userVal.trim() ? escapeHtml(userVal) : "— (Blank)"}</span>
+                  </div>
+                  <div class="bg-white border border-slate-200 rounded-lg px-3 py-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-slate-400 block">Official Answer(s)</span>
+                    <span class="font-semibold text-slate-900">${q.answer.map(escapeHtml).join(" / ")}</span>
+                  </div>
+                </div>
+
+                <div class="bg-orange-50/70 border border-orange-200 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800">
+                  <span class="font-bold text-orange-800">Transcript Evidence:</span>
+                  <span class="italic">“${escapeHtml(q.evidence)}”</span>
+                </div>
+
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <span class="font-bold text-slate-900">Explanation:</span> ${escapeHtml(q.explanation)}
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                  <button type="button" data-locate-qid="${q.id}"
+                    class="locate-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+                    </svg>
+                    Locate in Transcript (${formatTime(q.timestamp)})
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      elWorkspaceInner.querySelectorAll(".locate-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const qid = e.currentTarget.dataset.locateQid;
+          const q = TEST_DATA.questions.find(item => item.id === qid);
+          if (!q) return;
+          state.activePart = q.part;
+          state.locatedLineId = q.lineId;
+          state.locatedQuestionId = q.id;
+          renderTranscript();
+          jumpToSeconds(q.timestamp, true);
+        });
+      });
+    }
+
+    function renderPartTabs() {
+      elPartTabs.innerHTML = TEST_DATA.parts.map(p => {
+        const qs = TEST_DATA.questions.filter(q => q.part === p.part);
+        const answered = qs.filter(q => (state.answers[q.id] || "").trim().length > 0).length;
+        const active = state.activePart === p.part;
+        return `
+          <button type="button" data-part="${p.part}"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border ${active ? "bg-slate-900 text-white border-slate-900" : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"}">
+            Part ${p.part} <span class="ml-1 font-normal opacity-80">${answered}/${qs.length}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuestionPalette() {
+      elQuestionPalette.innerHTML = TEST_DATA.questions.map(q => {
+        const val = (state.answers[q.id] || "").trim();
+        const flagged = !!state.flags[q.id];
+        let cls = "bg-white border-slate-300 text-slate-600 hover:border-blue-400";
+
+        if (state.mode === "review") {
+          const ok = isQuestionCorrect(q, val);
+          cls = ok
+            ? "bg-emerald-600 border-emerald-600 text-white"
+            : "bg-rose-600 border-rose-600 text-white";
+        } else if (val.length > 0) {
+          cls = "bg-blue-600 border-blue-600 text-white";
+        }
+
+        return `
+          <button type="button" data-palette-qid="${q.id}" title="Go to Question ${q.number}"
+            class="relative w-8 h-8 rounded-lg border text-xs font-bold flex items-center justify-center transition ${cls}">
+            ${q.number}
+            ${flagged && state.mode !== "review" ? `<span class="absolute -top-1 -right-1 text-[10px] text-amber-500 drop-shadow">★</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      elQuestionPalette.querySelectorAll("[data-palette-qid]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const qid = e.currentTarget.dataset.paletteQid;
+          const q = TEST_DATA.questions.find(i => i.id === qid);
+          if (!q) return;
+          if (state.mode === "review") {
+            const card = document.getElementById(`review-card-${q.id}`);
+            if (card) {
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+              card.classList.remove("question-flash");
+              void card.offsetWidth;
+              card.classList.add("question-flash");
+            }
+          } else {
+            const row = document.getElementById(`row-${q.id}`);
+            if (row) {
+              row.scrollIntoView({ behavior: "smooth", block: "center" });
+              const inp = row.querySelector(`input[data-qid="${q.id}"]`);
+              if (inp) inp.focus();
+            }
+          }
+        });
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       9. TEXT HIGHLIGHTING (IGNORING INTERACTIVE CONTROLS)
+       ------------------------------------------------------------------- */
+    function initHighlighting() {
+      document.addEventListener("mouseup", (e) => {
+        const target = e.target;
+        if (!target || ["INPUT", "SELECT", "TEXTAREA", "BUTTON", "LABEL"].includes(target.tagName)) return;
+        if (target.closest("input, select, textarea, button")) return;
+
+        // Remove highlight on click if user clicks an existing <mark class="user-highlight">
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+
+        const container = target.closest(".highlightable-area");
+        if (!container) return;
+
+        try {
+          const range = sel.getRangeAt(0);
+          if (!range || range.toString().trim().length === 0) return;
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          range.surroundContents(mark);
+          sel.removeAllRanges();
+          scheduleSave();
+        } catch (_) {
+          // Ignore cross-element selection errors gracefully
+          sel.removeAllRanges();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (e.target && e.target.classList && e.target.classList.contains("user-highlight")) {
+          const mark = e.target;
+          const parent = mark.parentNode;
+          while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+          parent.removeChild(mark);
+          parent.normalize();
+          scheduleSave();
+        }
+      });
+
+      elBtnClearHighlights.addEventListener("click", () => {
+        document.querySelectorAll("mark.user-highlight").forEach(mark => {
+          const parent = mark.parentNode;
+          while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+          parent.removeChild(mark);
+          parent.normalize();
+        });
+        state.highlights = {};
+        showToast("All highlights cleared.");
+        scheduleSave();
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       10. RESIZABLE SPLIT-PANE DIVIDER (REVIEW MODE)
+       ------------------------------------------------------------------- */
+    function initResizer() {
+      let dragging = false;
+      elSplitResizer.addEventListener("mousedown", () => {
+        dragging = true;
+        elSplitResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        const pct = (e.clientX / window.innerWidth) * 100;
+        const clamped = Math.min(70, Math.max(25, pct));
+        elTranscriptPane.style.width = clamped + "%";
+      });
+      document.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        elSplitResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       11. SUBMIT, SCORE SUMMARY, RESTART & HISTORY
+       ------------------------------------------------------------------- */
+    function handleSubmitClick() {
+      const unanswered = TEST_DATA.questions.filter(q => !(state.answers[q.id] || "").trim()).length;
+      if (unanswered > 0) {
+        elConfirmMessage.textContent = `You still have ${unanswered} unanswered question${unanswered > 1 ? "s" : ""}. Are you sure you want to submit and grade your test?`;
+        elModalConfirm.classList.remove("hidden");
+      } else {
+        submitTest(false);
+      }
+    }
+
+    function submitTest() {
+      elModalConfirm.classList.add("hidden");
+      state.timerRunning = false;
+      state.mode = "review";
+
+      const total = TEST_DATA.questions.length;
+      const correctCount = TEST_DATA.questions.filter(q => isQuestionCorrect(q, state.answers[q.id])).length;
+      const accuracy = Math.round((correctCount / total) * 100);
+      const timeTakenSec = Math.max(0, TEST_DATA.recommendedSeconds - state.timerRemaining);
+
+      // Save attempt in history
+      state.history.unshift({
+        date: new Date().toLocaleString(),
+        rawScore: correctCount,
+        total,
+        accuracy,
+        timeTaken: formatTime(timeTakenSec)
+      });
+
+      // Populate Summary Modal
+      document.getElementById("summary-raw-score").textContent = `${correctCount} / ${total}`;
+      document.getElementById("summary-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("summary-time").textContent = formatTime(timeTakenSec);
+
+      document.getElementById("summary-breakdown").innerHTML = TEST_DATA.parts.map(p => {
+        const qs = TEST_DATA.questions.filter(q => q.part === p.part);
+        const ok = qs.filter(q => isQuestionCorrect(q, state.answers[q.id])).length;
+        return `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm">
+            <span class="font-semibold text-slate-800">${escapeHtml(p.title)}</span>
+            <span class="font-bold text-slate-900">${ok} / ${qs.length}</span>
+          </div>
+        `;
+      }).join("");
+
+      elModalSummary.classList.remove("hidden");
+      renderAll();
+      scheduleSave();
+    }
+
+    function restartTest() {
+      elModalSummary.classList.add("hidden");
+      state.answers = {};
+      state.flags = {};
+      state.highlights = {};
+      state.timerRemaining = TEST_DATA.recommendedSeconds;
+      state.timerRunning = true;
+      state.mode = "active";
+      state.locatedLineId = null;
+      state.locatedQuestionId = null;
+      renderAll();
+      scheduleSave();
+      showToast("Test reset. Your previous score is saved in History.");
+    }
+
+    function renderHistoryModal() {
+      const elList = document.getElementById("history-list");
+      if (state.history.length === 0) {
+        elList.innerHTML = `<p class="text-center text-slate-400 py-6">No completed attempts yet.</p>`;
+      } else {
+        elList.innerHTML = state.history.map((h, i) => `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+            <div>
+              <div class="font-bold text-slate-900">Attempt #${state.history.length - i}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(h.date)} • Time: ${escapeHtml(h.timeTaken)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-extrabold text-blue-700">${h.rawScore} / ${h.total}</div>
+              <div class="text-xs font-semibold text-emerald-700">${h.accuracy}% accuracy</div>
+            </div>
+          </div>
+        `).join("");
+      }
+      elModalHistory.classList.remove("hidden");
+    }
+
+    function applyTextSize() {
+      document.body.classList.toggle("text-large", state.textSize === "large");
+    }
+
+    /* -------------------------------------------------------------------
+       12. EVENT WIRING & INITIALIZATION
+       ------------------------------------------------------------------- */
+    elBtnTimerToggle.addEventListener("click", toggleTimer);
+    elBtnTimerReset.addEventListener("click", resetTimer);
+
+    elBtnTextSize.addEventListener("click", () => {
+      state.textSize = state.textSize === "normal" ? "large" : "normal";
+      applyTextSize();
+      scheduleSave();
+    });
+
+    elBtnScoresHistory.addEventListener("click", renderHistoryModal);
+    document.getElementById("btn-history-close").addEventListener("click", () => elModalHistory.classList.add("hidden"));
+
+    elBtnSubmitTest.addEventListener("click", handleSubmitClick);
+    elBtnRestartTest.addEventListener("click", restartTest);
+
+    document.getElementById("btn-confirm-cancel").addEventListener("click", () => elModalConfirm.classList.add("hidden"));
+    document.getElementById("btn-confirm-submit").addEventListener("click", submitTest);
+
+    document.getElementById("btn-summary-close-x").addEventListener("click", () => elModalSummary.classList.add("hidden"));
+    document.getElementById("btn-summary-review").addEventListener("click", () => elModalSummary.classList.add("hidden"));
+    document.getElementById("btn-summary-restart").addEventListener("click", restartTest);
+
+    // Boot
+    renderAll();
+    initAudio();
+    initHighlighting();
+    initResizer();
+    startTimer();
+    initCloud();
+  </script>
+</body>
+</html>
